@@ -1,186 +1,70 @@
 
-package com.kimetsu.eternalnight.command;
+package com.kimetsu.eternalnight.character;
 
-import com.mojang.brigadier.Command;
-import com.mojang.brigadier.context.CommandContext;
-
-import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
-
-import net.minecraft.commands.CommandSourceStack;
-import net.minecraft.commands.Commands;
-
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 
-import com.kimetsu.eternalnight.character.CharacterProfile;
-import com.kimetsu.eternalnight.character.CharacterStorage;
-import com.kimetsu.eternalnight.character.Faction;
+import java.util.UUID;
 
-import java.io.IOException;
-import java.util.Optional;
+public class CharacterProfile {
 
-public final class CharacterCommands {
+    // Identity
+    public String characterId;
+    public String playerUuid;
+    public String playerName;
 
-    private CharacterCommands() {
+    // Faction and Rank
+    public String faction;
+    public String rank;
+
+    // Progression
+    public int level;
+    public int experience;
+
+    // Character Stats
+    public int strength;
+    public int agility;
+    public int vitality;
+    public int stamina;
+    public int technique;
+
+    // Hardcore System
+    public int lives;
+
+    // Character creation timestamp
+    public long createdAt;
+
+    // Required for Gson
+    public CharacterProfile() {
     }
 
-    public static void register() {
-
-        CommandRegistrationCallback.EVENT.register(
-                (dispatcher, registryAccess, environment) -> {
-
-                    dispatcher.register(
-                            Commands.literal("kimetsu")
-
-                                    .executes(
-                                            CharacterCommands::show
-                                    )
-
-                                    .then(
-                                            Commands.literal("create")
-
-                                                    .then(
-                                                            Commands.literal("human")
-                                                                    .executes(context ->
-                                                                            create(context, Faction.HUMAN)
-                                                                    )
-                                                    )
-
-                                                    .then(
-                                                            Commands.literal("demon")
-                                                                    .executes(context ->
-                                                                            create(context, Faction.DEMON)
-                                                                    )
-                                                    )
-                                    )
-                    );
-                }
-        );
-    }
-
-    private static int show(
-            CommandContext<CommandSourceStack> context
-    ) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
-
-        var source = context.getSource();
-
-        ServerPlayer player = source.getPlayerOrException();
-
-        try {
-
-            Optional<CharacterProfile> result =
-                    CharacterStorage.find(
-                            source.getServer(),
-                            player.getUUID()
-                    );
-
-            if (result.isEmpty()) {
-
-                source.sendSuccess(
-                        () -> Component.literal(
-                                "You do not have a KIMETSU character yet.\n"
-                                        + "Use /kimetsu create human or /kimetsu create demon"
-                        ),
-                        false
-                );
-
-                return Command.SINGLE_SUCCESS;
-            }
-
-            CharacterProfile character = result.get();
-
-            source.sendSuccess(
-                    () -> Component.literal(
-                            "=== KIMETSU CHARACTER ===\n"
-                                    + "Name: " + character.playerName + "\n"
-                                    + "Faction: " + character.faction + "\n"
-                                    + "Rank: " + character.rank + "\n"
-                                    + "Level: " + character.level + "\n"
-                                    + "EXP: " + character.experience + "\n"
-                                    + "Lives: " + character.lives
-                    ),
-                    false
-            );
-
-            return Command.SINGLE_SUCCESS;
-
-        } catch (IOException exception) {
-
-            source.sendFailure(
-                    Component.literal(
-                            "Unable to load KIMETSU character data."
-                    )
-            );
-
-            return 0;
-        }
-    }
-
-    private static int create(
-            CommandContext<CommandSourceStack> context,
+    public static CharacterProfile create(
+            ServerPlayer player,
             Faction faction
-    ) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+    ) {
 
-        var source = context.getSource();
+        CharacterProfile character = new CharacterProfile();
 
-        ServerPlayer player = source.getPlayerOrException();
+        character.characterId = UUID.randomUUID().toString();
+        character.playerUuid = player.getUUID().toString();
+        character.playerName = player.getName().getString();
 
-        try {
+        character.faction = faction.name();
+        character.rank = faction.getStartingRank();
 
-            if (CharacterStorage.find(
-                    source.getServer(),
-                    player.getUUID()
-            ).isPresent()) {
+        character.level = 1;
+        character.experience = 0;
 
-                source.sendFailure(
-                        Component.literal(
-                                "You already have a KIMETSU character!"
-                        )
-                );
+        // Prototype starting stats
+        character.strength = 1;
+        character.agility = 1;
+        character.vitality = 1;
+        character.stamina = 1;
+        character.technique = 1;
 
-                return 0;
-            }
+        character.lives = faction.getStartingLives();
 
-            CharacterProfile character =
-                    CharacterProfile.create(player, faction);
+        character.createdAt = System.currentTimeMillis();
 
-            boolean created = CharacterStorage.create(
-                    source.getServer(),
-                    character
-            );
-
-            if (!created) {
-
-                source.sendFailure(
-                        Component.literal(
-                                "Character creation failed: character already exists."
-                        )
-                );
-
-                return 0;
-            }
-
-            source.sendSuccess(
-                    () -> Component.literal(
-                            "KIMETSU character created successfully!\n"
-                                    + "Faction: " + faction.getDisplayName() + "\n"
-                                    + "Level: 1\n"
-                                    + "Lives: " + character.lives
-                    ),
-                    false
-            );
-
-            return Command.SINGLE_SUCCESS;
-
-        } catch (IOException exception) {
-
-            source.sendFailure(
-                    Component.literal(
-                            "Unable to save KIMETSU character data."
-                    )
-            );
-
-            return 0;
-        }
+        return character;
     }
 }
