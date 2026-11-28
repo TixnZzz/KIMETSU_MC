@@ -15,6 +15,8 @@ import net.minecraft.server.level.ServerPlayer;
 import com.kimetsu.eternalnight.character.CharacterProfile;
 import com.kimetsu.eternalnight.character.CharacterStorage;
 import com.kimetsu.eternalnight.character.Faction;
+import com.kimetsu.eternalnight.network.OpenFactionScreenPayload;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 
 import java.io.IOException;
 import java.util.Optional;
@@ -35,6 +37,12 @@ public final class CharacterCommands {
                                     .executes(
                                             CharacterCommands::show
                                     )
+
+                                    .then(Commands.literal("select").executes(context -> {
+                                        ServerPlayer player = context.getSource().getPlayerOrException();
+                                        ServerPlayNetworking.send(player, OpenFactionScreenPayload.INSTANCE);
+                                        return Command.SINGLE_SUCCESS;
+                                    }))
 
                                     .then(
                                             Commands.literal("create")

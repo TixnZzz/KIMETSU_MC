@@ -1,0 +1,551 @@
+{
+  "meta": {
+    "format_version": "4.10",
+    "model_format": "java_block",
+    "box_uv": false,
+    "root_name": "nichirin_sword",
+    "name": "Nichirin Sword"
+  },
+  "name": "Nichirin Sword",
+  "model_identifier": "nichirin_sword",
+  "visible_box": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "variable_placeholders": "",
+  "resolution": {
+    "width": 16,
+    "height": 16
+  },
+  "elements": [
+    {
+      "name": "Nichirin Blade",
+      "from": [
+        6.35,
+        7,
+        6.7
+      ],
+      "to": [
+        9.65,
+        11.5,
+        9.3
+      ],
+      "autouv": 0,
+      "color": 0,
+      "uuid": "e4a05c60-906b-477e-b763-fef2250e8df9",
+      "rotation": {
+        "angle": 0,
+        "axis": "y",
+        "origin": [
+          8,
+          8,
+          8
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            5,
+            0,
+            11,
+            9
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            5,
+            0,
+            11,
+            9
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            5,
+            0,
+            11,
+            9
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            5,
+            0,
+            11,
+            9
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            5,
+            0,
+            11,
+            9
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            5,
+            0,
+            11,
+            9
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Curved Blade",
+      "from": [
+        6.85,
+        11.2,
+        6.85
+      ],
+      "to": [
+        10.15,
+        14.5,
+        9.15
+      ],
+      "autouv": 0,
+      "color": 0,
+      "uuid": "5df37f68-18d2-4615-b341-2be1aa3aae34",
+      "rotation": {
+        "angle": 0,
+        "axis": "y",
+        "origin": [
+          8,
+          8,
+          8
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            6,
+            0,
+            10,
+            7
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            6,
+            0,
+            10,
+            7
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            6,
+            0,
+            10,
+            7
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            6,
+            0,
+            10,
+            7
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            6,
+            0,
+            10,
+            7
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            6,
+            0,
+            10,
+            7
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Blade Tip",
+      "from": [
+        7.35,
+        14.2,
+        7.05
+      ],
+      "to": [
+        9.7,
+        16,
+        8.95
+      ],
+      "autouv": 0,
+      "color": 0,
+      "uuid": "f8c10706-0682-407a-aa21-1855063fd151",
+      "rotation": {
+        "angle": 0,
+        "axis": "y",
+        "origin": [
+          8,
+          8,
+          8
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            7,
+            0,
+            9,
+            4
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            7,
+            0,
+            9,
+            4
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            7,
+            0,
+            9,
+            4
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            7,
+            0,
+            9,
+            4
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            7,
+            0,
+            9,
+            4
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            7,
+            0,
+            9,
+            4
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Gold Tsuba",
+      "from": [
+        4.5,
+        5.5,
+        5.5
+      ],
+      "to": [
+        11.5,
+        7.1,
+        10.5
+      ],
+      "autouv": 0,
+      "color": 0,
+      "uuid": "b622335c-c8f0-414e-833a-9c808938063c",
+      "rotation": {
+        "angle": 0,
+        "axis": "y",
+        "origin": [
+          8,
+          8,
+          8
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            9,
+            12,
+            11
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            4,
+            9,
+            12,
+            11
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            4,
+            9,
+            12,
+            11
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            4,
+            9,
+            12,
+            11
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            4,
+            9,
+            12,
+            11
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            4,
+            9,
+            12,
+            11
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Wrapped Tsuka",
+      "from": [
+        6.5,
+        0,
+        6.2
+      ],
+      "to": [
+        9.5,
+        6,
+        9.8
+      ],
+      "autouv": 0,
+      "color": 0,
+      "uuid": "db9e18a2-3abe-4363-8521-720ed0498f0d",
+      "rotation": {
+        "angle": 0,
+        "axis": "y",
+        "origin": [
+          8,
+          8,
+          8
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            6,
+            11,
+            10,
+            16
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            6,
+            11,
+            10,
+            16
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            6,
+            11,
+            10,
+            16
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            6,
+            11,
+            10,
+            16
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            6,
+            11,
+            10,
+            16
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            6,
+            11,
+            10,
+            16
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Pommel",
+      "from": [
+        6.3,
+        0,
+        6.3
+      ],
+      "to": [
+        9.7,
+        1,
+        9.7
+      ],
+      "autouv": 0,
+      "color": 0,
+      "uuid": "a046a09d-8f08-4337-93e7-9cfefac33ba0",
+      "rotation": {
+        "angle": 0,
+        "axis": "y",
+        "origin": [
+          8,
+          8,
+          8
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            6,
+            15,
+            10,
+            16
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            6,
+            15,
+            10,
+            16
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            6,
+            15,
+            10,
+            16
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            6,
+            15,
+            10,
+            16
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            6,
+            15,
+            10,
+            16
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            6,
+            15,
+            10,
+            16
+          ],
+          "texture": 0
+        }
+      }
+    }
+  ],
+  "outliner": [
+    {
+      "name": "Nichirin Sword",
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "color": 0,
+      "uuid": "33ed54f8-5a12-454c-ba4d-71af08f7ab49",
+      "export": true,
+      "locked": false,
+      "visibility": true,
+      "autouv": 0,
+      "children": [
+        "e4a05c60-906b-477e-b763-fef2250e8df9",
+        "5df37f68-18d2-4615-b341-2be1aa3aae34",
+        "f8c10706-0682-407a-aa21-1855063fd151",
+        "b622335c-c8f0-414e-833a-9c808938063c",
+        "db9e18a2-3abe-4363-8521-720ed0498f0d",
+        "a046a09d-8f08-4337-93e7-9cfefac33ba0"
+      ]
+    }
+  ],
+  "textures": [
+    {
+      "name": "nichirin_sword.png",
+      "id": "0",
+      "uuid": "3dcfb663-6136-4f1d-bb9d-750a723e9f55",
+      "particle": true,
+      "use_as_default": true,
+      "visible": true,
+      "mode": "bitmap",
+      "saved": true,
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAArUlEQVR4nGNgwAMev375H4TbZy75j0sNEz4DRLj/MJy+eo9BXV2ZgSwDiAFMuCTQnY3LG0w0c0FMkCsK/8LlGwz0c0E7mn9XrtnKEB7ijTUcmIi16ebNu1jFGdEFGoKV/of6aWBVvHrTDYaGtfdQ9LDgUlhYGYYi1t++ioEkwMMv8v/G5X3/ZeTV/puYWuJMygz4DABpBhlCtgF0cQFGLMBAsocWiqa5O65hVQsA+MhQ6nj9ynwAAAAASUVORK5CYII="
+    }
+  ],
+  "animations": [],
+  "bedrock_animation_mode": false
+}

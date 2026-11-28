@@ -2,6 +2,10 @@ package com.kimetsu.eternalnight;
 
 import net.fabricmc.api.ModInitializer;
 
+import com.kimetsu.eternalnight.command.CharacterCommands;
+import com.kimetsu.eternalnight.item.KIMETSUItems;
+import com.kimetsu.eternalnight.network.KimetsuNetworking;
+
 import net.minecraft.resources.ResourceLocation;
 
 import org.slf4j.Logger;
@@ -17,11 +21,10 @@ public class KIMETSUETERNALNIGHT implements ModInitializer {
 
 	@Override
 	public void onInitialize() {
-		// This code runs as soon as Minecraft is in a mod-load-ready state.
-		// However, some things (like resources) may still be uninitialized.
-		// Proceed with mild caution.
-
-		LOGGER.info("Hello Fabric world!");
+		KIMETSUItems.register();
+		KimetsuNetworking.register();
+		CharacterCommands.register();
+		LOGGER.info("KIMETSU: ETERNAL NIGHT initialized!");
 	}
 
 	public static ResourceLocation id(String path) {

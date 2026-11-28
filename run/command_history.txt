@@ -1,0 +1,16 @@
+/kimetsu create human
+/die
+/kill
+/kimetsu
+/kimetsu create demon
+/ki
+/kimetsu
+/kimetsu select
+/kimetsu
+/kimetsu select
+/k
+/kimetsu select
+/kimetsu
+/kimetsu select
+/k
+/kimetsu select
