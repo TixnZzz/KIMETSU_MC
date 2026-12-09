@@ -74,6 +74,14 @@ public final class CharacterCore {
      * {@code rebirths} counts the player's ended characters.
      */
     public static CreateResult create(ServerPlayer player, Faction faction) {
+        return create(player, faction, null, null);
+    }
+
+    /**
+     * Same as {@link #create(ServerPlayer, Faction)} with the name and look from
+     * the creation screen. Both are checked by the caller ({@link AppearanceSync}).
+     */
+    public static CreateResult create(ServerPlayer player, Faction faction, String name, Appearance appearance) {
         MinecraftServer server = player.level().getServer();
         if (server == null) {
             return CreateResult.FAILED;
@@ -83,6 +91,8 @@ public final class CharacterCore {
                 return CreateResult.ALREADY_EXISTS;
             }
             CharacterProfile profile = CharacterProfile.create(player, faction);
+            profile.displayName = name;
+            profile.appearance = appearance;
             profile.rebirths = CharacterStorage.graveyardOf(server, player.getUUID()).size();
             if (!CharacterStorage.create(server, profile)) {
                 return CreateResult.ALREADY_EXISTS;
@@ -111,7 +121,11 @@ public final class CharacterCore {
             return false;
         }
         try {
-            return CharacterStorage.retire(server, player.getUUID(), status);
+            boolean retired = CharacterStorage.retire(server, player.getUUID(), status);
+            if (retired) {
+                AppearanceSync.broadcast(player); // back to the account name and skin
+            }
+            return retired;
         } catch (IOException exception) {
             KIMETSUETERNALNIGHT.LOGGER.error("Unable to end KIMETSU character", exception);
             return false;
@@ -128,6 +142,7 @@ public final class CharacterCore {
     /** Call after {@link Progression#register()} so kill XP still sees the victim's level. */
     public static void register() {
         LimbSync.register();
+        AppearanceSync.register();
 
         ServerLivingEntityEvents.AFTER_DEATH.register((entity, source) -> {
             if (entity instanceof ServerPlayer player) {

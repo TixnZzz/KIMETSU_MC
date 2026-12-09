@@ -33,7 +33,8 @@
 			"com.kimetsu.eternalnight.client.charge.ChargeClient",
 			"com.kimetsu.eternalnight.client.sheath.SheathClient",
 			"com.kimetsu.eternalnight.client.dash.DashClient",
-			"com.kimetsu.eternalnight.client.limb.LimbClient"
+			"com.kimetsu.eternalnight.client.limb.LimbClient",
+			"com.kimetsu.eternalnight.client.appearance.ClientAppearance"
 		]
 	},
 	"mixins": [
@@ -44,6 +45,7 @@
 		"kimetsu-inventory.mixins.json",
 		"kimetsu-dash.mixins.json",
 		"kimetsu-sound.mixins.json",
+		"kimetsu-character.mixins.json",
 		{
 			"config": "kimetsu-eternal-night.client.mixins.json",
 			"environment": "client"
@@ -82,6 +84,10 @@
 		},
 		{
 			"config": "kimetsu-limb.client.mixins.json",
+			"environment": "client"
+		},
+		{
+			"config": "kimetsu-appearance.client.mixins.json",
 			"environment": "client"
 		}
 	],

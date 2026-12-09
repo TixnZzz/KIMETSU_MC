@@ -140,6 +140,25 @@ public final class CharacterStorage {
         );
     }
 
+    /** True when a live character other than {@code exceptPlayer}'s already uses this name (any case). */
+    public static boolean isNameTaken(
+            MinecraftServer server,
+            String name,
+            UUID exceptPlayer
+    ) throws IOException {
+
+        loadIfNeeded(server);
+
+        for (CharacterProfile profile : characters.values()) {
+            if (profile.displayName != null
+                    && profile.displayName.equalsIgnoreCase(name)
+                    && !exceptPlayer.toString().equals(profile.playerUuid)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     public static boolean create(
             MinecraftServer server,
             CharacterProfile character

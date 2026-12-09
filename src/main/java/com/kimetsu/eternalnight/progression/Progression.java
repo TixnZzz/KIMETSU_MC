@@ -243,7 +243,7 @@ public final class Progression {
     public static void sync(ServerPlayer player, CharacterProfile profile) {
         ServerPlayNetworking.send(player, new ProfileSyncPayload(
                 true,
-                profile.playerName == null ? player.getName().getString() : profile.playerName,
+                profile.characterName() == null ? player.getName().getString() : profile.characterName(),
                 profile.faction == null ? "" : profile.faction,
                 profile.rank == null ? "" : profile.rank,
                 profile.lives,
