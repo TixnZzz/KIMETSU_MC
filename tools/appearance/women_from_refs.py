@@ -54,7 +54,36 @@ def convert(path):
             if old:                                  # outer pixels win over moved base pixels
                 rows = ["".join(o if o != "." else n for o, n in zip(orow, nrow)) for orow, nrow in zip(old, rows)]
             grids[target] = rows
+    for target, rows in grids.items():
+        grids[target] = fill_holes(target, rows)
     return grids
+
+
+def fill_holes(target, rows):
+    """Fill only real holes: an empty pixel inside the hair (hair on 3+ of its 4
+    sides; all 4 on the face front, where open skin is meant to be). The hat
+    layer keeps its gaps, they show the hair underneath. Nothing else is drawn."""
+    part, layer, face = target.split(".")
+    if part == "head" and layer == "outer":
+        return rows
+    need = 4 if (part == "head" and face == "front") else 3
+    g = [list(r) for r in rows]
+    h, w = len(g), len(g[0])
+    for _ in range(2):
+        add = []
+        for y in range(h):
+            for x in range(w):
+                if g[y][x] != ".":
+                    continue
+                nb = [g[yy][xx] for yy, xx in ((y - 1, x), (y + 1, x), (y, x - 1), (y, x + 1))
+                      if 0 <= yy < h and 0 <= xx < w]
+                hair = [c for c in nb if c != "."]
+                edge = 4 - len(nb)                   # face border counts as hair only on head base
+                if len(hair) + (edge if part == "head" else 0) >= need and hair:
+                    add.append((y, x, max(set(hair), key=hair.count)))
+        for y, x, c in add:
+            g[y][x] = c
+    return ["".join(r) for r in g]
 
 
 if __name__ == "__main__":

@@ -26,8 +26,8 @@
 "SLLSLSSH",
 "SHLSLSSD",
 "SHLSLSSD",
-"LDLSH.LE",
-"HDLLH..E",
+"LDLSHSLE",
+"HDLLHHLE",
 "HDHHDHLD"
 ],
 "head.base.front": [
@@ -46,8 +46,8 @@
 "HSSLSLLS",
 "DSSLSLHS",
 "DSSLSLHS",
-"EL.HSLDL",
-"E..HLLDH",
+"ELSHSLDL",
+"ELHHLLDH",
 "DLHDHHDH"
 ],
 "head.base.back": [
@@ -130,7 +130,7 @@
 "ELDSHLHE",
 "EHELD...",
 "EDEHE...",
-"EDDDED.E"
+"EDDDEDEE"
 ],
 "head.base.front": [
 "DDDDDDDD",
@@ -150,7 +150,7 @@
 "EHLHSDLE",
 "...DLEDE",
 "...EHEDE",
-"E.DEDDDE"
+"EEDEDDDE"
 ],
 "head.base.back": [
 "HHEDHEHH",
@@ -201,7 +201,7 @@
 "body.outer.front": [
 ".....DHE",
 ".....HLD",
-".....LS.",
+".....LSS",
 "......SL",
 "........",
 "......S.",
@@ -225,11 +225,11 @@
 "DDDDDDDD"
 ],
 "head.base.bottom": [
-"EEE.DEEE",
+"EEEEDEEE",
 "EDE..EDE",
-"E.D..D.E",
+"EDD..DDE",
 "D......D",
-"........",
+"D......D",
 "D......D",
 "D......D",
 "D......D"
@@ -240,8 +240,8 @@
 "LSLSSLSD",
 "DSLSSLSD",
 "ELDSSLSD",
-"ELELSLL.",
-"EDELLDL.",
+"ELELSLLD",
+"EDELLDLD",
 "EEEDLDDD"
 ],
 "head.base.front": [
@@ -260,8 +260,8 @@
 "DSLSSLSL",
 "DSLSSLSD",
 "DSLSSDLE",
-".LLSLELE",
-".LDLLEDE",
+"DLLSLELE",
+"DLDLLEDE",
 "DDDLDEEE"
 ],
 "head.base.back": [
@@ -316,9 +316,9 @@
 ],
 "body.outer.top": [
 "EEEDEEEE",
-"EEE.DEEE",
+"EEEDDEEE",
 "EDE..EDE",
-"D.D..D.D"
+"DDD..DDD"
 ],
 "body.outer.front": [
 "D.D..D.D",
@@ -327,8 +327,8 @@
 "........",
 ".S....S.",
 ".SS..SS.",
-"SS....SS",
-"S.S..S.S",
+"SSS..SSS",
+"SSS..SSS",
 "..S..S..",
 "S......S",
 "........",
@@ -376,8 +376,8 @@
 "LSLSSLSL",
 "LSLSSLSL",
 "HSLSSLSH",
-"DLHSSHL.",
-"DHDLLDH.",
+"DLHSSHLH",
+"DHDLLDHE",
 "EDEHHEDE"
 ],
 "head.base.front": [
@@ -396,8 +396,8 @@
 "LSLSSLSL",
 "LSLSSLSL",
 "HSLSSLSH",
-".LHSSHLD",
-".HDLLDHD",
+"HLHSSHLD",
+"EHDLLDHD",
 "EDEHHEDE"
 ],
 "head.base.back": [
@@ -489,14 +489,14 @@
 "body.outer.front": [
 "EDE..EDE",
 "DHD..DHD",
-"DL....LD",
+"DLL..LLD",
 "HSL..LSH",
 "LSS..SSL",
 "LSS..SSL",
 "LSS..SSL",
 "HSL..LSH",
 "DL....LD",
-"D......D",
+"DH....HD",
 ".H....H.",
 "........"
 ],
@@ -782,7 +782,7 @@
 "EE....EE",
 "ED....DE",
 "DH....HD",
-"D......D",
+"DS....SD",
 "HS....SH",
 ".H....H.",
 "........",
@@ -835,11 +835,11 @@
 "head.base.bottom": [
 "EL....LE",
 "EL....LE",
-".EL..LE.",
-".E.E..E.",
-".E.E..E.",
-".E.E..E.",
-"....E.E.",
+"EEL..LEE",
+"EEEE..EE",
+".EEE..E.",
+".E.E..EE",
+"...EEEEE",
 "EEEEHEHE"
 ],
 "head.base.right": [
@@ -850,7 +850,7 @@
 "LSLSSLSL",
 "LSDSS..L",
 "DSDSL..D",
-"ELELDE.E"
+"ELELDEEE"
 ],
 "head.base.front": [
 "EDDEDDDE",
@@ -870,7 +870,7 @@
 "LSLSSLSL",
 "L..SSDSL",
 "D..SLDSD",
-"E.ELDEDE"
+"EEELDEDE"
 ],
 "head.base.back": [
 "EDELDEDE",
@@ -923,8 +923,8 @@
 "...LD..."
 ],
 "body.outer.top": [
-".E.EE.E.",
-".E.EE.E.",
+".EEEEEE.",
+".EEEEEE.",
 "EEE..EEE",
 "EE....EE"
 ],
