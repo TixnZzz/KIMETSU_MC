@@ -159,7 +159,6 @@ public final class CharacterCreationScreen extends Screen {
             SkinPainter.paint(previewTexture.getPixels(), look);
             previewTexture.upload();
         }
-        ClientAppearance.mapLook(PREVIEW_ID, look); // the 3D hair layer reads the look from the skin
         ClientAsset.ResourceTexture asset = new ClientAsset.ResourceTexture(PREVIEW_ID, PREVIEW_ID);
         previewSkin = PlayerSkin.insecure(asset, null, null, look.female() ? PlayerModelType.SLIM : PlayerModelType.WIDE);
     }
@@ -173,7 +172,6 @@ public final class CharacterCreationScreen extends Screen {
     @Override
     public void removed() {
         if (minecraft != null && previewTexture != null) {
-            ClientAppearance.unmapLook(PREVIEW_ID);
             minecraft.getTextureManager().release(PREVIEW_ID);
             previewTexture = null;
         }
