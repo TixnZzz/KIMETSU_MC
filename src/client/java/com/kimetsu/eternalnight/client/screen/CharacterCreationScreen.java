@@ -641,6 +641,9 @@ public final class CharacterCreationScreen extends Screen {
         private PreviewDoll(Minecraft minecraft) {
             super(minecraft.level, new GameProfile(UUID.nameUUIDFromBytes("kimetsu:creation_preview".getBytes()),
                     "preview"));
+            // A fresh RemotePlayer shows no outer layers; turn on hat, jacket, sleeves and pants
+            // (every part except the cape) so the hair's hat layer shows in the preview.
+            getEntityData().set(DATA_PLAYER_MODE_CUSTOMISATION, (byte) 0x7E);
         }
 
         @Override
