@@ -34,7 +34,7 @@ def ramp(base):
 SYMBOLS = {
     # skin and face
     "s": "skin", "z": "skin_shadow", "y": "skin_light", "B": "blush", "m": "mouth",
-    "K": "lash", "W": "eye_white", "I": "eye", "i": "eye_light", "G": "eye_glow",
+    "K": "lash", "W": "eye_white", "I": "eye", "V": "eye_dark", "i": "eye_light", "G": "eye_glow",
     # hair
     "H": "hair", "D": "hair_dark", "E": "hair_deep", "L": "hair_light", "S": "hair_shine",
     "Y": "tip", "T": "tip_dark",
@@ -60,7 +60,7 @@ def palette(skin, hair, tip, eye, cloth, cloth2, obi, motif="#e8e0d0", accent="#
     t = ramp(tip or hair)
     p["tip"], p["tip_dark"] = t[""], t["_dark"]
     e = ramp(eye)
-    p.update({"eye": e["_dark"], "eye_light": e["_light"], "eye_glow": e["_shine"],
+    p.update({"eye": e[""], "eye_dark": e["_deep"], "eye_light": e["_shine"], "eye_glow": e["_light"],
               "eye_white": "#f4f1ea", "lash": _out(tuple(v * .25 for v in _hex(hair)))})
     for name, base in (("cloth", cloth), ("cloth2", cloth2)):
         r = ramp(base)
@@ -97,22 +97,36 @@ DOTS8 = ["." * 8] * 8
 
 # --------------------------------------------------------------------------- eyes (rows 5-6, x1-2 / x5-6)
 # '.' keeps whatever the fringe drew (framing locks at x0/x7).
+# Eyes: rows 4-7 of the head front (row 4 = upper lash over the fringe tips,
+# 5-6 = eye, 7 = lower lid / mouth). Right eye x0-2, left eye x5-7.
+# W white, I iris, V pupil, i catchlight, G glow, K lash, z lid shadow.
 EYES = {
-    "Round":  [".KKssKK.", ".IissiI.", "...m...."],
-    "Sharp":  [".zKssKz.", ".KIssIK.", "...m...."],
-    "Gentle": [".KKssKK.", ".IissiI.", ".B.m..B."],
-    "Wide":   ["KKKssKKK", "WIissiIW", "...m...."],
-    "Demon Slit": [".KKssKK.", ".GKssKG.", "..zmmz.."],
+    # big rounded: no lash corners, catchlight, round bottom
+    "Round":      ["sKKssKKs", "WiIssIiW", "sVIssIVs", "...m...."],
+    # tsurime: thin straight lid, lash wing up-out, white inside, one-row iris
+    "Sharp":      ["KKzsszKK", "zWVssVWz", "sszsszss", "...m...."],
+    # tareme: low soft eye, lash only above, white outer-low (droop)
+    "Gentle":     ["........", "sKKssKKs", "WIissiIW", "...m...."],
+    # tall sparkly: three rows of iris, lower lid
+    "Wide":       ["KKKssKKK", "WiIssIiW", "WIVssVIW", "szzmszzs"],
+    # demon: glowing iris with a vertical slit pupil, red lid shadow
+    "Demon Slit": ["KKKssKKK", "WGVssVGW", "zGVssVGz", "..zmmz.."],
 }
 
 
 def face(eyes, female):
     rows = deepcopy(EYES[eyes])
-    if female and eyes != "Gentle":
-        rows[2] = ".B.m..B."
     if female:
-        rows[0] = rows[0][:1] + "K" + rows[0][2:6] + "K" + rows[0][7:] if eyes != "Wide" else rows[0]
-    return [px("head.base.front", rows, at=(0, 5))]
+        r0 = list(rows[0] if rows[0] != "........" else rows[1])
+        r0[0], r0[7] = "K", "K"                      # outer lash flick
+        if rows[0] == "........":
+            rows[1] = "".join(r0)
+        else:
+            rows[0] = "".join(r0)
+        r3 = list(rows[3])
+        r3[1] = r3[6] = "B"                          # blush
+        rows[3] = "".join(r3)
+    return [px("head.base.front", rows, at=(0, 4))]
 
 
 # --------------------------------------------------------------------------- hair parts
