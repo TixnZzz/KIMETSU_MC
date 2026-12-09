@@ -214,27 +214,47 @@ def back(kind):
 
 
 def long_body(length=12, tips=True, front=True, ragged=False):
-    """Long hair down the back (and over the shoulders in front)."""
-    rows = []
+    """Long hair as separate pieces: back hair split into three clumps (gaps + staggered
+    ends), a loose lock on each side of the face over the chest, and a lock on each shoulder."""
     pat = ["HHHHHHHH", "HHHHHHHH", "HHDHHDHH", "HHDHHDHH", "HHDHHDHH", "HDHHHHDH", "HDHHHHDH",
            "HDHHHHDH", "HHDHHDHH", "HHDHHDHH", "HDHHHHDH", "HDHHHHDH"]
-    for y in range(12):
-        rows.append(pat[y] if y < length else "x" * 8)
-    if tips and length >= 3:
-        rows[length - 3] = rows[length - 3].replace("H", "Y", 2)
-        rows[length - 2] = "YYYHHYYY"
-        rows[length - 1] = "xYxYYxYx" if not ragged else "YxYxxYxY"
-    elif length >= 1:
-        rows[length - 1] = "xHxHHxHx" if not ragged else "HxHxxHxH"
-    ops = [px("body.outer.back", rows)]
+    # clumps: (x0, x1, length offset); the gap columns open from row 4 down
+    clumps = [(0, 2, 0), (3, 4, -2 if not ragged else -3), (5, 7, -1)]
+    grid = [["x"] * 8 for _ in range(12)]
+    for x0, x1, off in clumps:
+        n = max(2, min(12, length + off))
+        for y in range(n):
+            for x in range(x0, x1 + 1):
+                grid[y][x] = pat[y][x]
+        if tips and n >= 3:
+            for x in range(x0, x1 + 1):
+                grid[n - 1][x] = "Y"
+                if (x + x0) % 2 == 0:
+                    grid[n - 2][x] = "Y"
+            grid[n - 1][x0 if ragged else x1] = "x"
+        elif n >= 1:
+            grid[n - 1][x0] = "x"
+    for y in range(4, 12):                                # gaps between clumps (see-through)
+        for gx in (2, 5):
+            if y < 11 and grid[y][gx] != "x" and y % 3 != 0:
+                grid[y][gx] = "x"
+    ops = [px("body.outer.back", ["".join(r) for r in grid])]
     side_rows = [("H" if y < length - 1 else "x") + "xxx" for y in range(12)]
     ops += body_sides([r[::-1] for r in side_rows])  # left face: col 3 meets the back
     if front:
         n = min(length, 7)
-        f = ["HHxxxxHH", "HDxxxxDH", "HDxxxxDH", "HHxxxxHH", "DHxxxxHD", "YDxxxxDY", "xYxxxxYx"][:n]
-        if not tips:
-            f = [r.replace("Y", "H") for r in f]
-        ops.append(px("body.outer.front", f + ["x" * 8] * (12 - n)))
+        # loose locks (ปอย): each side lock is 2 wide, own length, own tip
+        L = ["HD", "HD", "DH", "HD", "DH", "YD", "xY"][:n]
+        Rr = ["DH", "DH", "HD", "DH", "HD", "xY"][:max(n - 1, 0)]
+        rows = []
+        for y in range(12):
+            l = L[y] if y < len(L) else "xx"
+            r = Rr[y] if y < len(Rr) else "xx"
+            if not tips:
+                l, r = l.replace("Y", "H"), r.replace("Y", "H")
+            rows.append(l + "xxxx" + r)
+        ops.append(px("body.outer.front", rows))
+        # shoulder lock: one strand falling past each shoulder on the arm tops is skipped (arms differ per outfit)
     return ops
 
 
