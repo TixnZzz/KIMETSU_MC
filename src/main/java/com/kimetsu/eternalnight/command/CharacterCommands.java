@@ -93,6 +93,7 @@ public final class CharacterCommands {
             case NO_CHARACTER -> source.sendFailure(Component.literal("That player has no KIMETSU character."));
             case INVALID -> source.sendFailure(Component.literal("Name must be 3 to 16 letters, numbers or _."));
             case TAKEN -> source.sendFailure(Component.literal("That name is already taken."));
+            case SAVE_FAILED -> source.sendFailure(Component.literal("Unable to save the new name. Nothing changed."));
         }
         return 0;
     }

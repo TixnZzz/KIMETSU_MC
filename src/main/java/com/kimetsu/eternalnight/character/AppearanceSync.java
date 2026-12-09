@@ -179,7 +179,7 @@ public final class AppearanceSync {
     // Admin rename
     // ---------------------------------------------------------------------
 
-    public enum RenameResult { OK, NO_CHARACTER, INVALID, TAKEN }
+    public enum RenameResult { OK, NO_CHARACTER, INVALID, TAKEN, SAVE_FAILED }
 
     public static RenameResult rename(ServerPlayer target, String name) {
         MinecraftServer server = target.level().getServer();
@@ -193,9 +193,22 @@ public final class AppearanceSync {
         } catch (IOException exception) {
             return RenameResult.TAKEN;
         }
-        if (!CharacterCore.update(target, profile -> profile.displayName = name)) {
+        Optional<CharacterProfile> found = CharacterCore.get(target);
+        if (found.isEmpty()) {
             return RenameResult.NO_CHARACTER;
         }
+        CharacterProfile profile = found.get();
+        String previous = profile.displayName;
+        profile.displayName = name;
+        try {
+            CharacterStorage.save(server);
+        } catch (IOException exception) {
+            // Not saved: put the old name back so memory and disk agree.
+            profile.displayName = previous;
+            KIMETSUETERNALNIGHT.LOGGER.error("Unable to save KIMETSU character rename", exception);
+            return RenameResult.SAVE_FAILED;
+        }
+        com.kimetsu.eternalnight.progression.Progression.refresh(target);
         broadcast(target);
         return RenameResult.OK;
     }
