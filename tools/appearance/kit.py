@@ -10,8 +10,6 @@ left face's column 0 meets the front; right faces are mirrored.
 """
 from copy import deepcopy
 
-import men20
-
 # --------------------------------------------------------------------------- colour
 
 def _hex(c):
@@ -256,10 +254,9 @@ def tail(cx, width, top, length, tie=True, braid=False, face_="body.outer.back")
 
 # --------------------------------------------------------------------------- styles
 # Each style: fringe, side kind, back kind, extra ops builder, female?
-def style_ops(name, female):
-    if not female:
-        return men20.ops(name)
-    return [px(t, rows) for t, rows in WOMEN[name].items()]
+def style_ops(name, female=False):
+    """Hair is shared: any style fits either body (none of them uses the arms)."""
+    return [px(t, rows) for t, rows in HAIR[name].items()]
     S = STYLES_F
     f, sd, bk, extra = S[name]
     ops = [px("head.base.top", CAP_TOP), px("head.outer.top", ["HHHHHHHH"] + ["HxxxxxxH"] * 6 + ["HLLHHLLH"])]
@@ -484,12 +481,15 @@ def _updo():
     return _bun(0) + _kanzashi() + [px("head.base.back", CAP_BACK[:6] + ["zDzzDzzD", "ssssssss"])]
 
 
-STYLES_M = {n: None for n in men20.NAMES}   # drawn by men20.py from the reference sheet
-
 import json as _json
 import os as _os
-WOMEN = _json.load(open(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "women_hair.json")))
-STYLES_F = {n: None for n in WOMEN}   # tone grids made by women_from_refs.py from Tin's hair picks
+_HERE = _os.path.dirname(_os.path.abspath(__file__))
+# tone grids made by women_from_refs.py from Tin's hair picks: 10 from the
+# men's skins, then 8 from the women's. One list, both bodies can use any.
+HAIR = {**_json.load(open(_os.path.join(_HERE, "men_hair.json"))),
+        **_json.load(open(_os.path.join(_HERE, "women_hair.json")))}
+STYLES = {n: None for n in HAIR}
+STYLES_M = STYLES_F = STYLES
 
 
 # --------------------------------------------------------------------------- body / outfits

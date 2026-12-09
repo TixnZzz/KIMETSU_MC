@@ -20,8 +20,8 @@ class SkinKitTest {
             assertEquals(HairStyles.count(female), names.size());
             assertEquals(HairStyles.count(female), new HashSet<>(names).size(), "duplicate style name");
         }
-        assertEquals(HairStyles.MALE_COUNT, Appearance.hairNames(0).length);
-        assertEquals(HairStyles.FEMALE_COUNT, Appearance.hairNames(1).length);
+        assertEquals(HairStyles.COUNT, Appearance.hairNames(0).length);
+        assertArrayEquals(Appearance.hairNames(0), Appearance.hairNames(1), "both bodies share one hair list");
     }
 
     @Test

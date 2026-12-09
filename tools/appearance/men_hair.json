@@ -1,0 +1,1072 @@
+{
+"Side Swept": {
+"head.base.top": [
+"SLHDHLSS",
+"LHDEDHLS",
+"HDEEEDHL",
+"DEEEEEDH",
+"HDEEEDHL",
+"HDEEEDHL",
+"LHDEDHLS",
+"SLHDHLSS"
+],
+"head.base.bottom": [
+"EEEEEEEE",
+"EEEEEEEE",
+"E......E",
+"........",
+"........",
+"........",
+"........",
+"........"
+],
+"head.base.right": [
+"SSSSSHLS",
+"SLSSLDHL",
+"LHSLHEDH",
+"HDLHDEED",
+"DEHDEEEE",
+"EEDEE..E",
+"EEEE....",
+"EEE....."
+],
+"head.base.front": [
+"SDDHLDHS",
+"LEEDHEDL",
+"HEEEDEEH",
+"D..EE.ED",
+"E...E..E",
+"E......E",
+"........",
+"........"
+],
+"head.base.left": [
+"SHLSSSSL",
+"LDHLSSSH",
+"HEDHLSLD",
+"DEEDHLHE",
+"EEEEDHDE",
+"E..EEDEE",
+"....EEEE",
+".....EEE"
+],
+"head.base.back": [
+"SHSLSHSS",
+"SDSHLDSL",
+"LELDHESH",
+"HEHEDELD",
+"DEDEEEHE",
+"EEEEEEDE",
+"EEEEEEEE",
+"EEEEEEEE"
+],
+"head.outer.top": [
+"........",
+"........",
+"........",
+"........",
+"........",
+"........",
+"........",
+"..HD.D.."
+],
+"head.outer.right": [
+"........",
+"........",
+".......H",
+"......ED",
+"......EE",
+".......E",
+"........",
+"........"
+],
+"head.outer.front": [
+"..HD.D..",
+".HDE.E..",
+"HDE.....",
+"D......D",
+"E......E",
+"E......E",
+"........",
+"........"
+],
+"head.outer.left": [
+"........",
+"........",
+"........",
+"D.......",
+"E.......",
+"E.......",
+"........",
+"........"
+]
+},
+"Long Fringe": {
+"head.base.top": [
+"EEEEEEEE",
+"EEDEDEDE",
+"EDDDDDEE",
+"EEDDHDDE",
+"EDDHDDEE",
+"EEDDDDDE",
+"EDEDEDEE",
+"EEEEEEEE"
+],
+"head.base.bottom": [
+"EEEEEEEE",
+"EEDEDEDE",
+"EDDDDDEE",
+"E......E",
+"E......E",
+"E......E",
+"........",
+"........"
+],
+"head.base.right": [
+"EEEEEEEE",
+"HEHEHEHE",
+"HEHEHEHE",
+"DEDEDEDE",
+"LHLDLHLD",
+"HEHEH..E",
+"HEHEH...",
+"EEEEEEE."
+],
+"head.base.front": [
+"EEEEEEEE",
+"EHEHEHEH",
+"E......H",
+"E......E",
+"D......D",
+"E......E",
+"........",
+"........"
+],
+"head.base.left": [
+"EEEEEEEE",
+"HEHEHEHE",
+"HEHEHEHE",
+"EEDDDEDE",
+"DHLELHLD",
+"E..EHEHE",
+"...EHEHE",
+".EEEEEEE"
+],
+"head.base.back": [
+"EEEEEEEE",
+"EHEHEHEE",
+"EHEHEHEE",
+"EDEDEDEE",
+"DLHLDLHL",
+"EHEHEHEH",
+"EHEHEHEH",
+"EEEEEEEE"
+],
+"head.outer.right": [
+"........",
+"..EEE..E",
+".HDEE.DE",
+"LHHDD.HD",
+".LLHH.LH",
+"SSSL..SL",
+".S....SS",
+"........"
+],
+"head.outer.front": [
+".DE..EE.",
+"EEEEEEEE",
+"EDD..DDE",
+"ED....DE",
+"DH....HD",
+"H......H",
+"L......L",
+"........"
+],
+"head.outer.left": [
+"........",
+"E..EEE..",
+"ED.EEDH.",
+"DH.DDHHL",
+"HH.DHHL.",
+"LL..LLSS",
+"SS....S.",
+"........"
+],
+"head.outer.back": [
+"........",
+"......E.",
+".EE..EE.",
+".DEE.EE.",
+"SLHDEEEE",
+".SSLHHD.",
+"S.S.SS.S",
+"........"
+]
+},
+"Shaggy Layers": {
+"head.base.top": [
+"EEEDDEEE",
+"ELDEDSDE",
+"EDDEDDLE",
+"DSLEDEDD",
+"DDEDELSD",
+"ELDDEDDE",
+"EDSDEDLE",
+"EEEEEEEE"
+],
+"head.base.bottom": [
+"EEEDDEEE",
+"EDELLEDE",
+"ELDLLDLE",
+"DLDSSDLD",
+"DE....ED",
+"E......E",
+"........",
+"........"
+],
+"head.base.right": [
+"EEEDEEEE",
+"EDELEEDE",
+"ELDLDDLE",
+"DLDSSDLD",
+"DLDSLDLD",
+"ELDLD..E",
+"EDELE...",
+"EEEDEE.."
+],
+"head.base.front": [
+"EEEDDEEE",
+"EDELLEDE",
+"ELDLDELE",
+"DE....ED",
+".......D",
+".......E",
+"........",
+"........"
+],
+"head.base.left": [
+"EEEEDEEE",
+"EDEELEDE",
+"ELDDLDLE",
+"DLDSSDLD",
+"DLDLSDLD",
+"E..DLDLE",
+"...ELEDE",
+"..EEDEEE"
+],
+"head.base.back": [
+"EEEDEEEE",
+"EDELEEDE",
+"ELDLDDLE",
+"DLDSSDLD",
+"DLDSLDLD",
+"ELDLDDLE",
+"EDELEEDE",
+"EEEDEEEE"
+],
+"head.outer.top": [
+"..ED.E..",
+"...E....",
+"EDD...LE",
+"D.LE.E.D",
+"..E..LS.",
+"E.DD...E",
+"........",
+".D.D.H.."
+],
+"head.outer.right": [
+"..ED.E.E",
+"E.E.....",
+".L.L.D.L",
+"D.DSS...",
+"DLD.LDLE",
+".L.L....",
+"E..L....",
+"........"
+],
+"head.outer.front": [
+"ED.D.H..",
+".LLLDLEE",
+"LDELL.D.",
+"DE.DL.LD",
+"E..ED.E.",
+"....E..E",
+"........",
+"........"
+],
+"head.outer.left": [
+"..E.DE..",
+"E....E.E",
+"..D.L.L.",
+"D..SSD.D",
+".LDL.DLD",
+"E...L.L.",
+"....L..E",
+"........"
+],
+"head.outer.back": [
+"..E.EE..",
+"E.E...DE",
+".L..DDL.",
+"D.D....D",
+"DLDSL.LD",
+".L.L.D..",
+"E.E....E",
+"........"
+]
+},
+"Spiky Streak": {
+"head.base.top": [
+"EEEEEEEE",
+"EEDSSDEE",
+"EEEEEEEE",
+"EDSSSSDE",
+"EDDDDDDE",
+"EEEEEEEE",
+"EEDSSDEE",
+"EEEEEEEE"
+],
+"head.base.bottom": [
+"EEEEEEEE",
+"EEEDDEEE",
+"EDEDSEDE",
+"ESEDSESE",
+"ESEDDESE",
+"E......E",
+"........",
+"........"
+],
+"head.base.right": [
+"EEEEEEEE",
+"EEEEEEEE",
+"EDEDDEDE",
+"ESESDESE",
+"ESDSDDSE",
+"EDESDEDE",
+"EEEDD..E",
+"EEEEE..."
+],
+"head.base.front": [
+"EEDSDDSE",
+"DSDSEDSE",
+"EDEDEEDE",
+"ED.DE.EE",
+"E......E",
+"E......E",
+"........",
+"........"
+],
+"head.base.left": [
+"EEEEEEEE",
+"EEEEEEEE",
+"EDEDDEDE",
+"ESEDSESE",
+"ESDDSDSE",
+"EDEDSEDE",
+"E..DDEEE",
+"...EEEEE"
+],
+"head.base.back": [
+"EEEEEEEE",
+"EEEEEEEE",
+"EDEDDEDE",
+"ESESDESE",
+"ESDSDDSE",
+"EDESDEDE",
+"EEEDDEEE",
+"EEEEEEEE"
+],
+"head.outer.top": [
+"E...E.E.",
+".E......",
+"E....E.E",
+"EDS.....",
+".....DDE",
+"EEE...EE",
+"........",
+"....DES."
+],
+"head.outer.right": [
+"E.EE.E..",
+"..E..E.E",
+"..E....E",
+".S......",
+".S.S.D..",
+"E..S.E.E",
+"E....E.E",
+"........"
+],
+"head.outer.front": [
+"....DES.",
+"E..SDESE",
+"EDEDEEDE",
+".DED.E.E",
+"EE.E...E",
+"E......E",
+"........",
+"........"
+],
+"head.outer.left": [
+"..EE.E..",
+"E..E.E..",
+"E..D.E..",
+".....ES.",
+"..D.S.S.",
+"E.E....E",
+"E.E....E",
+"........"
+],
+"head.outer.back": [
+".E.E...E",
+".E..E.E.",
+"....D...",
+".S..DE..",
+"........",
+"E......E",
+"E.EDDE.E",
+"........"
+]
+},
+"Fade Fringe": {
+"head.base.top": [
+"LLSSSLSL",
+"SSSLSSSS",
+"LLHHHLLL",
+"SSSLSSSS",
+"SSSLSSSS",
+"SSSSSSSS",
+"LSLLSSSL",
+"LLLLLLLL"
+],
+"head.base.bottom": [
+"EEEEDEEE",
+"EEEEDEEE",
+"EDEEDEDE",
+"DDDDDDDD",
+"E......E",
+"E......E",
+"........",
+"........"
+],
+"head.base.right": [
+"LSLSSSLL",
+"LSHSLSHD",
+"DSHSLSHE",
+"DLDSHLDE",
+"EHDSDHEE",
+"EDELE..E",
+"EEEHE..E",
+"EEEDEE.."
+],
+"head.base.front": [
+"LLLLLLLL",
+"DLLLLLLD",
+"EEDDDDEE",
+"E......E",
+"E......E",
+"E......E",
+"E......E",
+"........"
+],
+"head.base.left": [
+"LLSSSLSL",
+"DHSLSHSL",
+"EHSLSHSD",
+"EDLHSDLD",
+"EEHDSDHE",
+"E..ELEDE",
+"E..EHEEE",
+"..EEDEEE"
+],
+"head.base.back": [
+"LSLSSSLL",
+"LSHSLSLL",
+"DSHSLSLD",
+"DLDSHLLD",
+"EHDSDHDE",
+"EDELEDEE",
+"EEEHEEEE",
+"EEEDEEEE"
+],
+"head.outer.top": [
+"........",
+"........",
+".L.H.LL.",
+"...L.S..",
+"........",
+"..S..S..",
+"..LLL...",
+"........"
+],
+"head.outer.right": [
+"........",
+".S.SLS..",
+"..HS..H.",
+"DLD..L..",
+"EH.SD.EE",
+"..EL...E",
+"E.EDE...",
+"........"
+],
+"head.outer.front": [
+"........",
+"..SSHS..",
+".HSLHSH.",
+".DLHDLD.",
+"ED.HE.DE",
+"E...E..E",
+"........",
+"........"
+],
+"head.outer.left": [
+"........",
+"..SLS.S.",
+".H..SH..",
+"..L..DLD",
+"EE.DS.HE",
+"E...LE..",
+"...EDE.E",
+"........"
+],
+"head.outer.back": [
+"........",
+".S.S.SL.",
+"..HS....",
+"DL..HLHD",
+"E.DSD..E",
+"..EL..E.",
+"E..H...E",
+"........"
+]
+},
+"Fluffy Fringe": {
+"head.base.top": [
+"LLELLELL",
+"LSDLLDSL",
+"EDDSSDDE",
+"LSDSSDSL",
+"LSDLLDSL",
+"EDDSSDDE",
+"LLHSSHLL",
+"LLHLLHLL"
+],
+"head.base.bottom": [
+"...HH...",
+"...DD...",
+"...DD...",
+"HDDDDDDH",
+"H......H",
+"........",
+"........",
+"........"
+],
+"head.base.right": [
+"LLELLELL",
+"LLDLLELL",
+"LLDSSELL",
+"SSESSDSS",
+"SSELLESS",
+"LLEL..LL",
+"HHEH..HD",
+"EEEHH..."
+],
+"head.base.front": [
+"LLHLLHLL",
+"LHHHHHHL",
+"LHHHHHHL",
+"L......L",
+"H......H",
+"D......D",
+"E......E",
+"........"
+],
+"head.base.left": [
+"LLELLELL",
+"LLELLDLL",
+"LLESSDLL",
+"SSDSSESS",
+"SSELLESS",
+"LL..LELL",
+"DH..HEHH",
+"...HHEEE"
+],
+"head.base.back": [
+"LLELLELL",
+"LLDLLELL",
+"LLESSELL",
+"SSESSDSS",
+"SSELLESS",
+"LLELLELL",
+"HHEHHEHH",
+"EEEHHEEE"
+],
+"head.outer.top": [
+".L....L.",
+"LS.LL.SL",
+"...SS...",
+".S.SS.S.",
+"L..LL..L",
+"...SS...",
+"........",
+"..HLLHL."
+],
+"head.outer.right": [
+"........",
+".L..L...",
+"LL.SS...",
+"...SS...",
+"S..LL..H",
+"LL.L...H",
+"HH.H....",
+"........"
+],
+"head.outer.front": [
+"........",
+"..HSSH..",
+".SDSSDS.",
+".LDLLDL.",
+"HHEL..HH",
+"D......D",
+"........",
+"........"
+],
+"head.outer.left": [
+"......L.",
+"....L..L",
+"...SS.L.",
+"...SS.SS",
+"H..LL.SS",
+"H...L...",
+".......H",
+"........"
+],
+"head.outer.back": [
+".L....L.",
+"L......L",
+".L.SS..L",
+"SS.SS.S.",
+"SS.LL.SS",
+".L.LL.LL",
+"...HH...",
+"........"
+]
+},
+"Spiky Short": {
+"head.base.top": [
+"HHEHHHHH",
+"SHHHSESH",
+"HEHSHEHS",
+"EEHSESHS",
+"HHHSHSHH",
+"SESEHSEH",
+"HSHHSHEH",
+"HSESHEHH"
+],
+"head.base.right": [
+"SHHEHSHH",
+"HHESHHHH",
+"HSHHSHHH",
+"EHSS....",
+"SEEH....",
+"SHHH....",
+"HHHH....",
+"........"
+],
+"head.base.front": [
+"HESHEHES",
+"SHEEHEHE",
+"........",
+"........",
+"........",
+"........",
+"........",
+"........"
+],
+"head.base.left": [
+"HHSHSHHH",
+"HSESHESH",
+"HHHSESHE",
+"....ESHS",
+"....HHEH",
+"....HHEE",
+"....HHHH",
+"........"
+],
+"head.base.back": [
+"HSHEHSHE",
+"HHHSHSEH",
+"ESEEHSSH",
+"SHSHEESH",
+"HSSHSHHS",
+"HHHSESEH",
+"HHESHHSH",
+"H......H"
+],
+"head.outer.top": [
+".SEHHHH.",
+"SSHHSESH",
+"SEHSHEHS",
+"EEHSESHS",
+"HHHSHSHH",
+"SESEHSEH",
+"HSHHSHEH",
+".SESHEH."
+],
+"head.outer.right": [
+".HSESSH.",
+"HSESHHHH",
+"HESSSH.H",
+"EHESH...",
+"HEEH....",
+"SHH.....",
+"HH.H....",
+"........"
+],
+"head.outer.front": [
+".ESHESE.",
+"SHEEHEHE",
+"E...H..H",
+"H.......",
+"........",
+"........",
+"........",
+"........"
+],
+"head.outer.left": [
+".HSHSHH.",
+"HSESHESH",
+"H.HSESHE",
+"...HESH.",
+"....HEE.",
+".....HEE",
+"........",
+"........"
+],
+"head.outer.back": [
+".EHESHS.",
+"HSHSHSEH",
+"ESEEHSEH",
+"SHSHEESH",
+"HEEHSHHE",
+"EHHEESEH",
+".HE...HE",
+"........"
+]
+},
+"Messy Shag": {
+"head.base.top": [
+"EDLEDELE",
+"DSLDLELD",
+"LSLSLDLS",
+"LSLSLSLS",
+"ELLLLSLL",
+"DLESESLE",
+"DELLESED",
+"EEEEEEED"
+],
+"head.base.right": [
+"ELLSLELE",
+"LSSESLLD",
+"EEDDESLE",
+"LSSLEEDD",
+"ELLSEEE.",
+"LSEE..E.",
+"EEEE..E.",
+"EE......"
+],
+"head.base.front": [
+"ELSLELSL",
+"EELEELLS",
+"L......L",
+".......D",
+"........",
+"........",
+"........",
+"........"
+],
+"head.base.left": [
+"ELLSLLLE",
+"LSSELSSL",
+"EELLSLED",
+"EEDDESSL",
+".EEEEELL",
+".E..ELLE",
+".E..EEEL",
+"......EE"
+],
+"head.base.back": [
+"ELLELLEE",
+"SLEELSSL",
+"DELELEDE",
+"EEDDEELL",
+"LSSESSSE",
+"ELELELLL",
+"LSLELEDD",
+"EEEEE..E"
+],
+"head.outer.top": [
+".DLE.EL.",
+".SLDLEL.",
+".SLSLDL.",
+".SLSLSL.",
+"..LLLSL.",
+"..ESESL.",
+"..L.E...",
+"........"
+],
+"head.outer.right": [
+".LL.L...",
+"LSSESL..",
+".EDDE.LS",
+"LSSL..DS",
+"ELL...ES",
+".......L",
+"........",
+"........"
+],
+"head.outer.front": [
+".SL..LS.",
+"DL.D..L.",
+"........",
+"........",
+"........",
+"........",
+"........",
+"........"
+],
+"head.outer.left": [
+".....L..",
+"..SE.SSL",
+"EELLSLE.",
+"SE..ESSL",
+"LE.....L",
+".L......",
+"LS......",
+"........"
+]
+},
+"Tousled Crop": {
+"head.base.top": [
+"HHHHHHSH",
+"SHHDHHHH",
+"HHDEHDHH",
+"HHEEEDDH",
+"HHDEDHHH",
+"HDDHDHSH",
+"HHHHHHHS",
+"HHHSHHHH"
+],
+"head.base.bottom": [
+"EEEEEEEE",
+"EEEEEEEE",
+"EEEEEEEE",
+"EEEEEEEE",
+"........",
+"........",
+"........",
+"........"
+],
+"head.base.right": [
+"HSHHHDHH",
+"HHSHDDDH",
+"HHHHDEDD",
+"HDHHDEEE",
+"HDHDEE..",
+"DEDEEE..",
+"DEEEE...",
+"EEEE...."
+],
+"head.base.front": [
+"HDHHSHDH",
+"HDDHHDED",
+"DEEHDEEE",
+"E.EE..EE",
+"......E.",
+"........",
+"........",
+"........"
+],
+"head.base.left": [
+"HHDHSHHH",
+"HHDHHHHS",
+"DDEDHHHH",
+"EEEDHDHH",
+"..EDHDHH",
+"..EEDDDH",
+"...EDEDD",
+"....EEEE"
+],
+"head.base.back": [
+"HSHHHHSH",
+"HHHHHHHH",
+"HDHHHHDH",
+"HDHHHHDH",
+"HDHHHHDH",
+"DEDHHDED",
+"DEDHHDED",
+"EEEEEEEE"
+],
+"head.outer.top": [
+"........",
+"........",
+"........",
+"........",
+"........",
+"........",
+"........",
+"HEH.DH.."
+],
+"head.outer.right": [
+".......H",
+"........",
+".......H",
+"E......H",
+".......E",
+"E.......",
+"........",
+"........"
+],
+"head.outer.front": [
+"HEH.DH..",
+"........",
+"H.HH..DH",
+"H.HE..DD",
+"E.E...D.",
+"........",
+"........",
+"........"
+],
+"head.outer.left": [
+"........",
+"........",
+"H.......",
+"D......E",
+"........",
+".......E",
+"........",
+"........"
+],
+"head.outer.back": [
+"........",
+"........",
+"........",
+"EDHHHHDE",
+".EDHHDE.",
+"EDHHHHDE",
+"..EDDE..",
+"........"
+]
+},
+"Tied Back": {
+"head.base.top": [
+"EEEEEEEE",
+"EESEESEE",
+"ESSEESSE",
+"ESSEESSE",
+"EEEEEEEE",
+"EEEEEEEE",
+"EEEEEEEE",
+"EEEEEEEE"
+],
+"head.base.bottom": [
+"EEEEEEEE",
+"EEEEEEEE",
+"EEEEEEEE",
+"........",
+"........",
+"........",
+"........",
+"........"
+],
+"head.base.right": [
+"EEEEEEEE",
+"ESESEEEE",
+"ESESSESE",
+"ESESSESE",
+"ESESEEEE",
+"ESEEE..E",
+"EEEEE...",
+"EEEEEE.."
+],
+"head.base.front": [
+"EEEEEEEE",
+"EEEEEEEE",
+"E.EEEE.E",
+"...EE...",
+"........",
+"........",
+"........",
+"........"
+],
+"head.base.left": [
+"EEEEEEEE",
+"EEEESESE",
+"ESESSESE",
+"ESESSESE",
+"EEEESESE",
+"E..EEESE",
+"...EEEEE",
+"..EEEEEE"
+],
+"head.base.back": [
+"EEEEEEEE",
+"ESSEESSE",
+"ESSEESSE",
+"EESEESEE",
+"EESEESEE",
+"EESEESEE",
+"EEEEEEEE",
+"EEEEEEEE"
+],
+"head.outer.top": [
+"........",
+"........",
+"..EEEE..",
+"E.SEES.E",
+"ESEEEESE",
+"ESSEESSE",
+"EEE..EEE",
+"EES..SEE"
+],
+"head.outer.right": [
+"....EEEE",
+".......E",
+"........",
+"........",
+"........",
+"........",
+"........",
+"........"
+],
+"head.outer.front": [
+"ESE..HSE",
+"EESSSSEE",
+"..ESSE..",
+"...EE...",
+"........",
+"........",
+"........",
+"........"
+],
+"head.outer.left": [
+"EEEE....",
+"E.......",
+"........",
+"........",
+"........",
+"........",
+"........",
+"........"
+],
+"head.outer.back": [
+"........",
+"........",
+"........",
+"........",
+"........",
+"........",
+"........",
+".EEEEEE."
+]
+}
+}

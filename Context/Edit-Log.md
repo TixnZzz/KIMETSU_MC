@@ -3,9 +3,9 @@
 เขียนด้วย `tools/context/log-edit.py` เท่านั้น เก็บล่าสุด 10 งาน รายการเก่าอยู่ใน [archive/edit-log/](archive/edit-log/)
 
 <!-- log:start -->
-- 2026-12-09 13:38Z · Q-20261209-character-creation · tools/appearance/women_from_refs.py, women_hair.json, kit.py, skinkit.json, character/HairStyles, Appearance, tests
-  - แก้: รอบ 6: ผมหญิงเหลือ 8 ทรงจากสกินผมที่ Tin เลือก แปลงเป็นเฉด 5 ระดับ (เปลี่ยนสีได้) มีทั้ง base และ hat layer ผมยาวบนตัวย้ายไปชั้น jacket ทับเสื้อ; เก็บแค่ grid ไม่เก็บ PNG ต้นฉบับ
-  - ตรวจ: 2026-12-09 Java SkinKit 840 ลุคถูกกติกา ตรง Python ±1; Skin Toolkit ผ่าน 40 สกิน; ยังไม่ได้ลองในเกม; สิทธิ์ใช้งานสกินต้นฉบับยังไม่ได้ตรวจ
+- 2026-12-09 14:10Z · Q-20261209-character-creation · tools/appearance/{kit, women_from_refs, gallery}.py, tools/appearance/{men, women}_hair.json, tools/appearance/men20.py (deleted), HairStyles.java, Appearance.java, skinkit.json, tests + goldens
+  - แก้: Men's hair = Tin's 10 skins (base + hat, recolourable); hair list merged to 18 shared by both bodies; stricter hole fill
+  - ตรวจ: JDK harness legal=1080 fails=0, golden +-1; gallery Skin Toolkit validation no errors; gradlew build on D:\bc
 - 2026-12-08 17:09Z · Q-20261209-breath-pixel-tex · tools/vfx/gen_breath_textures.py, assets/kimetsu/textures/particle/<12 สาย>_{band, band_glow, band_spikes, shard_0..3}.png
   - แก้: วาด texture เส้นฟันของปราณ 12 สายใหม่ให้เป็น pixel art แบบเดียวกับน้ำ/เพลิง (ใช้ลายเดิมของน้ำ/เพลิง สีของแต่ละธาตุ, หนามตามธาตุ)
   - ตรวจ: เทียบภาพขยาย 5 เท่ากับน้ำ/เพลิง; runClient โหลดได้ไม่มี missing texture; ของเดิมสำรองไว้ที่ scratchpad

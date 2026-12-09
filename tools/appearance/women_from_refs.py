@@ -1,6 +1,6 @@
-"""Turns hair-only skins (Tin's picks) into recolourable female hairstyles.
+"""Turns hair-only skins (Tin's picks) into recolourable hairstyles (any body).
 
-usage: women_from_refs.py out.json name1=skin1.png name2=skin2.png ...
+usage: women_from_refs.py out.json [--model=classic] name1=skin1.png name2=skin2.png ...
 
 Every opaque pixel is hair. Its brightness, relative to the darkest and
 lightest hair in that skin, picks one of five tones (E D H L S), so the game
@@ -23,9 +23,9 @@ def lum(c):
     return 0.3 * c[0] + 0.59 * c[1] + 0.11 * c[2]
 
 
-def convert(path):
+def convert(path, model="slim"):
     im = Image.open(path).convert("RGBA")
-    faces = layout("slim")
+    faces = layout(model)
     px = im.load()
     values = [lum(px[x, y]) for f in faces.values() for y in range(f.y, f.y + f.h)
               for x in range(f.x, f.x + f.w) if px[x, y][3] > 0]
@@ -54,12 +54,38 @@ def convert(path):
             if old:                                  # outer pixels win over moved base pixels
                 rows = ["".join(o if o != "." else n for o, n in zip(orow, nrow)) for orow, nrow in zip(old, rows)]
             grids[target] = rows
-    for target, rows in grids.items():
-        grids[target] = fill_holes(target, rows)
+    raw = dict(grids)
+    for target, rows in raw.items():
+        grids[target] = fill_holes(target, rows, raw)
     return grids
 
 
-def fill_holes(target, rows):
+# head base faces that meet at a side edge: (face, column) -> (other face, its column)
+SEAM = {("front", 0): ("right", 7), ("front", 7): ("left", 0),
+        ("right", 7): ("front", 0), ("right", 0): ("back", 7),
+        ("left", 0): ("front", 7), ("left", 7): ("back", 0),
+        ("back", 0): ("left", 7), ("back", 7): ("right", 0)}
+
+
+def _beyond(target, grids, y, x, h, w):
+    """Is the pixel just past this face's border hair? Head base only: a side
+    border counts when the face it joins has hair there, the top border joins
+    the crown. The bottom border is the neck and never counts."""
+    part, layer, face = target.split(".")
+    if part != "head" or layer != "base":
+        return 0
+    n = 0
+    if y == 0 and face != "top":
+        n += 1
+    for col in (0, w - 1):
+        if x == col and (face, col) in SEAM:
+            other, ocol = SEAM[(face, col)]
+            rows = grids.get(f"head.base.{other}")
+            n += bool(rows and rows[y][ocol] != ".")
+    return n
+
+
+def fill_holes(target, rows, grids):
     """Fill only real holes: an empty pixel inside the hair (hair on 3+ of its 4
     sides; all 4 on the face front, where open skin is meant to be). The hat
     layer keeps its gaps, they show the hair underneath. Nothing else is drawn."""
@@ -78,8 +104,7 @@ def fill_holes(target, rows):
                 nb = [g[yy][xx] for yy, xx in ((y - 1, x), (y + 1, x), (y, x - 1), (y, x + 1))
                       if 0 <= yy < h and 0 <= xx < w]
                 hair = [c for c in nb if c != "."]
-                edge = 4 - len(nb)                   # face border counts as hair only on head base
-                if len(hair) + (edge if part == "head" else 0) >= need and hair:
+                if hair and len(hair) + _beyond(target, grids, y, x, h, w) >= need:
                     add.append((y, x, max(set(hair), key=hair.count)))
         for y, x, c in add:
             g[y][x] = c
@@ -88,8 +113,12 @@ def fill_holes(target, rows):
 
 if __name__ == "__main__":
     out = {}
-    for arg in sys.argv[2:]:
+    args = sys.argv[2:]
+    model = "slim"
+    if args and args[0].startswith("--model="):
+        model = args.pop(0).split("=", 1)[1]
+    for arg in args:
         name, path = arg.split("=", 1)
-        out[name] = convert(path)
+        out[name] = convert(path, model)
     json.dump(out, open(sys.argv[1], "w"), indent=0)
     print("styles:", list(out))

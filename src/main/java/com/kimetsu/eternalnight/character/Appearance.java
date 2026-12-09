@@ -24,7 +24,7 @@ public final class Appearance {
             0xFFBC845E, 0xFFA56E4A, 0xFF8A5A3C, 0xFF6C4530, 0xFF4E3224
     };
 
-    /** Anime hairstyles ({@link HairStyles}): 20 for men, 8 for women, picked by index. */
+    /** Anime hairstyles ({@link HairStyles}): one shared list of 18, picked by index. */
     public static String[] hairNames(int body) {
         return HairStyles.names(body == 1);
     }

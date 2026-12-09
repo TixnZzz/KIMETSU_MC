@@ -41,3 +41,4 @@ design/audio/bda/render_*/
 design/audio/bda/.sfx-trash/
 design/audio/breath/render_*/
 design/audio/breath/.sfx-trash/
+__pycache__/
