@@ -3,9 +3,9 @@
 เขียนด้วย `tools/context/log-edit.py` เท่านั้น เก็บล่าสุด 10 งาน รายการเก่าอยู่ใน [archive/edit-log/](archive/edit-log/)
 
 <!-- log:start -->
-- 2026-12-09 08:50Z · Q-20261209-character-creation · tools/appearance/kit.py, golden.py, skinkit.json, character/SkinKit, Appearance, CharacterCreationScreen, test resources
-  - แก้: รอบ 4: ตา 5 แบบตามรูปอ้างอิง (ขนตาดำ+ตาขาว+ตาดำ), ผมสองชั้น (ฐานเข้ม hat layer สว่าง ปลายผมแตกลงมา) ชาย/หญิง, ผมยาวทับเสื้อ, สีผมสีเดียวไล่อ่อน-เข้ม เอาช่อง Tip Dye ออก
-  - ตรวจ: 2026-12-09 Java SkinKit บน JDK แยก: 1500 ลุคถูกกติกา, ตรง Python ±1; Skin Toolkit ผ่าน 62 สกิน; ยังไม่ได้ลองในเกม
+- 2026-12-09 09:18Z · Q-20261209-character-creation · tools/appearance/men20.py, kit.py, skinkit.json, character/SkinKit, HairStyles, Appearance, CharacterCreationScreen, tests
+  - แก้: รอบ 5: เอาปาก/แก้มออก, ยกตาขึ้น, ผมชายใหม่ 20 ทรงตามชีตอ้างอิง (men20.py: โปรไฟล์ต่อด้าน ทิศเส้นผม ไถข้าง 3 ระดับ เส้นผม 1px ไล่ 5 เฉด) หญิงคง 25 ทรง; จำนวนทรงแยกตามเพศ
+  - ตรวจ: 2026-12-09 Java SkinKit บน JDK แยก 1350 ลุคถูกกติกา ตรง Python ±1; Skin Toolkit ผ่าน 57 สกิน; ยังไม่ได้ลองในเกม
 - 2026-12-08 17:09Z · Q-20261209-breath-pixel-tex · tools/vfx/gen_breath_textures.py, assets/kimetsu/textures/particle/<12 สาย>_{band, band_glow, band_spikes, shard_0..3}.png
   - แก้: วาด texture เส้นฟันของปราณ 12 สายใหม่ให้เป็น pixel art แบบเดียวกับน้ำ/เพลิง (ใช้ลายเดิมของน้ำ/เพลิง สีของแต่ละธาตุ, หนามตามธาตุ)
   - ตรวจ: เทียบภาพขยาย 5 เท่ากับน้ำ/เพลิง; runClient โหลดได้ไม่มี missing texture; ของเดิมสำรองไว้ที่ scratchpad

@@ -17,17 +17,17 @@ class SkinKitTest {
     void twentyFiveUniqueStylesPerBody() {
         for (boolean female : new boolean[]{false, true}) {
             var names = SkinKit.hairNames(female);
-            assertEquals(HairStyles.COUNT, names.size());
-            assertEquals(HairStyles.COUNT, new HashSet<>(names).size(), "duplicate style name");
+            assertEquals(HairStyles.count(female), names.size());
+            assertEquals(HairStyles.count(female), new HashSet<>(names).size(), "duplicate style name");
         }
-        assertEquals(HairStyles.COUNT, Appearance.hairNames(0).length);
-        assertEquals(HairStyles.COUNT, Appearance.hairNames(1).length);
+        assertEquals(HairStyles.MALE_COUNT, Appearance.hairNames(0).length);
+        assertEquals(HairStyles.FEMALE_COUNT, Appearance.hairNames(1).length);
     }
 
     @Test
     void everyLookIsALegalSkin() {
         for (int body = 0; body < 2; body++) {
-            for (int hair = 0; hair < HairStyles.COUNT; hair++) {
+            for (int hair = 0; hair < HairStyles.count(body == 1); hair++) {
                 for (int eyes = 0; eyes < Appearance.EYES.length; eyes++) {
                     Appearance a = new Appearance();
                     a.body = body;
@@ -65,12 +65,16 @@ class SkinKitTest {
     @Test
     void differentStylesLookDifferent() {
         Set<Integer> hashes = new HashSet<>();
-        for (int hair = 0; hair < HairStyles.COUNT; hair++) {
-            Appearance a = new Appearance();
-            a.hair = hair;
-            hashes.add(java.util.Arrays.hashCode(SkinKit.render(a)));
+        for (int body = 0; body < 2; body++) {
+            hashes.clear();
+            for (int hair = 0; hair < HairStyles.count(body == 1); hair++) {
+                Appearance a = new Appearance();
+                a.body = body;
+                a.hair = hair;
+                hashes.add(java.util.Arrays.hashCode(SkinKit.render(a)));
+            }
+            assertEquals(HairStyles.count(body == 1), hashes.size(), "two styles paint the same skin");
         }
-        assertEquals(HairStyles.COUNT, hashes.size(), "two styles paint the same skin");
     }
 
     @Test

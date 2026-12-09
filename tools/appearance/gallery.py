@@ -71,7 +71,7 @@ for female, styles, outfit in ((False, kit.STYLES_M, "Kimono & Hakama"), (True, 
 tiles = []
 for female in (False, True):
     for j, e in enumerate(kit.EYES):
-        img, _ = build("eyes", female, "Messy Short" if not female else "Long Straight", e, "Kimono & Hakama", j + 3)
+        img, _ = build("eyes", female, "Messy Curtain" if not female else "Long Straight", e, "Kimono & Hakama", j + 3)
         model = "slim" if female else "classic"
         t = Image.new("RGB", (150, 170), (28, 30, 40))
         v = render_view(img, model, 15, 4, 400, 900, 26).convert("RGBA")
@@ -87,7 +87,7 @@ sheet(tiles, 5, f"{OUT}/eyes.png", "Eyes: Round, Sharp, Gentle, Wide, Demon Slit
 tiles = []
 for female in (False, True):
     for j, o in enumerate(kit.OUTFITS):
-        img, problems = build(o, female, "Curtain Hair" if not female else "Hime Cut", "Round", o, j)
+        img, problems = build(o, female, "Middle Part" if not female else "Hime Cut", "Round", o, j)
         if problems.get("errors"):
             bad.append((o, problems))
         img.save(f"{OUT}/skins/outfit_{'f' if female else 'm'}_{o.replace(' ', '_').replace('&', 'and')}.png")

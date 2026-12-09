@@ -283,7 +283,7 @@ public final class CharacterCreationScreen extends Screen {
 
         label(g, "Hairstyle", x, y, rowH);
         stepper(g, cx, rowCtrlY(y, rowH, ch), cw, ch, Appearance.hairNames(look.body)[look.hair], mx, my,
-                d -> look.hair = Math.floorMod(look.hair + d, HairStyles.COUNT));
+                d -> look.hair = Math.floorMod(look.hair + d, HairStyles.count(look.female())));
         y += rowH;
 
         label(g, "Hair Dye", x, y, rowH);

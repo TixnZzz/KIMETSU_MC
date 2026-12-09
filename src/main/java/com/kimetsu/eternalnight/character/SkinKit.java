@@ -212,6 +212,9 @@ public final class SkinKit {
         p.put("mouth", rgb(r(skin) * .78, g(skin) * .55, b(skin) * .52));
 
         ramp(p, "hair", hair);
+        p.put("fade_dark", rgb(r(hair) * .75 + r(skin) * .25, g(hair) * .75 + g(skin) * .25, b(hair) * .75 + b(skin) * .25));
+        p.put("fade_mid", rgb(r(hair) * .5 + r(skin) * .5, g(hair) * .5 + g(skin) * .5, b(hair) * .5 + b(skin) * .5));
+        p.put("fade_light", rgb(r(hair) * .25 + r(skin) * .75, g(hair) * .25 + g(skin) * .75, b(hair) * .25 + b(skin) * .75));
         p.put("hair", hair);
         p.put("tip", tip);
         p.put("tip_dark", ramp(tip)[1]);
@@ -256,8 +259,8 @@ public final class SkinKit {
         return new int[]{base,
                 rgb(r * .74, g * .72, b * .8 + 6),
                 rgb(r * .42, g * .4, b * .52 + 6),
-                rgb(r + (255 - r) * .14 + 4, g + (255 - g) * .12 + 3, b + (255 - b) * .08),
-                rgb(r + (255 - r) * .3 + 6, g + (255 - g) * .28 + 4, b + (255 - b) * .2)};
+                rgb(r + (255 - r) * .16 + 2, g + (255 - g) * .15 + 2, b + (255 - b) * .14 + 1),
+                rgb(r + (255 - r) * .32 + 3, g + (255 - g) * .31 + 3, b + (255 - b) * .29 + 2)};
     }
 
     private static void ramp(Map<String, Integer> p, String prefix, int base) {
