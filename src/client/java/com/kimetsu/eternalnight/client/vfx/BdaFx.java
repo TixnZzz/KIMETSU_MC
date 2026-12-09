@@ -1129,7 +1129,11 @@ public final class BdaFx {
                 SigilFx.ground(Sigil.SPATIAL, g, rr, life, 0.0D, yaw);
             }
             case PILLAR, LATTICE -> SigilFx.ground(Sigil.SPATIAL, g, rr, life + 0.3F, 0.0D, yaw);
-            case CLAW, BLAZE, MINE -> SigilFx.ground(Sigil.BLOODFIRE, g, rr, life, 2.0D, yaw);
+            case CLAW, BLAZE, MINE -> {
+                if (c.el != BreathElement.SICKLE) {     // Nezuko's pink blood flower only, not Gyutaro's claw slam
+                    SigilFx.ground(Sigil.BLOODFIRE, g, rr, life, 2.0D, yaw);
+                }
+            }
             case TEMARI -> SigilFx.ground(Sigil.VECTOR, g, rr, life, 4.0D, yaw);
             case ARROW -> {
                 SigilFx.ground(Sigil.VECTOR, g, rr, life, 0.0D, yaw);
