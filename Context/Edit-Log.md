@@ -3,9 +3,9 @@
 เขียนด้วย `tools/context/log-edit.py` เท่านั้น เก็บล่าสุด 10 งาน รายการเก่าอยู่ใน [archive/edit-log/](archive/edit-log/)
 
 <!-- log:start -->
-- 2026-12-09 02:51Z · Q-20261209-character-creation · character/Appearance*, client/appearance/*, CharacterCreationScreen, FactionSelectionScreen
-  - แก้: หน้าสร้างตัวละครหลังเลือกเผ่า: ทรงผมอนิเมะ 8 แบบ ชุดยุคไทโช 6 แบบ ชื่อตัวละคร สกินวาดด้วยโค้ด
-  - ตรวจ: compileClientJava + test build ผ่าน 2026-12-09; ยังไม่ได้ทดสอบในเกม
+- 2026-12-09 06:20Z · Q-20261209-character-creation · character/HairStyles, Appearance, client/appearance/{SkinPainter, HairLayer, ClientAppearance}, CharacterCreationScreen
+  - แก้: แก้เกมค้างหน้าสร้างตัวละคร (ลายเต็มจอทุกเฟรม) เปลี่ยนข้อความ ทรงผม 3D ชาย/หญิงอย่างละ 25 และสีผม 2 สี
+  - ตรวจ: gradlew test build ผ่าน 2026-12-09; ตรวจรูปทรงผมด้วยภาพจำลองนอกเกม ยังไม่ได้ลองในเกม
 - 2026-12-08 17:09Z · Q-20261209-breath-pixel-tex · tools/vfx/gen_breath_textures.py, assets/kimetsu/textures/particle/<12 สาย>_{band, band_glow, band_spikes, shard_0..3}.png
   - แก้: วาด texture เส้นฟันของปราณ 12 สายใหม่ให้เป็น pixel art แบบเดียวกับน้ำ/เพลิง (ใช้ลายเดิมของน้ำ/เพลิง สีของแต่ละธาตุ, หนามตามธาตุ)
   - ตรวจ: เทียบภาพขยาย 5 เท่ากับน้ำ/เพลิง; runClient โหลดได้ไม่มี missing texture; ของเดิมสำรองไว้ที่ scratchpad

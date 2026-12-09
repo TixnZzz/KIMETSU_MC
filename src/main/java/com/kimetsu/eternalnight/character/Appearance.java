@@ -24,11 +24,10 @@ public final class Appearance {
             0xFFBC845E, 0xFFA56E4A, 0xFF8A5A3C, 0xFF6C4530, 0xFF4E3224
     };
 
-    /** Anime hairstyles. */
-    public static final String[] HAIRS = {
-            "Short Crop", "Spiky", "Swept Fringe", "Wild Mane",
-            "Hime Cut", "High Ponytail", "Low Tail", "Bob"
-    };
+    /** Anime hairstyles: 25 per body ({@link HairStyles}), picked by index. */
+    public static String[] hairNames(int body) {
+        return HairStyles.names(body == 1);
+    }
 
     /** Hair colours: natural first, then anime colours. */
     public static final int[] HAIR_COLOURS = {
@@ -75,6 +74,8 @@ public final class Appearance {
     public int skin;
     public int hair;
     public int hairColour;
+    /** Second hair colour (the tips): 0 = none, else {@code HAIR_COLOURS[hairColour2 - 1]}. */
+    public int hairColour2;
     public int eyes;
     public int eyeColour;
     public int outfit;
@@ -91,7 +92,7 @@ public final class Appearance {
 
     /** Field order used on the wire. */
     public int[] toArray() {
-        return new int[]{body, skin, hair, hairColour, eyes, eyeColour, outfit, outfitColour, height};
+        return new int[]{body, skin, hair, hairColour, eyes, eyeColour, outfit, outfitColour, height, hairColour2};
     }
 
     public static Appearance fromArray(int[] values) {
@@ -99,7 +100,7 @@ public final class Appearance {
         if (values == null) {
             return a;
         }
-        int[] v = Arrays.copyOf(values, 9);
+        int[] v = Arrays.copyOf(values, 10);
         a.body = v[0];
         a.skin = v[1];
         a.hair = v[2];
@@ -109,6 +110,7 @@ public final class Appearance {
         a.outfit = v[6];
         a.outfitColour = v[7];
         a.height = v[8];
+        a.hairColour2 = v[9];
         return a;
     }
 
@@ -120,8 +122,9 @@ public final class Appearance {
     public Appearance clamp(boolean demon) {
         body = clamp(body, BODIES.length);
         skin = clamp(skin, SKIN_TONES.length);
-        hair = clamp(hair, HAIRS.length);
+        hair = clamp(hair, HairStyles.COUNT);
         hairColour = clamp(hairColour, HAIR_COLOURS.length);
+        hairColour2 = clamp(hairColour2, HAIR_COLOURS.length + 1);
         eyes = clamp(eyes, EYES.length);
         if (eyes == DEMON_EYES && !demon) {
             eyes = 0;
@@ -142,8 +145,9 @@ public final class Appearance {
         Appearance a = new Appearance();
         a.body = body;
         a.skin = random.nextInt(SKIN_TONES.length);
-        a.hair = random.nextInt(HAIRS.length);
+        a.hair = random.nextInt(HairStyles.COUNT);
         a.hairColour = random.nextInt(HAIR_COLOURS.length);
+        a.hairColour2 = random.nextInt(3) == 0 ? 1 + random.nextInt(HAIR_COLOURS.length) : 0;
         a.eyes = random.nextInt(demon ? EYES.length : EYES.length - 1);
         a.eyeColour = random.nextInt(EYE_COLOURS.length);
         a.outfit = random.nextInt(OUTFITS.length);
