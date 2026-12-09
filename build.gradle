@@ -14,6 +14,24 @@ repositories {
 loom {
 	splitEnvironmentSourceSets()
 
+	runs {
+		vfx {
+			client()
+			programArgs "--quickPlaySingleplayer", (project.findProperty("vfxWorld") ?: "TESTMOD_")
+			vmArg "-Dkimetsu.vfxcapture=" + (project.findProperty("vfxForms") ?: "1")
+			vmArg "-Dkimetsu.vfxsetup=" + (project.findProperty("vfxSetup") ?: "")
+			vmArg "-Dkimetsu.vfxview=" + (project.findProperty("vfxView") ?: "third")
+			vmArg "-Dkimetsu.vfxshots=" + (project.findProperty("vfxShots") ?: "")
+			vmArg "-Dkimetsu.vfxpitch=" + (project.findProperty("vfxPitch") ?: "10")
+		}
+		vp {
+			// PROTOTYPE approval pack screenshots (docs/FRAMEWORK_PLAN.md VP-1/3/5).
+			client()
+			programArgs "--quickPlaySingleplayer", "TESTMOD_", "--width", "1600", "--height", "1000"
+			vmArg "-Dkimetsu.vpcapture=1"
+		}
+	}
+
 	mods {
 		"kimetsu-eternal-night" {
 			sourceSet sourceSets.main
@@ -30,6 +48,15 @@ dependencies {
 
 	// Fabric API. This is technically optional, but you probably want it anyway.
 	modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+
+	// Unit tests only (not shipped in the mod jar). See docs/qa/TEST_STRATEGY.md.
+	testImplementation platform("org.junit:junit-bom:5.11.4")
+	testImplementation "org.junit.jupiter:junit-jupiter"
+	testRuntimeOnly "org.junit.platform:junit-platform-launcher"
+}
+
+test {
+	useJUnitPlatform()
 }
 
 processResources {

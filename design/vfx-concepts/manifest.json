@@ -1,0 +1,572 @@
+{
+ "thunder": {
+  "group": "breath",
+  "title": "ปราณสายฟ้า",
+  "palette": {
+   "core": "#FFFFF4",
+   "light": "#FFF59A",
+   "mid": "#FFD91A",
+   "dark": "#6EC8FF",
+   "outline": "#18203A"
+  },
+  "motif": "bolt",
+  "files": [
+   "thunder_band.png",
+   "thunder_band_glow.png",
+   "thunder_band_spikes.png",
+   "thunder_bolt_0.png",
+   "thunder_bolt_1.png",
+   "thunder_bolt_2.png",
+   "thunder_bolt_3.png",
+   "thunder_shard_0.png",
+   "thunder_shard_1.png",
+   "thunder_shard_2.png",
+   "thunder_shard_3.png",
+   "thunder_spark.png",
+   "thunder_bit.png",
+   "thunder_flare.png"
+  ]
+ },
+ "wind": {
+  "group": "breath",
+  "title": "ปราณวายุ",
+  "palette": {
+   "core": "#FFFFFF",
+   "light": "#E2FFF2",
+   "mid": "#8CF0C4",
+   "dark": "#2FB884",
+   "outline": "#06140E"
+  },
+  "motif": "blade",
+  "files": [
+   "wind_band.png",
+   "wind_band_glow.png",
+   "wind_band_spikes.png",
+   "wind_blade_0.png",
+   "wind_blade_1.png",
+   "wind_blade_2.png",
+   "wind_blade_3.png",
+   "wind_shard_0.png",
+   "wind_shard_1.png",
+   "wind_shard_2.png",
+   "wind_shard_3.png",
+   "wind_spark.png",
+   "wind_bit.png"
+  ]
+ },
+ "stone": {
+  "group": "breath",
+  "title": "ปราณศิลา",
+  "palette": {
+   "core": "#F4EFE6",
+   "light": "#D6CBB8",
+   "mid": "#A89478",
+   "dark": "#6E5A44",
+   "outline": "#241A12"
+  },
+  "motif": "rock",
+  "files": [
+   "stone_band.png",
+   "stone_band_glow.png",
+   "stone_band_spikes.png",
+   "stone_rock_0.png",
+   "stone_rock_1.png",
+   "stone_rock_2.png",
+   "stone_rock_3.png",
+   "stone_shard_0.png",
+   "stone_shard_1.png",
+   "stone_shard_2.png",
+   "stone_shard_3.png",
+   "stone_spark.png",
+   "stone_bit.png",
+   "stone_crack.png"
+  ]
+ },
+ "mist": {
+  "group": "breath",
+  "title": "ปราณหมอก",
+  "palette": {
+   "core": "#FFFFFF",
+   "light": "#E0FBFF",
+   "mid": "#9CEAF0",
+   "dark": "#3CB8C8",
+   "outline": "#0C2E36"
+  },
+  "motif": "cloud",
+  "files": [
+   "mist_band.png",
+   "mist_band_glow.png",
+   "mist_band_spikes.png",
+   "mist_cloud_0.png",
+   "mist_cloud_1.png",
+   "mist_cloud_2.png",
+   "mist_cloud_3.png",
+   "mist_shard_0.png",
+   "mist_shard_1.png",
+   "mist_shard_2.png",
+   "mist_shard_3.png",
+   "mist_spark.png",
+   "mist_bit.png"
+  ]
+ },
+ "serpent": {
+  "group": "breath",
+  "title": "ปราณอสรพิษ",
+  "palette": {
+   "core": "#FFFFFF",
+   "light": "#E6E0F4",
+   "mid": "#A898D0",
+   "dark": "#6A5A9A",
+   "outline": "#1A142E"
+  },
+  "motif": "coil",
+  "files": [
+   "serpent_band.png",
+   "serpent_band_glow.png",
+   "serpent_band_spikes.png",
+   "serpent_coil_0.png",
+   "serpent_coil_1.png",
+   "serpent_coil_2.png",
+   "serpent_coil_3.png",
+   "serpent_shard_0.png",
+   "serpent_shard_1.png",
+   "serpent_shard_2.png",
+   "serpent_shard_3.png",
+   "serpent_spark.png",
+   "serpent_bit.png"
+  ]
+ },
+ "sound": {
+  "group": "breath",
+  "title": "ปราณเสียง",
+  "palette": {
+   "core": "#FFFFFF",
+   "light": "#FFE6A0",
+   "mid": "#FFB43C",
+   "dark": "#2EC8C0",
+   "outline": "#2A1A08"
+  },
+  "motif": "blast",
+  "files": [
+   "sound_band.png",
+   "sound_band_glow.png",
+   "sound_band_spikes.png",
+   "sound_blast_0.png",
+   "sound_blast_1.png",
+   "sound_blast_2.png",
+   "sound_blast_3.png",
+   "sound_shard_0.png",
+   "sound_shard_1.png",
+   "sound_shard_2.png",
+   "sound_shard_3.png",
+   "sound_spark.png",
+   "sound_bit.png"
+  ]
+ },
+ "insect": {
+  "group": "breath",
+  "title": "ปราณแมลง",
+  "palette": {
+   "core": "#FFFFFF",
+   "light": "#E8F0FF",
+   "mid": "#A8B8FF",
+   "dark": "#6858E0",
+   "outline": "#140E3C"
+  },
+  "motif": "butterfly",
+  "files": [
+   "insect_band.png",
+   "insect_band_glow.png",
+   "insect_band_spikes.png",
+   "insect_butterfly_0.png",
+   "insect_butterfly_1.png",
+   "insect_butterfly_2.png",
+   "insect_butterfly_3.png",
+   "insect_shard_0.png",
+   "insect_shard_1.png",
+   "insect_shard_2.png",
+   "insect_shard_3.png",
+   "insect_spark.png",
+   "insect_bit.png"
+  ]
+ },
+ "flower": {
+  "group": "breath",
+  "title": "ปราณบุปผา",
+  "palette": {
+   "core": "#FFFFFF",
+   "light": "#FFE6F0",
+   "mid": "#F7A8C8",
+   "dark": "#C8608E",
+   "outline": "#33102A"
+  },
+  "motif": "blossom",
+  "files": [
+   "flower_band.png",
+   "flower_band_glow.png",
+   "flower_band_spikes.png",
+   "flower_blossom_0.png",
+   "flower_blossom_1.png",
+   "flower_blossom_2.png",
+   "flower_blossom_3.png",
+   "flower_shard_0.png",
+   "flower_shard_1.png",
+   "flower_shard_2.png",
+   "flower_shard_3.png",
+   "flower_spark.png",
+   "flower_bit.png"
+  ]
+ },
+ "love": {
+  "group": "breath",
+  "title": "ปราณรัก",
+  "palette": {
+   "core": "#FFFFFF",
+   "light": "#FFD6F0",
+   "mid": "#FF7AD0",
+   "dark": "#D02E9A",
+   "outline": "#3A0A2A"
+  },
+  "motif": "heart",
+  "files": [
+   "love_band.png",
+   "love_band_glow.png",
+   "love_band_spikes.png",
+   "love_heart_0.png",
+   "love_heart_1.png",
+   "love_heart_2.png",
+   "love_heart_3.png",
+   "love_shard_0.png",
+   "love_shard_1.png",
+   "love_shard_2.png",
+   "love_shard_3.png",
+   "love_spark.png",
+   "love_bit.png"
+  ]
+ },
+ "beast": {
+  "group": "breath",
+  "title": "ปราณสัตว์",
+  "palette": {
+   "core": "#FFFFFF",
+   "light": "#DDF2FF",
+   "mid": "#9CCFF0",
+   "dark": "#5A8AB8",
+   "outline": "#0A0E14"
+  },
+  "motif": "claw",
+  "files": [
+   "beast_band.png",
+   "beast_band_glow.png",
+   "beast_band_spikes.png",
+   "beast_claw_0.png",
+   "beast_claw_1.png",
+   "beast_claw_2.png",
+   "beast_claw_3.png",
+   "beast_shard_0.png",
+   "beast_shard_1.png",
+   "beast_shard_2.png",
+   "beast_shard_3.png",
+   "beast_spark.png",
+   "beast_bit.png",
+   "beast_swirl.png"
+  ]
+ },
+ "sun": {
+  "group": "breath",
+  "title": "ปราณสุริยัน",
+  "palette": {
+   "core": "#FFFFFF",
+   "light": "#FFF0A0",
+   "mid": "#FFB43C",
+   "dark": "#E0300E",
+   "outline": "#3A0800"
+  },
+  "motif": "disc",
+  "files": [
+   "sun_band.png",
+   "sun_band_glow.png",
+   "sun_band_spikes.png",
+   "sun_disc_0.png",
+   "sun_disc_1.png",
+   "sun_disc_2.png",
+   "sun_disc_3.png",
+   "sun_shard_0.png",
+   "sun_shard_1.png",
+   "sun_shard_2.png",
+   "sun_shard_3.png",
+   "sun_spark.png",
+   "sun_bit.png"
+  ]
+ },
+ "moon": {
+  "group": "breath",
+  "title": "ปราณจันทรา",
+  "palette": {
+   "core": "#FFFFFF",
+   "light": "#F0D9FF",
+   "mid": "#C08CFF",
+   "dark": "#7A3ACC",
+   "outline": "#1E0A36"
+  },
+  "motif": "crescent",
+  "files": [
+   "moon_band.png",
+   "moon_band_glow.png",
+   "moon_band_spikes.png",
+   "moon_crescent_0.png",
+   "moon_crescent_1.png",
+   "moon_crescent_2.png",
+   "moon_crescent_3.png",
+   "moon_shard_0.png",
+   "moon_shard_1.png",
+   "moon_shard_2.png",
+   "moon_shard_3.png",
+   "moon_spark.png",
+   "moon_bit.png"
+  ]
+ },
+ "compass": {
+  "group": "bda",
+  "title": "Destructive Death",
+  "palette": {
+   "core": "#FFFFFF",
+   "light": "#CFE8FF",
+   "mid": "#4FA8FF",
+   "dark": "#E0304A",
+   "outline": "#0A1430"
+  },
+  "motif": "needle",
+  "files": [
+   "compass_band.png",
+   "compass_band_glow.png",
+   "compass_band_spikes.png",
+   "compass_needle_0.png",
+   "compass_needle_1.png",
+   "compass_needle_2.png",
+   "compass_needle_3.png",
+   "compass_shard_0.png",
+   "compass_shard_1.png",
+   "compass_shard_2.png",
+   "compass_shard_3.png",
+   "compass_spark.png",
+   "compass_bit.png"
+  ]
+ },
+ "cryo": {
+  "group": "bda",
+  "title": "Cryokinesis",
+  "palette": {
+   "core": "#FFFFFF",
+   "light": "#EAF8FF",
+   "mid": "#A8DCF4",
+   "dark": "#5AA0D0",
+   "outline": "#102838"
+  },
+  "motif": "lotus",
+  "files": [
+   "cryo_band.png",
+   "cryo_band_glow.png",
+   "cryo_band_spikes.png",
+   "cryo_lotus_0.png",
+   "cryo_lotus_1.png",
+   "cryo_lotus_2.png",
+   "cryo_lotus_3.png",
+   "cryo_shard_0.png",
+   "cryo_shard_1.png",
+   "cryo_shard_2.png",
+   "cryo_shard_3.png",
+   "cryo_spark.png",
+   "cryo_bit.png"
+  ]
+ },
+ "sickle": {
+  "group": "bda",
+  "title": "Blood Sickles",
+  "palette": {
+   "core": "#FFEEEE",
+   "light": "#F07A6A",
+   "mid": "#C81414",
+   "dark": "#6E0606",
+   "outline": "#1A0202"
+  },
+  "motif": "sickle",
+  "files": [
+   "sickle_band.png",
+   "sickle_band_glow.png",
+   "sickle_band_spikes.png",
+   "sickle_sickle_0.png",
+   "sickle_sickle_1.png",
+   "sickle_sickle_2.png",
+   "sickle_sickle_3.png",
+   "sickle_shard_0.png",
+   "sickle_shard_1.png",
+   "sickle_shard_2.png",
+   "sickle_shard_3.png",
+   "sickle_spark.png",
+   "sickle_bit.png"
+  ]
+ },
+ "obi": {
+  "group": "bda",
+  "title": "Obi Manipulation",
+  "palette": {
+   "core": "#FFF4F8",
+   "light": "#E6A6C6",
+   "mid": "#B8689A",
+   "dark": "#6A2A5A",
+   "outline": "#1E0A1E"
+  },
+  "motif": "sash",
+  "files": [
+   "obi_band.png",
+   "obi_band_glow.png",
+   "obi_band_spikes.png",
+   "obi_sash_0.png",
+   "obi_sash_1.png",
+   "obi_sash_2.png",
+   "obi_sash_3.png",
+   "obi_shard_0.png",
+   "obi_shard_1.png",
+   "obi_shard_2.png",
+   "obi_shard_3.png",
+   "obi_spark.png",
+   "obi_bit.png"
+  ]
+ },
+ "emotion": {
+  "group": "bda",
+  "title": "Emotion Manifestation",
+  "palette": {
+   "core": "#FFF6E0",
+   "light": "#F4D27A",
+   "mid": "#C08A3A",
+   "dark": "#6E4A1E",
+   "outline": "#1E1208"
+  },
+  "motif": "mask",
+  "files": [
+   "emotion_band.png",
+   "emotion_band_glow.png",
+   "emotion_band_spikes.png",
+   "emotion_mask_0.png",
+   "emotion_mask_1.png",
+   "emotion_mask_2.png",
+   "emotion_mask_3.png",
+   "emotion_shard_0.png",
+   "emotion_shard_1.png",
+   "emotion_shard_2.png",
+   "emotion_shard_3.png",
+   "emotion_spark.png",
+   "emotion_bit.png"
+  ]
+ },
+ "spatial": {
+  "group": "bda",
+  "title": "Spatial Manipulation",
+  "palette": {
+   "core": "#FFFDF4",
+   "light": "#F2E6C8",
+   "mid": "#C89A5A",
+   "dark": "#7A4A22",
+   "outline": "#1C0E06"
+  },
+  "motif": "door",
+  "files": [
+   "spatial_band.png",
+   "spatial_band_glow.png",
+   "spatial_band_spikes.png",
+   "spatial_door_0.png",
+   "spatial_door_1.png",
+   "spatial_door_2.png",
+   "spatial_door_3.png",
+   "spatial_shard_0.png",
+   "spatial_shard_1.png",
+   "spatial_shard_2.png",
+   "spatial_shard_3.png",
+   "spatial_spark.png",
+   "spatial_bit.png"
+  ]
+ },
+ "bloodfire": {
+  "group": "bda",
+  "title": "Exploding Blood",
+  "palette": {
+   "core": "#FFF0F6",
+   "light": "#FFB4D8",
+   "mid": "#FF4FA0",
+   "dark": "#C8102E",
+   "outline": "#2E0410"
+  },
+  "motif": "burst",
+  "files": [
+   "bloodfire_band.png",
+   "bloodfire_band_glow.png",
+   "bloodfire_band_spikes.png",
+   "bloodfire_burst_0.png",
+   "bloodfire_burst_1.png",
+   "bloodfire_burst_2.png",
+   "bloodfire_burst_3.png",
+   "bloodfire_shard_0.png",
+   "bloodfire_shard_1.png",
+   "bloodfire_shard_2.png",
+   "bloodfire_shard_3.png",
+   "bloodfire_spark.png",
+   "bloodfire_bit.png"
+  ]
+ },
+ "vector": {
+  "group": "bda",
+  "title": "Projectile / Vector",
+  "palette": {
+   "core": "#FFFFFF",
+   "light": "#FFD0DA",
+   "mid": "#FF3C64",
+   "dark": "#A8123A",
+   "outline": "#24020E"
+  },
+  "motif": "arrow",
+  "files": [
+   "vector_band.png",
+   "vector_band_glow.png",
+   "vector_band_spikes.png",
+   "vector_arrow_0.png",
+   "vector_arrow_1.png",
+   "vector_arrow_2.png",
+   "vector_arrow_3.png",
+   "vector_shard_0.png",
+   "vector_shard_1.png",
+   "vector_shard_2.png",
+   "vector_shard_3.png",
+   "vector_spark.png",
+   "vector_bit.png"
+  ]
+ },
+ "dream": {
+  "group": "bda",
+  "title": "Dream Manipulation",
+  "palette": {
+   "core": "#FFFFFF",
+   "light": "#FFE0F8",
+   "mid": "#F09CE0",
+   "dark": "#A040A8",
+   "outline": "#2A0A2E"
+  },
+  "motif": "eye",
+  "files": [
+   "dream_band.png",
+   "dream_band_glow.png",
+   "dream_band_spikes.png",
+   "dream_eye_0.png",
+   "dream_eye_1.png",
+   "dream_eye_2.png",
+   "dream_eye_3.png",
+   "dream_shard_0.png",
+   "dream_shard_1.png",
+   "dream_shard_2.png",
+   "dream_shard_3.png",
+   "dream_spark.png",
+   "dream_bit.png"
+  ]
+ }
+}

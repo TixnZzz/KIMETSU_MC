@@ -1,0 +1,15 @@
+{
+	"required": true,
+	"package": "com.kimetsu.eternalnight.client.dash.mixin",
+	"compatibilityLevel": "JAVA_21",
+	"client": [
+		"GameRendererDashMixin",
+		"ItemInHandDashMixin",
+		"KeyboardHandlerInvoker",
+		"KeyboardDashMixin",
+		"MinecraftDashMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

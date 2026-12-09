@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "id": "kimetsu-eternal-night:ability/flame/searing_parry",
+  "faction": "human",
+  "style": "flame",
+  "form": 311,
+  "cooldown_ticks": 80,
+  "values": {
+    "window.ticks": 12,
+    "window.perfect_ticks": 4,
+    "window.arc_deg": 180.0,
+    "counter.radius": 7.0,
+    "counter.coefficient": 2.2,
+    "counter.coefficient_perfect": 3.3
+  }
+}

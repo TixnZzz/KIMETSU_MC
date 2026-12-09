@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "id": "kimetsu-eternal-night:ability/thread/web_wall",
+  "faction": "demon",
+  "style": "thread",
+  "form": 106,
+  "cooldown_ticks": 160,
+  "values": {
+    "wall.distance": 2.5,
+    "wall.width": 7.0,
+    "wall.height": 4.0,
+    "wall.depth": 0.6,
+    "wall.life_ticks": 80,
+    "wall.tick_interval": 2,
+    "slow.amplifier": 3,
+    "slow.ticks": 30,
+    "coefficient": 0.3
+  }
+}

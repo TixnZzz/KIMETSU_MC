@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "kimetsu-eternal-night:ability/thread/thread_cage",
+  "faction": "demon",
+  "style": "thread",
+  "form": 104,
+  "cooldown_ticks": 140,
+  "values": {
+    "hand.height": 1.3,
+    "aim.range": 12.0,
+    "aim.min_distance": 2.0,
+    "aim.drop": 6.0,
+    "cage.radius": 4.5,
+    "cage.height": 5.0,
+    "cage.meridians": 16,
+    "cage.rings": 4,
+    "cage.rise_ticks": 4,
+    "cage.warn_ticks": 8,
+    "cage.cut_ticks": 2,
+    "cage.break_ticks": 6,
+    "coefficient": 2.2,
+    "knockback_up": 0.35,
+    "shake.intensity": 1.8,
+    "shake.ticks": 8,
+    "cage.cuts": 1,
+    "cage.cut_interval_ticks": 3
+  }
+}

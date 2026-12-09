@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "id": "kimetsu-eternal-night:ability/thread/cutting_wheel",
+  "faction": "demon",
+  "style": "thread",
+  "form": 103,
+  "cooldown_ticks": 90,
+  "values": {
+    "hand.height": 2.7,
+    "wheel.radius_start": 0.6,
+    "wheel.radius": 2.6,
+    "wheel.form_ticks": 3,
+    "wheel.start_distance": 1.2,
+    "wheel.speed": 1.0,
+    "wheel.range": 16.0,
+    "wheel.spokes": 12,
+    "wheel.rim_segments": 24,
+    "wheel.spin_per_second": 2.0,
+    "wheel.thickness": 1.0,
+    "wheel.unravel_ticks": 8,
+    "hit.interval_ticks": 4,
+    "hit.max_per_target": 3,
+    "coefficient": 0.7,
+    "knockback": 0.15
+  }
+}

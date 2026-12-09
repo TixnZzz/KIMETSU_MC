@@ -1,0 +1,14 @@
+{
+	"required": true,
+	"package": "com.kimetsu.eternalnight.inventory.mixin",
+	"compatibilityLevel": "JAVA_21",
+	"mixins": [
+		"ContainerSwapMixin",
+		"CraftingTableBlockMixin",
+		"InventoryWeaponSlotMixin",
+		"SlotWeaponOnlyMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

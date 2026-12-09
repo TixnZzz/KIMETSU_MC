@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "kimetsu-eternal-night:ability/flame/blazing_cyclone",
+  "faction": "human",
+  "style": "flame",
+  "form": 308,
+  "cooldown_ticks": 100,
+  "values": {
+    "spin.count": 3,
+    "spin.interval_ticks": 5,
+    "spin.radius": 4.9,
+    "spin.height0": 0.5,
+    "spin.height_step": 0.6,
+    "spin.turn_deg": 330.0,
+    "spin.width": 1.82,
+    "drift.forward": 0.2,
+    "hit.max_targets": 7,
+    "hit1.coefficient": 1.43,
+    "hit2.coefficient": 1.54,
+    "hit3.coefficient": 1.76,
+    "knockback": 0.45,
+    "blast.radius": 6.0,
+    "blast.coefficient": 2.0,
+    "blast.knockback": 1.2,
+    "zone.radius": 4.5,
+    "zone.coefficient": 0.4,
+    "zone.ticks": 60
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "id": "kimetsu-eternal-night:ability/thread/thread_cut",
+  "faction": "demon",
+  "style": "thread",
+  "form": 101,
+  "cooldown_ticks": 20,
+  "values": {
+    "hand.height": 1.3,
+    "line.count": 7,
+    "line.spread_deg": 35.0,
+    "line.length": 11.0,
+    "line.width": 0.28,
+    "line.hit_radius": 0.6,
+    "line.stagger_ticks": 0.34,
+    "line.grow_ticks": 3,
+    "line.hit_delay_ticks": 2,
+    "line.hold_ticks": 3,
+    "line.break_ticks": 6,
+    "coefficient": 1.2,
+    "knockback": 0.25
+  }
+}

@@ -1,0 +1,3172 @@
+{
+  "sfx/art/forget": {
+    "subtitle": "subtitles.kimetsu.sfx.art.forget",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/art/forget"
+      }
+    ]
+  },
+  "sfx/art/learn_flame": {
+    "subtitle": "subtitles.kimetsu.sfx.art.learn_flame",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/art/learn_flame"
+      }
+    ]
+  },
+  "sfx/art/learn_thread": {
+    "subtitle": "subtitles.kimetsu.sfx.art.learn_thread",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/art/learn_thread"
+      }
+    ]
+  },
+  "sfx/art/learn_water": {
+    "subtitle": "subtitles.kimetsu.sfx.art.learn_water",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/art/learn_water"
+      }
+    ]
+  },
+  "sfx/beast/cast": {
+    "subtitle": "subtitles.kimetsu.sfx.beast.cast",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/beast/cast_1"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/beast/cast_2"
+      }
+    ]
+  },
+  "sfx/beast/finisher": {
+    "subtitle": "subtitles.kimetsu.sfx.beast.finisher",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/beast/finisher"
+      }
+    ]
+  },
+  "sfx/beast/form_1": {
+    "subtitle": "subtitles.kimetsu.sfx.beast.form_1",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/beast/form_1"
+      }
+    ]
+  },
+  "sfx/beast/form_10": {
+    "subtitle": "subtitles.kimetsu.sfx.beast.form_10",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/beast/form_10"
+      }
+    ]
+  },
+  "sfx/beast/form_11": {
+    "subtitle": "subtitles.kimetsu.sfx.beast.form_11",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/beast/form_11"
+      }
+    ]
+  },
+  "sfx/beast/form_2": {
+    "subtitle": "subtitles.kimetsu.sfx.beast.form_2",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/beast/form_2"
+      }
+    ]
+  },
+  "sfx/beast/form_3": {
+    "subtitle": "subtitles.kimetsu.sfx.beast.form_3",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/beast/form_3"
+      }
+    ]
+  },
+  "sfx/beast/form_4": {
+    "subtitle": "subtitles.kimetsu.sfx.beast.form_4",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/beast/form_4"
+      }
+    ]
+  },
+  "sfx/beast/form_5": {
+    "subtitle": "subtitles.kimetsu.sfx.beast.form_5",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/beast/form_5"
+      }
+    ]
+  },
+  "sfx/beast/form_6": {
+    "subtitle": "subtitles.kimetsu.sfx.beast.form_6",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/beast/form_6"
+      }
+    ]
+  },
+  "sfx/beast/form_7": {
+    "subtitle": "subtitles.kimetsu.sfx.beast.form_7",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/beast/form_7"
+      }
+    ]
+  },
+  "sfx/beast/form_8": {
+    "subtitle": "subtitles.kimetsu.sfx.beast.form_8",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/beast/form_8"
+      }
+    ]
+  },
+  "sfx/beast/form_9": {
+    "subtitle": "subtitles.kimetsu.sfx.beast.form_9",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/beast/form_9"
+      }
+    ]
+  },
+  "sfx/beast/impact": {
+    "subtitle": "subtitles.kimetsu.sfx.beast.impact",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/beast/impact_1"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/beast/impact_2"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/beast/impact_3"
+      }
+    ]
+  },
+  "sfx/beast/move": {
+    "subtitle": "subtitles.kimetsu.sfx.beast.move",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/beast/move_1"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/beast/move_2"
+      }
+    ]
+  },
+  "sfx/beast/slash": {
+    "subtitle": "subtitles.kimetsu.sfx.beast.slash",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/beast/slash_1"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/beast/slash_2"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/beast/slash_3"
+      }
+    ]
+  },
+  "sfx/blood/burst": {
+    "subtitle": "subtitles.kimetsu.sfx.blood.burst",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/blood/burst_1"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/blood/burst_2"
+      }
+    ]
+  },
+  "sfx/blood/cast": {
+    "subtitle": "subtitles.kimetsu.sfx.blood.cast",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/blood/cast"
+      }
+    ]
+  },
+  "sfx/bloodfire/cast": {
+    "subtitle": "subtitles.kimetsu.sfx.bloodfire.cast",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/bloodfire/cast_1"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/bloodfire/cast_2"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/bloodfire/cast_3"
+      }
+    ]
+  },
+  "sfx/bloodfire/finisher": {
+    "subtitle": "subtitles.kimetsu.sfx.bloodfire.finisher",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/bloodfire/finisher_1"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/bloodfire/finisher_2"
+      }
+    ]
+  },
+  "sfx/bloodfire/impact": {
+    "subtitle": "subtitles.kimetsu.sfx.bloodfire.impact",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/bloodfire/impact_1"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/bloodfire/impact_2"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/bloodfire/impact_3"
+      }
+    ]
+  },
+  "sfx/bloodfire/move": {
+    "subtitle": "subtitles.kimetsu.sfx.bloodfire.move",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/dash/dash",
+        "type": "event"
+      }
+    ]
+  },
+  "sfx/bloodfire/slash": {
+    "subtitle": "subtitles.kimetsu.sfx.bloodfire.slash",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/bloodfire/slash_1"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/bloodfire/slash_2"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/bloodfire/slash_3"
+      }
+    ]
+  },
+  "sfx/charge/full": {
+    "subtitle": "subtitles.kimetsu.sfx.charge.full",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/charge/full"
+      }
+    ]
+  },
+  "sfx/charge/release": {
+    "subtitle": "subtitles.kimetsu.sfx.charge.release",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/charge/release_1"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/charge/release_2"
+      }
+    ]
+  },
+  "sfx/charge/start_flame": {
+    "subtitle": "subtitles.kimetsu.sfx.charge.start_flame",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/charge/start_flame_1"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/charge/start_flame_2"
+      }
+    ]
+  },
+  "sfx/charge/start_thread": {
+    "subtitle": "subtitles.kimetsu.sfx.charge.start_thread",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/charge/start_thread_1"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/charge/start_thread_2"
+      }
+    ]
+  },
+  "sfx/charge/start_water": {
+    "subtitle": "subtitles.kimetsu.sfx.charge.start_water",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/charge/start_water_1"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/charge/start_water_2"
+      }
+    ]
+  },
+  "sfx/compass/cast": {
+    "subtitle": "subtitles.kimetsu.sfx.compass.cast",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/compass/cast_1"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/compass/cast_2"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/compass/cast_3"
+      }
+    ]
+  },
+  "sfx/compass/finisher": {
+    "subtitle": "subtitles.kimetsu.sfx.compass.finisher",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/compass/finisher_1"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/compass/finisher_2"
+      }
+    ]
+  },
+  "sfx/compass/impact": {
+    "subtitle": "subtitles.kimetsu.sfx.compass.impact",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/compass/impact_1"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/compass/impact_2"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/compass/impact_3"
+      }
+    ]
+  },
+  "sfx/compass/move": {
+    "subtitle": "subtitles.kimetsu.sfx.compass.move",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/dash/dash",
+        "type": "event"
+      }
+    ]
+  },
+  "sfx/compass/slash": {
+    "subtitle": "subtitles.kimetsu.sfx.compass.slash",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/compass/slash_1"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/compass/slash_2"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/compass/slash_3"
+      }
+    ]
+  },
+  "sfx/cryo/cast": {
+    "subtitle": "subtitles.kimetsu.sfx.cryo.cast",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/cryo/cast_1"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/cryo/cast_2"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/cryo/cast_3"
+      }
+    ]
+  },
+  "sfx/cryo/finisher": {
+    "subtitle": "subtitles.kimetsu.sfx.cryo.finisher",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/cryo/finisher_1"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/cryo/finisher_2"
+      }
+    ]
+  },
+  "sfx/cryo/impact": {
+    "subtitle": "subtitles.kimetsu.sfx.cryo.impact",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/cryo/impact_1"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/cryo/impact_2"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/cryo/impact_3"
+      }
+    ]
+  },
+  "sfx/cryo/move": {
+    "subtitle": "subtitles.kimetsu.sfx.cryo.move",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/dash/dash",
+        "type": "event"
+      }
+    ]
+  },
+  "sfx/cryo/slash": {
+    "subtitle": "subtitles.kimetsu.sfx.cryo.slash",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/cryo/slash_1"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/cryo/slash_2"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/cryo/slash_3"
+      }
+    ]
+  },
+  "sfx/dash/dash": {
+    "subtitle": "subtitles.kimetsu.sfx.dash.dash",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/dash/dash_1"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/dash/dash_2"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/dash/dash_3"
+      }
+    ]
+  },
+  "sfx/dash/evade": {
+    "subtitle": "subtitles.kimetsu.sfx.dash.evade",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/dash/evade_1"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/dash/evade_2"
+      }
+    ]
+  },
+  "sfx/dream/cast": {
+    "subtitle": "subtitles.kimetsu.sfx.dream.cast",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/dream/cast_1"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/dream/cast_2"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/dream/cast_3"
+      }
+    ]
+  },
+  "sfx/dream/finisher": {
+    "subtitle": "subtitles.kimetsu.sfx.dream.finisher",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/dream/finisher_1"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/dream/finisher_2"
+      }
+    ]
+  },
+  "sfx/dream/impact": {
+    "subtitle": "subtitles.kimetsu.sfx.dream.impact",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/dream/impact_1"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/dream/impact_2"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/dream/impact_3"
+      }
+    ]
+  },
+  "sfx/dream/move": {
+    "subtitle": "subtitles.kimetsu.sfx.dream.move",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/dash/dash",
+        "type": "event"
+      }
+    ]
+  },
+  "sfx/dream/slash": {
+    "subtitle": "subtitles.kimetsu.sfx.dream.slash",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/dream/slash_1"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/dream/slash_2"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/dream/slash_3"
+      }
+    ]
+  },
+  "sfx/emotion/cast": {
+    "subtitle": "subtitles.kimetsu.sfx.emotion.cast",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/emotion/cast_1"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/emotion/cast_2"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/emotion/cast_3"
+      }
+    ]
+  },
+  "sfx/emotion/finisher": {
+    "subtitle": "subtitles.kimetsu.sfx.emotion.finisher",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/emotion/finisher_1"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/emotion/finisher_2"
+      }
+    ]
+  },
+  "sfx/emotion/impact": {
+    "subtitle": "subtitles.kimetsu.sfx.emotion.impact",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/emotion/impact_1"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/emotion/impact_2"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/emotion/impact_3"
+      }
+    ]
+  },
+  "sfx/emotion/move": {
+    "subtitle": "subtitles.kimetsu.sfx.emotion.move",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/dash/dash",
+        "type": "event"
+      }
+    ]
+  },
+  "sfx/emotion/slash": {
+    "subtitle": "subtitles.kimetsu.sfx.emotion.slash",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/emotion/slash_1"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/emotion/slash_2"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/emotion/slash_3"
+      }
+    ]
+  },
+  "sfx/flame/burst": {
+    "subtitle": "subtitles.kimetsu.sfx.flame.burst",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/flame/burst_1"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/flame/burst_2"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/flame/burst_3"
+      }
+    ]
+  },
+  "sfx/flame/crackle": {
+    "subtitle": "subtitles.kimetsu.sfx.flame.crackle",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/flame/crackle_1"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/flame/crackle_2"
+      }
+    ]
+  },
+  "sfx/flame/form_1": {
+    "subtitle": "subtitles.kimetsu.sfx.flame.form_1",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/flame/form_1"
+      }
+    ]
+  },
+  "sfx/flame/form_10": {
+    "subtitle": "subtitles.kimetsu.sfx.flame.form_10",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/flame/form_10"
+      }
+    ]
+  },
+  "sfx/flame/form_11": {
+    "subtitle": "subtitles.kimetsu.sfx.flame.form_11",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/flame/form_11"
+      }
+    ]
+  },
+  "sfx/flame/form_2": {
+    "subtitle": "subtitles.kimetsu.sfx.flame.form_2",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/flame/form_2"
+      }
+    ]
+  },
+  "sfx/flame/form_3": {
+    "subtitle": "subtitles.kimetsu.sfx.flame.form_3",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/flame/form_3"
+      }
+    ]
+  },
+  "sfx/flame/form_4": {
+    "subtitle": "subtitles.kimetsu.sfx.flame.form_4",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/flame/form_4"
+      }
+    ]
+  },
+  "sfx/flame/form_5": {
+    "subtitle": "subtitles.kimetsu.sfx.flame.form_5",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/flame/form_5"
+      }
+    ]
+  },
+  "sfx/flame/form_6": {
+    "subtitle": "subtitles.kimetsu.sfx.flame.form_6",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/flame/form_6"
+      }
+    ]
+  },
+  "sfx/flame/form_7": {
+    "subtitle": "subtitles.kimetsu.sfx.flame.form_7",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/flame/form_7"
+      }
+    ]
+  },
+  "sfx/flame/form_8": {
+    "subtitle": "subtitles.kimetsu.sfx.flame.form_8",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/flame/form_8"
+      }
+    ]
+  },
+  "sfx/flame/form_9": {
+    "subtitle": "subtitles.kimetsu.sfx.flame.form_9",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/flame/form_9"
+      }
+    ]
+  },
+  "sfx/flame/ignite": {
+    "subtitle": "subtitles.kimetsu.sfx.flame.ignite",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/flame/ignite"
+      }
+    ]
+  },
+  "sfx/flame/impact": {
+    "subtitle": "subtitles.kimetsu.sfx.flame.impact",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/flame/impact_1"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/flame/impact_2"
+      }
+    ]
+  },
+  "sfx/flame/roar": {
+    "subtitle": "subtitles.kimetsu.sfx.flame.roar",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/flame/roar_1"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/flame/roar_2"
+      }
+    ]
+  },
+  "sfx/flame/slash": {
+    "subtitle": "subtitles.kimetsu.sfx.flame.slash",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/flame/slash_1"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/flame/slash_2"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/flame/slash_3"
+      }
+    ]
+  },
+  "sfx/flower/cast": {
+    "subtitle": "subtitles.kimetsu.sfx.flower.cast",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/flower/cast_1"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/flower/cast_2"
+      }
+    ]
+  },
+  "sfx/flower/finisher": {
+    "subtitle": "subtitles.kimetsu.sfx.flower.finisher",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/flower/finisher"
+      }
+    ]
+  },
+  "sfx/flower/form_1": {
+    "subtitle": "subtitles.kimetsu.sfx.flower.form_1",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/flower/form_1"
+      }
+    ]
+  },
+  "sfx/flower/form_10": {
+    "subtitle": "subtitles.kimetsu.sfx.flower.form_10",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/flower/form_10"
+      }
+    ]
+  },
+  "sfx/flower/form_11": {
+    "subtitle": "subtitles.kimetsu.sfx.flower.form_11",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/flower/form_11"
+      }
+    ]
+  },
+  "sfx/flower/form_2": {
+    "subtitle": "subtitles.kimetsu.sfx.flower.form_2",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/flower/form_2"
+      }
+    ]
+  },
+  "sfx/flower/form_3": {
+    "subtitle": "subtitles.kimetsu.sfx.flower.form_3",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/flower/form_3"
+      }
+    ]
+  },
+  "sfx/flower/form_4": {
+    "subtitle": "subtitles.kimetsu.sfx.flower.form_4",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/flower/form_4"
+      }
+    ]
+  },
+  "sfx/flower/form_5": {
+    "subtitle": "subtitles.kimetsu.sfx.flower.form_5",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/flower/form_5"
+      }
+    ]
+  },
+  "sfx/flower/form_6": {
+    "subtitle": "subtitles.kimetsu.sfx.flower.form_6",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/flower/form_6"
+      }
+    ]
+  },
+  "sfx/flower/form_7": {
+    "subtitle": "subtitles.kimetsu.sfx.flower.form_7",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/flower/form_7"
+      }
+    ]
+  },
+  "sfx/flower/form_8": {
+    "subtitle": "subtitles.kimetsu.sfx.flower.form_8",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/flower/form_8"
+      }
+    ]
+  },
+  "sfx/flower/form_9": {
+    "subtitle": "subtitles.kimetsu.sfx.flower.form_9",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/flower/form_9"
+      }
+    ]
+  },
+  "sfx/flower/impact": {
+    "subtitle": "subtitles.kimetsu.sfx.flower.impact",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/flower/impact_1"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/flower/impact_2"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/flower/impact_3"
+      }
+    ]
+  },
+  "sfx/flower/move": {
+    "subtitle": "subtitles.kimetsu.sfx.flower.move",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/flower/move_1"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/flower/move_2"
+      }
+    ]
+  },
+  "sfx/flower/slash": {
+    "subtitle": "subtitles.kimetsu.sfx.flower.slash",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/flower/slash_1"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/flower/slash_2"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/flower/slash_3"
+      }
+    ]
+  },
+  "sfx/guard/block": {
+    "subtitle": "subtitles.kimetsu.sfx.guard.block",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/guard/block_1"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/guard/block_2"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/guard/block_3"
+      }
+    ]
+  },
+  "sfx/guard/block_fist": {
+    "subtitle": "subtitles.kimetsu.sfx.guard.block_fist",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/guard/block_fist_1"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/guard/block_fist_2"
+      }
+    ]
+  },
+  "sfx/guard/parry": {
+    "subtitle": "subtitles.kimetsu.sfx.guard.parry",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/guard/parry_1"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/guard/parry_2"
+      }
+    ]
+  },
+  "sfx/guard/raise": {
+    "subtitle": "subtitles.kimetsu.sfx.guard.raise",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/guard/raise_1"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/guard/raise_2"
+      }
+    ]
+  },
+  "sfx/insect/cast": {
+    "subtitle": "subtitles.kimetsu.sfx.insect.cast",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/insect/cast_1"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/insect/cast_2"
+      }
+    ]
+  },
+  "sfx/insect/finisher": {
+    "subtitle": "subtitles.kimetsu.sfx.insect.finisher",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/insect/finisher"
+      }
+    ]
+  },
+  "sfx/insect/form_1": {
+    "subtitle": "subtitles.kimetsu.sfx.insect.form_1",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/insect/form_1"
+      }
+    ]
+  },
+  "sfx/insect/form_10": {
+    "subtitle": "subtitles.kimetsu.sfx.insect.form_10",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/insect/form_10"
+      }
+    ]
+  },
+  "sfx/insect/form_11": {
+    "subtitle": "subtitles.kimetsu.sfx.insect.form_11",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/insect/form_11"
+      }
+    ]
+  },
+  "sfx/insect/form_2": {
+    "subtitle": "subtitles.kimetsu.sfx.insect.form_2",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/insect/form_2"
+      }
+    ]
+  },
+  "sfx/insect/form_3": {
+    "subtitle": "subtitles.kimetsu.sfx.insect.form_3",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/insect/form_3"
+      }
+    ]
+  },
+  "sfx/insect/form_4": {
+    "subtitle": "subtitles.kimetsu.sfx.insect.form_4",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/insect/form_4"
+      }
+    ]
+  },
+  "sfx/insect/form_5": {
+    "subtitle": "subtitles.kimetsu.sfx.insect.form_5",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/insect/form_5"
+      }
+    ]
+  },
+  "sfx/insect/form_6": {
+    "subtitle": "subtitles.kimetsu.sfx.insect.form_6",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/insect/form_6"
+      }
+    ]
+  },
+  "sfx/insect/form_7": {
+    "subtitle": "subtitles.kimetsu.sfx.insect.form_7",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/insect/form_7"
+      }
+    ]
+  },
+  "sfx/insect/form_8": {
+    "subtitle": "subtitles.kimetsu.sfx.insect.form_8",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/insect/form_8"
+      }
+    ]
+  },
+  "sfx/insect/form_9": {
+    "subtitle": "subtitles.kimetsu.sfx.insect.form_9",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/insect/form_9"
+      }
+    ]
+  },
+  "sfx/insect/impact": {
+    "subtitle": "subtitles.kimetsu.sfx.insect.impact",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/insect/impact_1"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/insect/impact_2"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/insect/impact_3"
+      }
+    ]
+  },
+  "sfx/insect/move": {
+    "subtitle": "subtitles.kimetsu.sfx.insect.move",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/insect/move_1"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/insect/move_2"
+      }
+    ]
+  },
+  "sfx/insect/slash": {
+    "subtitle": "subtitles.kimetsu.sfx.insect.slash",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/insect/slash_1"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/insect/slash_2"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/insect/slash_3"
+      }
+    ]
+  },
+  "sfx/love/cast": {
+    "subtitle": "subtitles.kimetsu.sfx.love.cast",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/love/cast_1"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/love/cast_2"
+      }
+    ]
+  },
+  "sfx/love/finisher": {
+    "subtitle": "subtitles.kimetsu.sfx.love.finisher",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/love/finisher"
+      }
+    ]
+  },
+  "sfx/love/form_1": {
+    "subtitle": "subtitles.kimetsu.sfx.love.form_1",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/love/form_1"
+      }
+    ]
+  },
+  "sfx/love/form_10": {
+    "subtitle": "subtitles.kimetsu.sfx.love.form_10",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/love/form_10"
+      }
+    ]
+  },
+  "sfx/love/form_11": {
+    "subtitle": "subtitles.kimetsu.sfx.love.form_11",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/love/form_11"
+      }
+    ]
+  },
+  "sfx/love/form_2": {
+    "subtitle": "subtitles.kimetsu.sfx.love.form_2",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/love/form_2"
+      }
+    ]
+  },
+  "sfx/love/form_3": {
+    "subtitle": "subtitles.kimetsu.sfx.love.form_3",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/love/form_3"
+      }
+    ]
+  },
+  "sfx/love/form_4": {
+    "subtitle": "subtitles.kimetsu.sfx.love.form_4",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/love/form_4"
+      }
+    ]
+  },
+  "sfx/love/form_5": {
+    "subtitle": "subtitles.kimetsu.sfx.love.form_5",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/love/form_5"
+      }
+    ]
+  },
+  "sfx/love/form_6": {
+    "subtitle": "subtitles.kimetsu.sfx.love.form_6",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/love/form_6"
+      }
+    ]
+  },
+  "sfx/love/form_7": {
+    "subtitle": "subtitles.kimetsu.sfx.love.form_7",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/love/form_7"
+      }
+    ]
+  },
+  "sfx/love/form_8": {
+    "subtitle": "subtitles.kimetsu.sfx.love.form_8",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/love/form_8"
+      }
+    ]
+  },
+  "sfx/love/form_9": {
+    "subtitle": "subtitles.kimetsu.sfx.love.form_9",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/love/form_9"
+      }
+    ]
+  },
+  "sfx/love/impact": {
+    "subtitle": "subtitles.kimetsu.sfx.love.impact",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/love/impact_1"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/love/impact_2"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/love/impact_3"
+      }
+    ]
+  },
+  "sfx/love/move": {
+    "subtitle": "subtitles.kimetsu.sfx.love.move",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/love/move_1"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/love/move_2"
+      }
+    ]
+  },
+  "sfx/love/slash": {
+    "subtitle": "subtitles.kimetsu.sfx.love.slash",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/love/slash_1"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/love/slash_2"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/love/slash_3"
+      }
+    ]
+  },
+  "sfx/mist/cast": {
+    "subtitle": "subtitles.kimetsu.sfx.mist.cast",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/mist/cast_1"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/mist/cast_2"
+      }
+    ]
+  },
+  "sfx/mist/finisher": {
+    "subtitle": "subtitles.kimetsu.sfx.mist.finisher",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/mist/finisher"
+      }
+    ]
+  },
+  "sfx/mist/form_1": {
+    "subtitle": "subtitles.kimetsu.sfx.mist.form_1",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/mist/form_1"
+      }
+    ]
+  },
+  "sfx/mist/form_10": {
+    "subtitle": "subtitles.kimetsu.sfx.mist.form_10",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/mist/form_10"
+      }
+    ]
+  },
+  "sfx/mist/form_11": {
+    "subtitle": "subtitles.kimetsu.sfx.mist.form_11",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/mist/form_11"
+      }
+    ]
+  },
+  "sfx/mist/form_2": {
+    "subtitle": "subtitles.kimetsu.sfx.mist.form_2",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/mist/form_2"
+      }
+    ]
+  },
+  "sfx/mist/form_3": {
+    "subtitle": "subtitles.kimetsu.sfx.mist.form_3",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/mist/form_3"
+      }
+    ]
+  },
+  "sfx/mist/form_4": {
+    "subtitle": "subtitles.kimetsu.sfx.mist.form_4",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/mist/form_4"
+      }
+    ]
+  },
+  "sfx/mist/form_5": {
+    "subtitle": "subtitles.kimetsu.sfx.mist.form_5",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/mist/form_5"
+      }
+    ]
+  },
+  "sfx/mist/form_6": {
+    "subtitle": "subtitles.kimetsu.sfx.mist.form_6",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/mist/form_6"
+      }
+    ]
+  },
+  "sfx/mist/form_7": {
+    "subtitle": "subtitles.kimetsu.sfx.mist.form_7",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/mist/form_7"
+      }
+    ]
+  },
+  "sfx/mist/form_8": {
+    "subtitle": "subtitles.kimetsu.sfx.mist.form_8",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/mist/form_8"
+      }
+    ]
+  },
+  "sfx/mist/form_9": {
+    "subtitle": "subtitles.kimetsu.sfx.mist.form_9",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/mist/form_9"
+      }
+    ]
+  },
+  "sfx/mist/impact": {
+    "subtitle": "subtitles.kimetsu.sfx.mist.impact",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/mist/impact_1"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/mist/impact_2"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/mist/impact_3"
+      }
+    ]
+  },
+  "sfx/mist/move": {
+    "subtitle": "subtitles.kimetsu.sfx.mist.move",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/mist/move_1"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/mist/move_2"
+      }
+    ]
+  },
+  "sfx/mist/slash": {
+    "subtitle": "subtitles.kimetsu.sfx.mist.slash",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/mist/slash_1"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/mist/slash_2"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/mist/slash_3"
+      }
+    ]
+  },
+  "sfx/moon/cast": {
+    "subtitle": "subtitles.kimetsu.sfx.moon.cast",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/moon/cast_1"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/moon/cast_2"
+      }
+    ]
+  },
+  "sfx/moon/finisher": {
+    "subtitle": "subtitles.kimetsu.sfx.moon.finisher",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/moon/finisher"
+      }
+    ]
+  },
+  "sfx/moon/form_1": {
+    "subtitle": "subtitles.kimetsu.sfx.moon.form_1",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/moon/form_1"
+      }
+    ]
+  },
+  "sfx/moon/form_10": {
+    "subtitle": "subtitles.kimetsu.sfx.moon.form_10",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/moon/form_10"
+      }
+    ]
+  },
+  "sfx/moon/form_11": {
+    "subtitle": "subtitles.kimetsu.sfx.moon.form_11",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/moon/form_11"
+      }
+    ]
+  },
+  "sfx/moon/form_2": {
+    "subtitle": "subtitles.kimetsu.sfx.moon.form_2",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/moon/form_2"
+      }
+    ]
+  },
+  "sfx/moon/form_3": {
+    "subtitle": "subtitles.kimetsu.sfx.moon.form_3",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/moon/form_3"
+      }
+    ]
+  },
+  "sfx/moon/form_4": {
+    "subtitle": "subtitles.kimetsu.sfx.moon.form_4",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/moon/form_4"
+      }
+    ]
+  },
+  "sfx/moon/form_5": {
+    "subtitle": "subtitles.kimetsu.sfx.moon.form_5",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/moon/form_5"
+      }
+    ]
+  },
+  "sfx/moon/form_6": {
+    "subtitle": "subtitles.kimetsu.sfx.moon.form_6",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/moon/form_6"
+      }
+    ]
+  },
+  "sfx/moon/form_7": {
+    "subtitle": "subtitles.kimetsu.sfx.moon.form_7",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/moon/form_7"
+      }
+    ]
+  },
+  "sfx/moon/form_8": {
+    "subtitle": "subtitles.kimetsu.sfx.moon.form_8",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/moon/form_8"
+      }
+    ]
+  },
+  "sfx/moon/form_9": {
+    "subtitle": "subtitles.kimetsu.sfx.moon.form_9",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/moon/form_9"
+      }
+    ]
+  },
+  "sfx/moon/impact": {
+    "subtitle": "subtitles.kimetsu.sfx.moon.impact",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/moon/impact_1"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/moon/impact_2"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/moon/impact_3"
+      }
+    ]
+  },
+  "sfx/moon/move": {
+    "subtitle": "subtitles.kimetsu.sfx.moon.move",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/moon/move_1"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/moon/move_2"
+      }
+    ]
+  },
+  "sfx/moon/slash": {
+    "subtitle": "subtitles.kimetsu.sfx.moon.slash",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/moon/slash_1"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/moon/slash_2"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/moon/slash_3"
+      }
+    ]
+  },
+  "sfx/obi/cast": {
+    "subtitle": "subtitles.kimetsu.sfx.obi.cast",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/obi/cast_1"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/obi/cast_2"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/obi/cast_3"
+      }
+    ]
+  },
+  "sfx/obi/finisher": {
+    "subtitle": "subtitles.kimetsu.sfx.obi.finisher",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/obi/finisher_1"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/obi/finisher_2"
+      }
+    ]
+  },
+  "sfx/obi/impact": {
+    "subtitle": "subtitles.kimetsu.sfx.obi.impact",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/obi/impact_1"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/obi/impact_2"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/obi/impact_3"
+      }
+    ]
+  },
+  "sfx/obi/move": {
+    "subtitle": "subtitles.kimetsu.sfx.obi.move",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/dash/dash",
+        "type": "event"
+      }
+    ]
+  },
+  "sfx/obi/slash": {
+    "subtitle": "subtitles.kimetsu.sfx.obi.slash",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/obi/slash_1"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/obi/slash_2"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/obi/slash_3"
+      }
+    ]
+  },
+  "sfx/scroll/gather": {
+    "subtitle": "subtitles.kimetsu.sfx.scroll.gather",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/scroll/gather"
+      }
+    ]
+  },
+  "sfx/scroll/open": {
+    "subtitle": "subtitles.kimetsu.sfx.scroll.open",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/scroll/open_1"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/scroll/open_2"
+      }
+    ]
+  },
+  "sfx/serpent/cast": {
+    "subtitle": "subtitles.kimetsu.sfx.serpent.cast",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/serpent/cast_1"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/serpent/cast_2"
+      }
+    ]
+  },
+  "sfx/serpent/finisher": {
+    "subtitle": "subtitles.kimetsu.sfx.serpent.finisher",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/serpent/finisher"
+      }
+    ]
+  },
+  "sfx/serpent/form_1": {
+    "subtitle": "subtitles.kimetsu.sfx.serpent.form_1",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/serpent/form_1"
+      }
+    ]
+  },
+  "sfx/serpent/form_10": {
+    "subtitle": "subtitles.kimetsu.sfx.serpent.form_10",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/serpent/form_10"
+      }
+    ]
+  },
+  "sfx/serpent/form_11": {
+    "subtitle": "subtitles.kimetsu.sfx.serpent.form_11",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/serpent/form_11"
+      }
+    ]
+  },
+  "sfx/serpent/form_2": {
+    "subtitle": "subtitles.kimetsu.sfx.serpent.form_2",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/serpent/form_2"
+      }
+    ]
+  },
+  "sfx/serpent/form_3": {
+    "subtitle": "subtitles.kimetsu.sfx.serpent.form_3",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/serpent/form_3"
+      }
+    ]
+  },
+  "sfx/serpent/form_4": {
+    "subtitle": "subtitles.kimetsu.sfx.serpent.form_4",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/serpent/form_4"
+      }
+    ]
+  },
+  "sfx/serpent/form_5": {
+    "subtitle": "subtitles.kimetsu.sfx.serpent.form_5",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/serpent/form_5"
+      }
+    ]
+  },
+  "sfx/serpent/form_6": {
+    "subtitle": "subtitles.kimetsu.sfx.serpent.form_6",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/serpent/form_6"
+      }
+    ]
+  },
+  "sfx/serpent/form_7": {
+    "subtitle": "subtitles.kimetsu.sfx.serpent.form_7",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/serpent/form_7"
+      }
+    ]
+  },
+  "sfx/serpent/form_8": {
+    "subtitle": "subtitles.kimetsu.sfx.serpent.form_8",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/serpent/form_8"
+      }
+    ]
+  },
+  "sfx/serpent/form_9": {
+    "subtitle": "subtitles.kimetsu.sfx.serpent.form_9",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/serpent/form_9"
+      }
+    ]
+  },
+  "sfx/serpent/impact": {
+    "subtitle": "subtitles.kimetsu.sfx.serpent.impact",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/serpent/impact_1"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/serpent/impact_2"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/serpent/impact_3"
+      }
+    ]
+  },
+  "sfx/serpent/move": {
+    "subtitle": "subtitles.kimetsu.sfx.serpent.move",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/serpent/move_1"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/serpent/move_2"
+      }
+    ]
+  },
+  "sfx/serpent/slash": {
+    "subtitle": "subtitles.kimetsu.sfx.serpent.slash",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/serpent/slash_1"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/serpent/slash_2"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/serpent/slash_3"
+      }
+    ]
+  },
+  "sfx/sheath/draw": {
+    "subtitle": "subtitles.kimetsu.sfx.sheath.draw",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/sheath/draw_1"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/sheath/draw_2"
+      }
+    ]
+  },
+  "sfx/sheath/sheathe": {
+    "subtitle": "subtitles.kimetsu.sfx.sheath.sheathe",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/sheath/sheathe_1"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/sheath/sheathe_2"
+      }
+    ]
+  },
+  "sfx/sickle/cast": {
+    "subtitle": "subtitles.kimetsu.sfx.sickle.cast",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/sickle/cast_1"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/sickle/cast_2"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/sickle/cast_3"
+      }
+    ]
+  },
+  "sfx/sickle/finisher": {
+    "subtitle": "subtitles.kimetsu.sfx.sickle.finisher",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/sickle/finisher_1"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/sickle/finisher_2"
+      }
+    ]
+  },
+  "sfx/sickle/impact": {
+    "subtitle": "subtitles.kimetsu.sfx.sickle.impact",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/sickle/impact_1"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/sickle/impact_2"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/sickle/impact_3"
+      }
+    ]
+  },
+  "sfx/sickle/move": {
+    "subtitle": "subtitles.kimetsu.sfx.sickle.move",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/dash/dash",
+        "type": "event"
+      }
+    ]
+  },
+  "sfx/sickle/slash": {
+    "subtitle": "subtitles.kimetsu.sfx.sickle.slash",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/sickle/slash_1"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/sickle/slash_2"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/sickle/slash_3"
+      }
+    ]
+  },
+  "sfx/sound/cast": {
+    "subtitle": "subtitles.kimetsu.sfx.sound.cast",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/sound/cast_1"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/sound/cast_2"
+      }
+    ]
+  },
+  "sfx/sound/finisher": {
+    "subtitle": "subtitles.kimetsu.sfx.sound.finisher",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/sound/finisher"
+      }
+    ]
+  },
+  "sfx/sound/form_1": {
+    "subtitle": "subtitles.kimetsu.sfx.sound.form_1",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/sound/form_1"
+      }
+    ]
+  },
+  "sfx/sound/form_10": {
+    "subtitle": "subtitles.kimetsu.sfx.sound.form_10",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/sound/form_10"
+      }
+    ]
+  },
+  "sfx/sound/form_11": {
+    "subtitle": "subtitles.kimetsu.sfx.sound.form_11",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/sound/form_11"
+      }
+    ]
+  },
+  "sfx/sound/form_2": {
+    "subtitle": "subtitles.kimetsu.sfx.sound.form_2",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/sound/form_2"
+      }
+    ]
+  },
+  "sfx/sound/form_3": {
+    "subtitle": "subtitles.kimetsu.sfx.sound.form_3",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/sound/form_3"
+      }
+    ]
+  },
+  "sfx/sound/form_4": {
+    "subtitle": "subtitles.kimetsu.sfx.sound.form_4",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/sound/form_4"
+      }
+    ]
+  },
+  "sfx/sound/form_5": {
+    "subtitle": "subtitles.kimetsu.sfx.sound.form_5",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/sound/form_5"
+      }
+    ]
+  },
+  "sfx/sound/form_6": {
+    "subtitle": "subtitles.kimetsu.sfx.sound.form_6",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/sound/form_6"
+      }
+    ]
+  },
+  "sfx/sound/form_7": {
+    "subtitle": "subtitles.kimetsu.sfx.sound.form_7",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/sound/form_7"
+      }
+    ]
+  },
+  "sfx/sound/form_8": {
+    "subtitle": "subtitles.kimetsu.sfx.sound.form_8",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/sound/form_8"
+      }
+    ]
+  },
+  "sfx/sound/form_9": {
+    "subtitle": "subtitles.kimetsu.sfx.sound.form_9",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/sound/form_9"
+      }
+    ]
+  },
+  "sfx/sound/impact": {
+    "subtitle": "subtitles.kimetsu.sfx.sound.impact",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/sound/impact_1"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/sound/impact_2"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/sound/impact_3"
+      }
+    ]
+  },
+  "sfx/sound/move": {
+    "subtitle": "subtitles.kimetsu.sfx.sound.move",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/sound/move_1"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/sound/move_2"
+      }
+    ]
+  },
+  "sfx/sound/slash": {
+    "subtitle": "subtitles.kimetsu.sfx.sound.slash",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/sound/slash_1"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/sound/slash_2"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/sound/slash_3"
+      }
+    ]
+  },
+  "sfx/spatial/cast": {
+    "subtitle": "subtitles.kimetsu.sfx.spatial.cast",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/spatial/cast_1"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/spatial/cast_2"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/spatial/cast_3"
+      }
+    ]
+  },
+  "sfx/spatial/finisher": {
+    "subtitle": "subtitles.kimetsu.sfx.spatial.finisher",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/spatial/finisher_1"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/spatial/finisher_2"
+      }
+    ]
+  },
+  "sfx/spatial/impact": {
+    "subtitle": "subtitles.kimetsu.sfx.spatial.impact",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/spatial/impact_1"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/spatial/impact_2"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/spatial/impact_3"
+      }
+    ]
+  },
+  "sfx/spatial/move": {
+    "subtitle": "subtitles.kimetsu.sfx.spatial.move",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/dash/dash",
+        "type": "event"
+      }
+    ]
+  },
+  "sfx/spatial/slash": {
+    "subtitle": "subtitles.kimetsu.sfx.spatial.slash",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/spatial/slash_1"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/spatial/slash_2"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/spatial/slash_3"
+      }
+    ]
+  },
+  "sfx/stone/cast": {
+    "subtitle": "subtitles.kimetsu.sfx.stone.cast",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/stone/cast_1"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/stone/cast_2"
+      }
+    ]
+  },
+  "sfx/stone/finisher": {
+    "subtitle": "subtitles.kimetsu.sfx.stone.finisher",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/stone/finisher"
+      }
+    ]
+  },
+  "sfx/stone/form_1": {
+    "subtitle": "subtitles.kimetsu.sfx.stone.form_1",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/stone/form_1"
+      }
+    ]
+  },
+  "sfx/stone/form_10": {
+    "subtitle": "subtitles.kimetsu.sfx.stone.form_10",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/stone/form_10"
+      }
+    ]
+  },
+  "sfx/stone/form_11": {
+    "subtitle": "subtitles.kimetsu.sfx.stone.form_11",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/stone/form_11"
+      }
+    ]
+  },
+  "sfx/stone/form_2": {
+    "subtitle": "subtitles.kimetsu.sfx.stone.form_2",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/stone/form_2"
+      }
+    ]
+  },
+  "sfx/stone/form_3": {
+    "subtitle": "subtitles.kimetsu.sfx.stone.form_3",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/stone/form_3"
+      }
+    ]
+  },
+  "sfx/stone/form_4": {
+    "subtitle": "subtitles.kimetsu.sfx.stone.form_4",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/stone/form_4"
+      }
+    ]
+  },
+  "sfx/stone/form_5": {
+    "subtitle": "subtitles.kimetsu.sfx.stone.form_5",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/stone/form_5"
+      }
+    ]
+  },
+  "sfx/stone/form_6": {
+    "subtitle": "subtitles.kimetsu.sfx.stone.form_6",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/stone/form_6"
+      }
+    ]
+  },
+  "sfx/stone/form_7": {
+    "subtitle": "subtitles.kimetsu.sfx.stone.form_7",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/stone/form_7"
+      }
+    ]
+  },
+  "sfx/stone/form_8": {
+    "subtitle": "subtitles.kimetsu.sfx.stone.form_8",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/stone/form_8"
+      }
+    ]
+  },
+  "sfx/stone/form_9": {
+    "subtitle": "subtitles.kimetsu.sfx.stone.form_9",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/stone/form_9"
+      }
+    ]
+  },
+  "sfx/stone/impact": {
+    "subtitle": "subtitles.kimetsu.sfx.stone.impact",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/stone/impact_1"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/stone/impact_2"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/stone/impact_3"
+      }
+    ]
+  },
+  "sfx/stone/move": {
+    "subtitle": "subtitles.kimetsu.sfx.stone.move",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/stone/move_1"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/stone/move_2"
+      }
+    ]
+  },
+  "sfx/stone/slash": {
+    "subtitle": "subtitles.kimetsu.sfx.stone.slash",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/stone/slash_1"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/stone/slash_2"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/stone/slash_3"
+      }
+    ]
+  },
+  "sfx/sun/cast": {
+    "subtitle": "subtitles.kimetsu.sfx.sun.cast",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/sun/cast_1"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/sun/cast_2"
+      }
+    ]
+  },
+  "sfx/sun/finisher": {
+    "subtitle": "subtitles.kimetsu.sfx.sun.finisher",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/sun/finisher"
+      }
+    ]
+  },
+  "sfx/sun/form_1": {
+    "subtitle": "subtitles.kimetsu.sfx.sun.form_1",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/sun/form_1"
+      }
+    ]
+  },
+  "sfx/sun/form_10": {
+    "subtitle": "subtitles.kimetsu.sfx.sun.form_10",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/sun/form_10"
+      }
+    ]
+  },
+  "sfx/sun/form_11": {
+    "subtitle": "subtitles.kimetsu.sfx.sun.form_11",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/sun/form_11"
+      }
+    ]
+  },
+  "sfx/sun/form_2": {
+    "subtitle": "subtitles.kimetsu.sfx.sun.form_2",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/sun/form_2"
+      }
+    ]
+  },
+  "sfx/sun/form_3": {
+    "subtitle": "subtitles.kimetsu.sfx.sun.form_3",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/sun/form_3"
+      }
+    ]
+  },
+  "sfx/sun/form_4": {
+    "subtitle": "subtitles.kimetsu.sfx.sun.form_4",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/sun/form_4"
+      }
+    ]
+  },
+  "sfx/sun/form_5": {
+    "subtitle": "subtitles.kimetsu.sfx.sun.form_5",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/sun/form_5"
+      }
+    ]
+  },
+  "sfx/sun/form_6": {
+    "subtitle": "subtitles.kimetsu.sfx.sun.form_6",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/sun/form_6"
+      }
+    ]
+  },
+  "sfx/sun/form_7": {
+    "subtitle": "subtitles.kimetsu.sfx.sun.form_7",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/sun/form_7"
+      }
+    ]
+  },
+  "sfx/sun/form_8": {
+    "subtitle": "subtitles.kimetsu.sfx.sun.form_8",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/sun/form_8"
+      }
+    ]
+  },
+  "sfx/sun/form_9": {
+    "subtitle": "subtitles.kimetsu.sfx.sun.form_9",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/sun/form_9"
+      }
+    ]
+  },
+  "sfx/sun/impact": {
+    "subtitle": "subtitles.kimetsu.sfx.sun.impact",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/sun/impact_1"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/sun/impact_2"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/sun/impact_3"
+      }
+    ]
+  },
+  "sfx/sun/move": {
+    "subtitle": "subtitles.kimetsu.sfx.sun.move",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/sun/move_1"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/sun/move_2"
+      }
+    ]
+  },
+  "sfx/sun/slash": {
+    "subtitle": "subtitles.kimetsu.sfx.sun.slash",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/sun/slash_1"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/sun/slash_2"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/sun/slash_3"
+      }
+    ]
+  },
+  "sfx/sword/hit": {
+    "subtitle": "subtitles.kimetsu.sfx.sword.hit",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/sword/hit_1"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/sword/hit_2"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/sword/hit_3"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/sword/hit_4"
+      }
+    ]
+  },
+  "sfx/sword/hit_crit": {
+    "subtitle": "subtitles.kimetsu.sfx.sword.hit_crit",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/sword/hit_crit_1"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/sword/hit_crit_2"
+      }
+    ]
+  },
+  "sfx/sword/hit_light": {
+    "subtitle": "subtitles.kimetsu.sfx.sword.hit_light",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/sword/hit_light_1"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/sword/hit_light_2"
+      }
+    ]
+  },
+  "sfx/sword/swing": {
+    "subtitle": "subtitles.kimetsu.sfx.sword.swing",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/sword/swing_1"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/sword/swing_2"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/sword/swing_3"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/sword/swing_4"
+      }
+    ]
+  },
+  "sfx/sword/swing_heavy": {
+    "subtitle": "subtitles.kimetsu.sfx.sword.swing_heavy",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/sword/swing_heavy_1"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/sword/swing_heavy_2"
+      }
+    ]
+  },
+  "sfx/thread/cage_rise": {
+    "subtitle": "subtitles.kimetsu.sfx.thread.cage_rise",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/thread/cage_rise_1"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/thread/cage_rise_2"
+      }
+    ]
+  },
+  "sfx/thread/cage_snap": {
+    "subtitle": "subtitles.kimetsu.sfx.thread.cage_snap",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/thread/cage_snap_1"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/thread/cage_snap_2"
+      }
+    ]
+  },
+  "sfx/thread/cast": {
+    "subtitle": "subtitles.kimetsu.sfx.thread.cast",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/thread/cast_1"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/thread/cast_2"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/thread/cast_3"
+      }
+    ]
+  },
+  "sfx/thread/cut": {
+    "subtitle": "subtitles.kimetsu.sfx.thread.cut",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/thread/cut_1"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/thread/cut_2"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/thread/cut_3"
+      }
+    ]
+  },
+  "sfx/thread/form_1": {
+    "subtitle": "subtitles.kimetsu.sfx.thread.form_1",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/thread/form_1"
+      }
+    ]
+  },
+  "sfx/thread/form_10": {
+    "subtitle": "subtitles.kimetsu.sfx.thread.form_10",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/thread/form_10"
+      }
+    ]
+  },
+  "sfx/thread/form_11": {
+    "subtitle": "subtitles.kimetsu.sfx.thread.form_11",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/thread/form_11"
+      }
+    ]
+  },
+  "sfx/thread/form_2": {
+    "subtitle": "subtitles.kimetsu.sfx.thread.form_2",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/thread/form_2"
+      }
+    ]
+  },
+  "sfx/thread/form_3": {
+    "subtitle": "subtitles.kimetsu.sfx.thread.form_3",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/thread/form_3"
+      }
+    ]
+  },
+  "sfx/thread/form_4": {
+    "subtitle": "subtitles.kimetsu.sfx.thread.form_4",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/thread/form_4"
+      }
+    ]
+  },
+  "sfx/thread/form_5": {
+    "subtitle": "subtitles.kimetsu.sfx.thread.form_5",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/thread/form_5"
+      }
+    ]
+  },
+  "sfx/thread/form_6": {
+    "subtitle": "subtitles.kimetsu.sfx.thread.form_6",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/thread/form_6"
+      }
+    ]
+  },
+  "sfx/thread/form_7": {
+    "subtitle": "subtitles.kimetsu.sfx.thread.form_7",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/thread/form_7"
+      }
+    ]
+  },
+  "sfx/thread/form_8": {
+    "subtitle": "subtitles.kimetsu.sfx.thread.form_8",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/thread/form_8"
+      }
+    ]
+  },
+  "sfx/thread/form_9": {
+    "subtitle": "subtitles.kimetsu.sfx.thread.form_9",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/thread/form_9"
+      }
+    ]
+  },
+  "sfx/thread/hiss": {
+    "subtitle": "subtitles.kimetsu.sfx.thread.hiss",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/thread/hiss_1"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/thread/hiss_2"
+      }
+    ]
+  },
+  "sfx/thunder/cast": {
+    "subtitle": "subtitles.kimetsu.sfx.thunder.cast",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/thunder/cast_1"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/thunder/cast_2"
+      }
+    ]
+  },
+  "sfx/thunder/finisher": {
+    "subtitle": "subtitles.kimetsu.sfx.thunder.finisher",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/thunder/finisher"
+      }
+    ]
+  },
+  "sfx/thunder/form_1": {
+    "subtitle": "subtitles.kimetsu.sfx.thunder.form_1",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/thunder/form_1"
+      }
+    ]
+  },
+  "sfx/thunder/form_10": {
+    "subtitle": "subtitles.kimetsu.sfx.thunder.form_10",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/thunder/form_10"
+      }
+    ]
+  },
+  "sfx/thunder/form_11": {
+    "subtitle": "subtitles.kimetsu.sfx.thunder.form_11",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/thunder/form_11"
+      }
+    ]
+  },
+  "sfx/thunder/form_2": {
+    "subtitle": "subtitles.kimetsu.sfx.thunder.form_2",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/thunder/form_2"
+      }
+    ]
+  },
+  "sfx/thunder/form_3": {
+    "subtitle": "subtitles.kimetsu.sfx.thunder.form_3",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/thunder/form_3"
+      }
+    ]
+  },
+  "sfx/thunder/form_4": {
+    "subtitle": "subtitles.kimetsu.sfx.thunder.form_4",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/thunder/form_4"
+      }
+    ]
+  },
+  "sfx/thunder/form_5": {
+    "subtitle": "subtitles.kimetsu.sfx.thunder.form_5",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/thunder/form_5"
+      }
+    ]
+  },
+  "sfx/thunder/form_6": {
+    "subtitle": "subtitles.kimetsu.sfx.thunder.form_6",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/thunder/form_6"
+      }
+    ]
+  },
+  "sfx/thunder/form_7": {
+    "subtitle": "subtitles.kimetsu.sfx.thunder.form_7",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/thunder/form_7"
+      }
+    ]
+  },
+  "sfx/thunder/form_8": {
+    "subtitle": "subtitles.kimetsu.sfx.thunder.form_8",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/thunder/form_8"
+      }
+    ]
+  },
+  "sfx/thunder/form_9": {
+    "subtitle": "subtitles.kimetsu.sfx.thunder.form_9",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/thunder/form_9"
+      }
+    ]
+  },
+  "sfx/thunder/impact": {
+    "subtitle": "subtitles.kimetsu.sfx.thunder.impact",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/thunder/impact_1"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/thunder/impact_2"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/thunder/impact_3"
+      }
+    ]
+  },
+  "sfx/thunder/move": {
+    "subtitle": "subtitles.kimetsu.sfx.thunder.move",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/thunder/move_1"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/thunder/move_2"
+      }
+    ]
+  },
+  "sfx/thunder/slash": {
+    "subtitle": "subtitles.kimetsu.sfx.thunder.slash",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/thunder/slash_1"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/thunder/slash_2"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/thunder/slash_3"
+      }
+    ]
+  },
+  "sfx/ui/book_close": {
+    "subtitle": "subtitles.kimetsu.sfx.ui.book_close",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/ui/book_close"
+      }
+    ]
+  },
+  "sfx/ui/book_open": {
+    "subtitle": "subtitles.kimetsu.sfx.ui.book_open",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/ui/book_open"
+      }
+    ]
+  },
+  "sfx/ui/charge_full": {
+    "subtitle": "subtitles.kimetsu.sfx.ui.charge_full",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/ui/charge_full"
+      }
+    ]
+  },
+  "sfx/ui/charge_tick": {
+    "subtitle": "subtitles.kimetsu.sfx.ui.charge_tick",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/ui/charge_tick"
+      }
+    ]
+  },
+  "sfx/ui/click": {
+    "subtitle": "subtitles.kimetsu.sfx.ui.click",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/ui/click_1"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/ui/click_2"
+      }
+    ]
+  },
+  "sfx/ui/deny": {
+    "subtitle": "subtitles.kimetsu.sfx.ui.deny",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/ui/deny"
+      }
+    ]
+  },
+  "sfx/ui/level_up": {
+    "subtitle": "subtitles.kimetsu.sfx.ui.level_up",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/ui/level_up"
+      }
+    ]
+  },
+  "sfx/ui/page_turn": {
+    "subtitle": "subtitles.kimetsu.sfx.ui.page_turn",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/ui/page_turn_1"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/ui/page_turn_2"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/ui/page_turn_3"
+      }
+    ]
+  },
+  "sfx/ui/select": {
+    "subtitle": "subtitles.kimetsu.sfx.ui.select",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/ui/select"
+      }
+    ]
+  },
+  "sfx/ui/slot_pick": {
+    "subtitle": "subtitles.kimetsu.sfx.ui.slot_pick",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/ui/slot_pick_1"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/ui/slot_pick_2"
+      }
+    ]
+  },
+  "sfx/ui/slot_place": {
+    "subtitle": "subtitles.kimetsu.sfx.ui.slot_place",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/ui/slot_place_1"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/ui/slot_place_2"
+      }
+    ]
+  },
+  "sfx/vector/cast": {
+    "subtitle": "subtitles.kimetsu.sfx.vector.cast",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/vector/cast_1"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/vector/cast_2"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/vector/cast_3"
+      }
+    ]
+  },
+  "sfx/vector/finisher": {
+    "subtitle": "subtitles.kimetsu.sfx.vector.finisher",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/vector/finisher_1"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/vector/finisher_2"
+      }
+    ]
+  },
+  "sfx/vector/impact": {
+    "subtitle": "subtitles.kimetsu.sfx.vector.impact",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/vector/impact_1"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/vector/impact_2"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/vector/impact_3"
+      }
+    ]
+  },
+  "sfx/vector/move": {
+    "subtitle": "subtitles.kimetsu.sfx.vector.move",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/dash/dash",
+        "type": "event"
+      }
+    ]
+  },
+  "sfx/vector/slash": {
+    "subtitle": "subtitles.kimetsu.sfx.vector.slash",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/vector/slash_1"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/vector/slash_2"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/vector/slash_3"
+      }
+    ]
+  },
+  "sfx/water/form_1": {
+    "subtitle": "subtitles.kimetsu.sfx.water.form_1",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/water/form_1"
+      }
+    ]
+  },
+  "sfx/water/form_10": {
+    "subtitle": "subtitles.kimetsu.sfx.water.form_10",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/water/form_10"
+      }
+    ]
+  },
+  "sfx/water/form_11": {
+    "subtitle": "subtitles.kimetsu.sfx.water.form_11",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/water/form_11"
+      }
+    ]
+  },
+  "sfx/water/form_2": {
+    "subtitle": "subtitles.kimetsu.sfx.water.form_2",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/water/form_2"
+      }
+    ]
+  },
+  "sfx/water/form_3": {
+    "subtitle": "subtitles.kimetsu.sfx.water.form_3",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/water/form_3"
+      }
+    ]
+  },
+  "sfx/water/form_4": {
+    "subtitle": "subtitles.kimetsu.sfx.water.form_4",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/water/form_4"
+      }
+    ]
+  },
+  "sfx/water/form_5": {
+    "subtitle": "subtitles.kimetsu.sfx.water.form_5",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/water/form_5"
+      }
+    ]
+  },
+  "sfx/water/form_6": {
+    "subtitle": "subtitles.kimetsu.sfx.water.form_6",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/water/form_6"
+      }
+    ]
+  },
+  "sfx/water/form_7": {
+    "subtitle": "subtitles.kimetsu.sfx.water.form_7",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/water/form_7"
+      }
+    ]
+  },
+  "sfx/water/form_8": {
+    "subtitle": "subtitles.kimetsu.sfx.water.form_8",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/water/form_8"
+      }
+    ]
+  },
+  "sfx/water/form_9": {
+    "subtitle": "subtitles.kimetsu.sfx.water.form_9",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/water/form_9"
+      }
+    ]
+  },
+  "sfx/water/impact": {
+    "subtitle": "subtitles.kimetsu.sfx.water.impact",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/water/impact_1"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/water/impact_2"
+      }
+    ]
+  },
+  "sfx/water/rain": {
+    "subtitle": "subtitles.kimetsu.sfx.water.rain",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/water/rain"
+      }
+    ]
+  },
+  "sfx/water/ripple": {
+    "subtitle": "subtitles.kimetsu.sfx.water.ripple",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/water/ripple_1"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/water/ripple_2"
+      }
+    ]
+  },
+  "sfx/water/slash": {
+    "subtitle": "subtitles.kimetsu.sfx.water.slash",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/water/slash_1"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/water/slash_2"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/water/slash_3"
+      }
+    ]
+  },
+  "sfx/water/splash": {
+    "subtitle": "subtitles.kimetsu.sfx.water.splash",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/water/splash_1"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/water/splash_2"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/water/splash_3"
+      }
+    ]
+  },
+  "sfx/water/swell": {
+    "subtitle": "subtitles.kimetsu.sfx.water.swell",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/water/swell_1"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/water/swell_2"
+      }
+    ]
+  },
+  "sfx/water/thrust": {
+    "subtitle": "subtitles.kimetsu.sfx.water.thrust",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/water/thrust_1"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/water/thrust_2"
+      }
+    ]
+  },
+  "sfx/wind/cast": {
+    "subtitle": "subtitles.kimetsu.sfx.wind.cast",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/wind/cast_1"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/wind/cast_2"
+      }
+    ]
+  },
+  "sfx/wind/finisher": {
+    "subtitle": "subtitles.kimetsu.sfx.wind.finisher",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/wind/finisher"
+      }
+    ]
+  },
+  "sfx/wind/form_1": {
+    "subtitle": "subtitles.kimetsu.sfx.wind.form_1",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/wind/form_1"
+      }
+    ]
+  },
+  "sfx/wind/form_10": {
+    "subtitle": "subtitles.kimetsu.sfx.wind.form_10",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/wind/form_10"
+      }
+    ]
+  },
+  "sfx/wind/form_11": {
+    "subtitle": "subtitles.kimetsu.sfx.wind.form_11",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/wind/form_11"
+      }
+    ]
+  },
+  "sfx/wind/form_2": {
+    "subtitle": "subtitles.kimetsu.sfx.wind.form_2",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/wind/form_2"
+      }
+    ]
+  },
+  "sfx/wind/form_3": {
+    "subtitle": "subtitles.kimetsu.sfx.wind.form_3",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/wind/form_3"
+      }
+    ]
+  },
+  "sfx/wind/form_4": {
+    "subtitle": "subtitles.kimetsu.sfx.wind.form_4",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/wind/form_4"
+      }
+    ]
+  },
+  "sfx/wind/form_5": {
+    "subtitle": "subtitles.kimetsu.sfx.wind.form_5",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/wind/form_5"
+      }
+    ]
+  },
+  "sfx/wind/form_6": {
+    "subtitle": "subtitles.kimetsu.sfx.wind.form_6",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/wind/form_6"
+      }
+    ]
+  },
+  "sfx/wind/form_7": {
+    "subtitle": "subtitles.kimetsu.sfx.wind.form_7",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/wind/form_7"
+      }
+    ]
+  },
+  "sfx/wind/form_8": {
+    "subtitle": "subtitles.kimetsu.sfx.wind.form_8",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/wind/form_8"
+      }
+    ]
+  },
+  "sfx/wind/form_9": {
+    "subtitle": "subtitles.kimetsu.sfx.wind.form_9",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/wind/form_9"
+      }
+    ]
+  },
+  "sfx/wind/impact": {
+    "subtitle": "subtitles.kimetsu.sfx.wind.impact",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/wind/impact_1"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/wind/impact_2"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/wind/impact_3"
+      }
+    ]
+  },
+  "sfx/wind/move": {
+    "subtitle": "subtitles.kimetsu.sfx.wind.move",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/wind/move_1"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/wind/move_2"
+      }
+    ]
+  },
+  "sfx/wind/slash": {
+    "subtitle": "subtitles.kimetsu.sfx.wind.slash",
+    "sounds": [
+      {
+        "name": "kimetsu-eternal-night:sfx/wind/slash_1"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/wind/slash_2"
+      },
+      {
+        "name": "kimetsu-eternal-night:sfx/wind/slash_3"
+      }
+    ]
+  }
+}

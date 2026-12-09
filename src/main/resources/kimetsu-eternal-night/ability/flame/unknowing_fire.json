@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "id": "kimetsu-eternal-night:ability/flame/unknowing_fire",
+  "faction": "human",
+  "style": "flame",
+  "form": 301,
+  "cooldown_ticks": 30,
+  "values": {
+    "dash.push": 1.35,
+    "dash.up": 0.05,
+    "slash.delay_ticks": 2,
+    "slash.radius": 4.2,
+    "slash.span_deg": 150.0,
+    "slash.height": 1.1,
+    "slash.width": 1.96,
+    "hit.radius": 2.52,
+    "hit.reach": 3.5,
+    "hit.max_targets": 5,
+    "coefficient": 3.19,
+    "knockback": 0.675,
+    "zone.radius": 1.8,
+    "zone.coefficient": 0.35,
+    "zone.ticks": 50
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "kimetsu-eternal-night:ability/common/dash",
+  "faction": "any",
+  "style": "dash",
+  "form": 0,
+  "cooldown_ticks": 0,
+  "values": {
+    "move.distance": 4.6,
+    "move.ticks": 6,
+    "move.ease_power": 1.6,
+    "move.back_scale": 0.8,
+    "move.side_scale": 0.9,
+    "move.air_scale": 0.75,
+    "move.no_input_back": 1,
+
+    "charges.max": 2,
+    "charges.recharge_ticks": 40,
+    "min_interval_ticks": 9,
+
+    "iframe.start_ticks": 0,
+    "iframe.ticks": 5,
+    "lock.ticks": 7,
+
+    "air.max_dashes": 1,
+    "food.exhaustion": 0.3,
+    "input.max_per_second": 6
+  }
+}

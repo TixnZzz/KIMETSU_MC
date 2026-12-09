@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "id": "kimetsu-eternal-night:ability/flame/rising_scorching_sun",
+  "faction": "human",
+  "style": "flame",
+  "form": 302,
+  "cooldown_ticks": 40,
+  "values": {
+    "lunge.forward": 0.35,
+    "arc.delay_ticks": 1,
+    "arc.radius": 3.92,
+    "arc.from_deg": -70.0,
+    "arc.to_deg": 160.0,
+    "arc.forward": 0.84,
+    "arc.height": 1.0,
+    "arc.roll_deg": 15.0,
+    "arc.width": 2.1,
+    "hit.radius": 5.6,
+    "hit.half_angle": 55.0,
+    "hit.vertical": 3.5,
+    "coefficient": 3.41,
+    "lift": 0.45,
+    "blast.delay_ticks": 3,
+    "blast.forward": 2.6,
+    "blast.height": 2.4,
+    "blast.radius": 3.0,
+    "blast.coefficient": 1.4,
+    "blast.knockback": 0.5
+  }
+}

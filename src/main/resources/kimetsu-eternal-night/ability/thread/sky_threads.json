@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "id": "kimetsu-eternal-night:ability/thread/sky_threads",
+  "faction": "demon",
+  "style": "thread",
+  "form": 110,
+  "cooldown_ticks": 110,
+  "values": {
+    "aim.range": 14.0,
+    "aim.min_distance": 2.0,
+    "aim.drop": 8.0,
+    "fall.count": 9,
+    "fall.radius": 3.5,
+    "fall.height": 10.0,
+    "fall.start_ticks": 3,
+    "fall.interval_ticks": 1,
+    "fall.drop_ticks": 2,
+    "hit.radius": 1.8,
+    "hit.max_per_target": 2,
+    "coefficient": 0.85
+  }
+}

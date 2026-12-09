@@ -1,0 +1,15 @@
+{
+	"required": true,
+	"package": "com.kimetsu.eternalnight.client.anim.mixin",
+	"compatibilityLevel": "JAVA_21",
+	"client": [
+		"AvatarRendererAnimMixin",
+		"HumanoidModelAnimMixin",
+		"ItemInHandSlashMixin",
+		"ItemInHandLayerAnimMixin",
+		"PlayerModelAnimMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

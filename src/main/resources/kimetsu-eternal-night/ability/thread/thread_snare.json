@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "id": "kimetsu-eternal-night:ability/thread/thread_snare",
+  "faction": "demon",
+  "style": "thread",
+  "form": 107,
+  "cooldown_ticks": 120,
+  "values": {
+    "trap.start": 1.0,
+    "trap.length": 8.0,
+    "trap.life_ticks": 200,
+    "trap.max": 2,
+    "trap.trigger_radius": 1.0,
+    "trap.tick_interval": 2,
+    "root.ticks": 20,
+    "coefficient": 0.8
+  }
+}

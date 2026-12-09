@@ -3,7 +3,7 @@ package com.kimetsu.eternalnight.character;
 
 public enum Faction {
 
-    HUMAN(3, "MIZUNOTO"),
+    HUMAN(3, "UNRANKED"),
     DEMON(2, "UNRANKED");
 
     private final int startingLives;

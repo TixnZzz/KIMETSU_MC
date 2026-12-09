@@ -1,0 +1,10 @@
+### 2026-12-01 — Q-20261201-foundation-docs — เอกสารรากฐาน framework (docs/, templates/) + VS-1 Water Form 1
+- Status: waiting
+- Owner: Claude, thread foundation framework (งานที่สร้าง docs/FRAMEWORK_PLAN.md)
+- Goal: Phase 1 docs + templates ตาม [../../docs/ROADMAP.md](../../docs/ROADMAP.md); VS-1 = ย้าย Water Form 1 สู่ JSON + damage pipeline + `ability_fx` 1 packet/cast + save v1 + JUnit, หน้าตาเหมือนเดิม
+- Files: docs/ (ยกเว้น MODEL_ANIMATION_FRAMEWORK_PLAN.md, animation/), templates/; VS-1 (คุณอนุมัติผ่าน coordinator, ทับ scope water-breathing-rework + level-book-ui): ability/data/, ability/water/{SurfaceSlash,WaterForms}, ability/AbilityHandler (isAllowedFaction เท่านั้น), combat/{VfxSink,ServerVfxSink,DamageMath,DamagePipeline,WaterVfx}, network/{AbilityFxPayload,KimetsuNetworking}, character/{CharacterSaveFormat,CharacterStorage}, client/vfx/, client/KIMETSUETERNALNIGHTClient (3 บรรทัด), resources/kimetsu-eternal-night/ability/, src/test/, build.gradle (JUnit 5 test-only)
+- Context: [../../docs/FRAMEWORK_PLAN.md](../../docs/FRAMEWORK_PLAN.md), [../../docs/decisions/DECISION_LOG.md](../../docs/decisions/DECISION_LOG.md) (D-021..D-027); VFX guide ย้ายไป docs/art/ (เดิมเหลือ stub); backup ไฟล์เดิมที่ `D:\Project\kimetsu-backup-vs1-20261201\`
+- Validation: 2026-12-01 11:40Z `gradlew test --rerun` 11/11 ผ่าน, `gradlew build` ผ่าน; runVfx ไม่มี error, characters.json v0→v1 + .bak; A/B screenshot Form 1 (โค้ดเก่า vs ใหม่ โลกเดียวกัน t4/t10/t18) เหมือนกัน; ยังไม่ได้ตรวจ dedicated server + 2 client
+- VP pack 2026-12-01: client-only preview `client/vfx/proto/` + textures `src/client/resources/assets/kimetsu-eternal-night/textures/vfx/`, 1 บรรทัด register ใน KIMETSUETERNALNIGHTClient, run config `vp` ใน build.gradle; ภาพ+NOTES ที่ `design/approval/` (VP-1, VP-3, VP-5); `gradlew build` ผ่าน 11/11, `runVp` ถ่ายครบ 27 ภาพไม่มี error
+- Known change: Form 1 โดน cap 30% max HP ต่อ hit + PvP ×0.85 (เป้า 20 HP: 8→6); ข้าม stamina cost, rate limit, Form 2-11
+- Next action: รอคุณอนุมัติ VP-1/VP-3/VP-5 (คำถาม 4 ข้อใน design/approval/NOTES.md); ย้าย Form 2-11 รอหลังงาน animation (coordinator)

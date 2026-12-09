@@ -1,0 +1,11 @@
+{
+	"required": true,
+	"package": "com.kimetsu.eternalnight.client.charge.mixin",
+	"compatibilityLevel": "JAVA_21",
+	"client": [
+		"ItemInHandChargeMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

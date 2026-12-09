@@ -1,0 +1,8 @@
+### 2026-12-03 — Q-20261203-art-scroll — ม้วนคัมภีร์ใส่/ลบปราณ (ใช้จากมือหรือคลิกขวาใน inventory + แอนิเมชัน)
+- Status: ready-to-close (รอคุณลองเล่น; ยังไม่ commit)
+- Owner: Claude, thread "ทำปราณเพลิง" (cmsg_014p8fxMt1TsN24W6B92j6P45P2yASTdEBzhfQrDP283t1)
+- Goal: ไอเทม art_scroll_water/flame/thread (สลับปราณทันที ไม่ต้องลบก่อน) + art_scroll_blank (ลบปราณ); คลิกขวาในมือ หรือคลิกขวาในช่อง inventory (เคอร์เซอร์ว่าง); clip misc.scroll_use 1.5 s + VFX ธาตุ; ใช้แล้วหมด 1 ม้วน (creative ไม่หมด); build ผ่าน + ลองในเกม; ยังไม่ commit
+- Files: (ใหม่) main/.../item/ArtScrollItem.java, main/.../ability/ArtScrolls.java, ArtScrollPayload.java, client/.../client/ArtScrollClient.java, client/.../client/mixin/ArtScroll*ClickMixin.java, tools/anim/build_scroll_anims.py, rigs/player/scroll.bbmodel, assets/.../{items,models/item,textures/item}/art_scroll_*; (แก้เล็ก) client/VfxCapture.java (dev harness), item/KIMETSUItems.java, ability/SkillArts.java (swap/forget), lang/en_us.json, kimetsu-eternal-night.client.mixins.json, client/anim/AnimLibrary.java (เพิ่ม 1 บรรทัด ทับ scope player-animation ที่ ready-to-close)
+- Context: ระบบ art เดิม ability/SkillArts.java; ปราณเพลิง Q-20261203-flame-breathing
+- Validation: 2026-12-03 `gradlew build` ผ่าน; runVfx FLAMETEST (front view): ม้วนเพลิงในมือ none→flame, คลิกในช่อง inventory flame→water (ม้วน 2→1), ม้วนเปล่า flame→none, ม้วนด้ายบนมนุษย์ถูกปฏิเสธ; ภาพ /mnt/project-files/flame-breathing/scroll_test_sheet.png; harness VfxCapture รับ `@label=cmd|inv:N` และ vfxView=front
+- Next action: ยังไม่มีสูตรคราฟต์/ดรอป (ได้จาก creative หรือ /give); รอคุณเล่นแล้วปรับ

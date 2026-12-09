@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "id": "kimetsu-eternal-night:ability/flame/scorching_cross",
+  "faction": "human",
+  "style": "flame",
+  "form": 307,
+  "cooldown_ticks": 70,
+  "values": {
+    "cut1.tick": 1,
+    "cut2.tick": 6,
+    "cross.tick": 8,
+    "cut.radius": 3.92,
+    "cut.forward": 1.12,
+    "cut.height": 1.1,
+    "cut.roll_deg": 40.0,
+    "cut.from_deg": 140.0,
+    "cut.to_deg": -40.0,
+    "cut1.width": 1.96,
+    "cut2.width": 2.38,
+    "lunge.forward": 0.25,
+    "hit.radius": 5.6,
+    "hit.half_angle": 45.0,
+    "hit.vertical": 3.0,
+    "coefficient": 2.09,
+    "knockback": 0.525,
+    "blast.delay_ticks": 3,
+    "blast.radius": 3.2,
+    "blast.coefficient": 1.6,
+    "blast.knockback": 0.9
+  }
+}

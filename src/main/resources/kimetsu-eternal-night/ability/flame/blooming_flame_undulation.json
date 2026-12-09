@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "id": "kimetsu-eternal-night:ability/flame/blooming_flame_undulation",
+  "faction": "human",
+  "style": "flame",
+  "form": 304,
+  "cooldown_ticks": 70,
+  "values": {
+    "window.ticks": 14,
+    "window.arc_deg": 220.0,
+    "wave.count": 3,
+    "wave.interval_ticks": 4,
+    "wave.radius": 2.8,
+    "wave.span_deg": 220.0,
+    "wave.width": 1.68,
+    "counter.radius": 7.0,
+    "counter.coefficient": 3.3
+  }
+}

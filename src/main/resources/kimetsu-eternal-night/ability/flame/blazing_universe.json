@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "id": "kimetsu-eternal-night:ability/flame/blazing_universe",
+  "faction": "human",
+  "style": "flame",
+  "form": 303,
+  "cooldown_ticks": 50,
+  "values": {
+    "leap.forward": 0.3,
+    "leap.up": 0.45,
+    "arc.delay_ticks": 3,
+    "arc.radius": 4.2,
+    "arc.from_deg": 160.0,
+    "arc.to_deg": -50.0,
+    "arc.forward": 1.12,
+    "arc.height": 1.2,
+    "arc.roll_deg": -10.0,
+    "arc.width": 2.52,
+    "impact.delay_ticks": 4,
+    "impact.distance": 3.92,
+    "impact.radius": 3.08,
+    "hit.radius": 5.88,
+    "hit.half_angle": 40.0,
+    "hit.vertical": 3.0,
+    "coefficient": 3.63,
+    "shake": 2.34,
+    "shake_ticks": 8,
+    "zone.radius": 3.2,
+    "zone.coefficient": 0.4,
+    "zone.ticks": 70
+  }
+}

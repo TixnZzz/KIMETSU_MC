@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "id": "kimetsu-eternal-night:ability/water/surface_slash",
+  "faction": "human",
+  "style": "water",
+  "form": 1,
+  "cooldown_ticks": 15,
+  "values": {
+    "size": 0.67,
+
+    "lunge.forward": 0.3,
+    "lunge.up": 0.0,
+
+    "slash.vfx_radius": 4.5,
+    "slash.hit_radius": 5.5,
+    "slash.hit_angle": 170.0,
+    "slash.coefficient": 1.94,
+    "slash.knockback": 0.5,
+    "slash.knockback_up": 0.15,
+
+    "afterimage.delay_ticks": 2,
+    "afterimage.vfx_radius": 3.8,
+
+    "wave.delay_ticks": 3,
+    "wave.steps": 7,
+    "wave.interval_ticks": 2,
+    "wave.start_distance": 4.0,
+    "wave.range": 14.0,
+    "wave.radius": 3.2,
+    "wave.width": 2.2,
+    "wave.hit_radius_factor": 0.8,
+    "wave.coefficient": 1.455,
+    "wave.knockback": 0.6,
+    "wave.knockback_up": 0.2
+  }
+}

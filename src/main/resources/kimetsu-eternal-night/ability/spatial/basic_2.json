@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "id": "kimetsu-eternal-night:ability/spatial/basic_2",
+  "faction": "demon",
+  "style": "spatial",
+  "form": 2197,
+  "cooldown_ticks": 0,
+  "values": {
+    "ult": 0,
+    "max_targets": 5,
+    "max_hits": 1,
+    "startup": 1,
+    "active": 2,
+    "stamina": 0,
+    "steps": 1,
+    "interval": 9,
+    "end_tick": 2,
+    "lock_ticks": 0,
+    "s0.kind": 3.0,
+    "s0.tick": 2.0,
+    "s0.coef": 0.89,
+    "s0.f": 8.5,
+    "s0.s": 0.0,
+    "s0.up": 0.0,
+    "s0.r": 2.91,
+    "s0.ht": 0.0,
+    "s0.vis": 10.0,
+    "s0.fx": 16.0,
+    "s0.tier": 2.0,
+    "s0.shake": 1.6
+  }
+}

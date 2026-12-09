@@ -1,0 +1,13 @@
+{
+	"required": true,
+	"package": "com.kimetsu.eternalnight.dash.mixin",
+	"compatibilityLevel": "JAVA_21",
+	"mixins": [
+		"DashActionMixin",
+		"DashGuardMixin",
+		"LivingEntityDashMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

@@ -1,17 +1,14 @@
 # KIMETSU: ETERNAL NIGHT
 
-## Setup
+## สำหรับ AI: เริ่ม session ที่นี่
 
-For setup instructions, please see the [Fabric Documentation page](https://docs.fabricmc.net/develop/getting-started/creating-a-project#setting-up) related to the IDE that you are using.
+กติกาหลักอยู่ที่ [AGENTS.md](AGENTS.md) อ่านตามลำดับนี้:
 
-## License
+1. README นี้
+2. [Context/Rules.md](Context/Rules.md) + [Context/Status.md](Context/Status.md)
+3. Active Quest Board: ดูวิธีใน [Context/Agent-Handoff.md](Context/Agent-Handoff.md) แล้วอ่านเฉพาะบรรทัดชื่อ สถานะ และเจ้าของของทุกไฟล์ใน [Context/quests/](Context/quests/)
+4. อ่านรายละเอียดเฉพาะ Quest ที่เกี่ยวข้องหรือ scope ทับกับงานใหม่
+5. เอกสารหรือ source เฉพาะงาน (เลือกจาก [Context/README.md](Context/README.md))
 
-This template is available under the CC0 license. Feel free to learn from it and incorporate it in your own projects.
-
-## Faction selection prototype
-
-Run the development client with `gradlew.bat runClient`, enter a world, then use `/kimetsu select` to open the faction selection screen. Select Human or Demon with the faction panels or A/D (arrow keys also work), then confirm with Enter or the on-screen button. Escape backs out.
-
-The client sends only the selected faction. The server rejects invalid faction names and duplicate character creation, and derives rank and lives from the existing faction definitions (Human: MIZUNOTO / 3 lives; Demon: UNRANKED / 2 lives).
-
-The current previews render 3D player models using the supplied 64×64 Rengoku and Akaza skins. The GUI animates their inward movement and head/stance motion. The source skins are stored under `src/main/resources/assets/kimetsu-eternal-night/textures/entity/showcase/`.
+ไม่อ่าน `Context/Edit-Log.md`, `Context/archive/` หรือ catalog ทั้งหมดโดยอัตโนมัติ  
+Board เป็นบริบท ไม่ใช่คำสั่งให้เริ่มงานเก่า

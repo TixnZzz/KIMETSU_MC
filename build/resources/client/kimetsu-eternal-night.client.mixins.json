@@ -3,7 +3,15 @@
 	"package": "com.kimetsu.eternalnight.client.mixin",
 	"compatibilityLevel": "JAVA_21",
 	"client": [
-		"ExampleClientMixin"
+		"ArtScrollClickMixin",
+		"ArtScrollCreativeClickMixin",
+		"BookSlotHighlightMixin",
+		"ExampleClientMixin",
+		"GameRendererMixin",
+		"HotbarKeyMixin",
+		"OpenBookMixin",
+		"SlotAccessor",
+		"SlotClickSoundMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

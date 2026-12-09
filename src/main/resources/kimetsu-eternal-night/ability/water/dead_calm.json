@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "id": "kimetsu-eternal-night:ability/water/dead_calm",
+  "faction": "human",
+  "style": "water",
+  "form": 11,
+  "cooldown_ticks": 120,
+  "values": {
+    "charge.min_ticks": 4,
+    "charge.max_ticks": 40,
+    "charge.hold_limit_ticks": 80,
+    "charge.move_slow": 0.7,
+    "charge.hit_penalty_ticks": 12,
+
+    "charge.deflect": 1,
+    "charge.deflect_radius_factor": 0.75,
+
+    "radius.min": 2.6,
+    "radius.max": 6.4,
+
+    "coefficient.min": 1.1,
+    "coefficient.max": 2.6,
+
+    "knockback.min": 0.45,
+    "knockback.max": 1.05,
+    "knockback_up": 0.35,
+
+    "release.delay_ticks": 3,
+    "release.shake_min": 1.2,
+    "release.shake_max": 2.4,
+    "release.slow_ticks": 30
+  }
+}

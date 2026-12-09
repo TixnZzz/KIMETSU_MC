@@ -1,0 +1,14 @@
+{
+	"required": true,
+	"package": "com.kimetsu.eternalnight.client.pvp.mixin",
+	"compatibilityLevel": "JAVA_21",
+	"client": [
+		"ClientSkillModeActionMixin",
+		"MinecraftAttackInvoker",
+		"MinecraftClawMixin",
+		"MinecraftMeleeGateMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

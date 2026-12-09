@@ -16,16 +16,72 @@
 	"environment": "*",
 	"entrypoints": {
 		"main": [
-			"com.kimetsu.eternalnight.KIMETSUETERNALNIGHT"
+			"com.kimetsu.eternalnight.KIMETSUETERNALNIGHT",
+			"com.kimetsu.eternalnight.anim.PlayerAnimSync",
+			"com.kimetsu.eternalnight.guard.GuardServer",
+			"com.kimetsu.eternalnight.pvp.ActionServer",
+			"com.kimetsu.eternalnight.charge.ChargeServer",
+			"com.kimetsu.eternalnight.sheath.SheathServer",
+			"com.kimetsu.eternalnight.dash.DashServer"
 		],
 		"client": [
-			"com.kimetsu.eternalnight.client.KIMETSUETERNALNIGHTClient"
+			"com.kimetsu.eternalnight.client.KIMETSUETERNALNIGHTClient",
+			"com.kimetsu.eternalnight.client.anim.KimetsuAnimClient",
+			"com.kimetsu.eternalnight.client.guard.GuardClient",
+			"com.kimetsu.eternalnight.client.camera.KimetsuCameraClient",
+			"com.kimetsu.eternalnight.client.pvp.ActionClient",
+			"com.kimetsu.eternalnight.client.charge.ChargeClient",
+			"com.kimetsu.eternalnight.client.sheath.SheathClient",
+			"com.kimetsu.eternalnight.client.dash.DashClient",
+			"com.kimetsu.eternalnight.client.limb.LimbClient"
 		]
 	},
 	"mixins": [
 		"kimetsu-eternal-night.mixins.json",
+		"kimetsu-anim.mixins.json",
+		"kimetsu-guard.mixins.json",
+		"kimetsu-pvp.mixins.json",
+		"kimetsu-inventory.mixins.json",
+		"kimetsu-dash.mixins.json",
+		"kimetsu-sound.mixins.json",
 		{
 			"config": "kimetsu-eternal-night.client.mixins.json",
+			"environment": "client"
+		},
+		{
+			"config": "kimetsu-anim.client.mixins.json",
+			"environment": "client"
+		},
+		{
+			"config": "kimetsu-guard.client.mixins.json",
+			"environment": "client"
+		},
+		{
+			"config": "kimetsu-camera.client.mixins.json",
+			"environment": "client"
+		},
+		{
+			"config": "kimetsu-pvp.client.mixins.json",
+			"environment": "client"
+		},
+		{
+			"config": "kimetsu-charge.client.mixins.json",
+			"environment": "client"
+		},
+		{
+			"config": "kimetsu-inventory.client.mixins.json",
+			"environment": "client"
+		},
+		{
+			"config": "kimetsu-sheath.client.mixins.json",
+			"environment": "client"
+		},
+		{
+			"config": "kimetsu-dash.client.mixins.json",
+			"environment": "client"
+		},
+		{
+			"config": "kimetsu-limb.client.mixins.json",
 			"environment": "client"
 		}
 	],

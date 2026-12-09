@@ -22,3 +22,22 @@
 # virtual machine crash logs, see http://www.java.com/en/download/help/error_hotspot.xml
 hs_err_pid*
 replay_pid*
+
+# Local build output, Gradle cache, IDE and Minecraft runtime/world data
+.gradle/
+build/
+out/
+run/
+.idea/
+*.iml
+.vscode/
+
+# AI Context tooling (Context/Edit-Log lock and temp files)
+Context/.edit-log.lock
+Context/**/.*.tmp
+
+# sound-effects skill renders (masters are rebuilt from design/audio/bda/project.json)
+design/audio/bda/render_*/
+design/audio/bda/.sfx-trash/
+design/audio/breath/render_*/
+design/audio/breath/.sfx-trash/

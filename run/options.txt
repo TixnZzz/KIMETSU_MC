@@ -15,7 +15,7 @@ prioritizeChunkUpdates:0
 fullscreen:false
 gamma:0.5
 graphicsMode:1
-guiScale:2
+guiScale:3
 maxFps:120
 inactivityFpsLimit:"afk"
 mipmapLevels:4
@@ -135,6 +135,9 @@ key_key.hotbar.6:key.keyboard.6
 key_key.hotbar.7:key.keyboard.7
 key_key.hotbar.8:key.keyboard.8
 key_key.hotbar.9:key.keyboard.9
+key_key.kimetsu.character_book:key.keyboard.i
+key_key.kimetsu.guard:key.keyboard.r
+key_key.kimetsu.dash:key.keyboard.q
 soundCategory_master:1.0
 soundCategory_music:0.0
 soundCategory_record:1.0

@@ -1,0 +1,11 @@
+{
+	"required": true,
+	"package": "com.kimetsu.eternalnight.sound.mixin",
+	"compatibilityLevel": "JAVA_21",
+	"mixins": [
+		"PlayerAttackSoundMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

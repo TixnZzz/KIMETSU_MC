@@ -1,0 +1,8 @@
+### 2026-12-01 — Q-20261201-level-book-ui — ระบบ Level/Stats + หน้าตัวละครแบบสมุด (ปุ่ม I)
+- Status: active
+- Owner: Claude, thread "Build level system and book-style character UI" (cmsg_014p8fxMt1TsN24W6B92j6P4WD1yWDgrtWt8bdezNPrm3p)
+- Goal: Level 1-99, stat 5 ค่า (Stat.txt v0.1) เก็บต่อผู้เล่น sync server; กด I เปิดสมุด (E survival ปิด, creative คงเดิม) (ซ้าย ตัวละคร/เกราะ/คอสตูม/อาวุธ, ขวา Inventory/Stats/Skills); rebind ปุ่มสกิล; ลบวงล้อ V; build ผ่าน + เช็กในเกม
+- Files: src/main/java/com/kimetsu/eternalnight/progression/ (ใหม่), src/client/java/com/kimetsu/eternalnight/client/{book/, screen/FormWheelScreen, KeyBindings, KIMETSUETERNALNIGHTClient, ClientSkillMode, SkillHotbarOverlay, mixin/}, src/main/java/.../KIMETSUETERNALNIGHT.java (register), character/, item/KIMETSUItems.java (ดาบ base 2), assets/kimetsu-eternal-night/lang/en_us.json, src/main/java/.../dummy/ (หุ่นฝึก), src/client/java/.../client/dummy/, client/DevAutoShot, assets/kimetsu-eternal-night/{items,models/item,textures/item,textures/entity}/training_dummy*
+- Context: ไม่แตะ network/ combat/ ability/ ของ Q-20261201-water-breathing-rework; payload ใหม่อยู่ใน progression/
+- Validation: 2026-12-01 `gradlew build` ผ่าน; runClient + DevAutoShot (quickPlay TESTMOD_) ถ่าย 3 แท็บทั้งฝั่งคนและอสูร ไม่มี error; หุ่นฝึก: build ผ่าน, autoshot ตี 6 ครั้ง เลขลอย 3.1/ครั้ง DPS 4.7 ถูกต้อง; แก้ให้สร้างตัวละครแล้วสเตตัสมีผลทันที (CharacterStorage.create → Progression.refresh); หุ่นฝึก: build ผ่าน, autoshot ตี 6 ครั้ง เลขลอย 3.1/ครั้ง DPS 4.7 ถูกต้อง; แก้ create ตัวละครแล้วสเตตัสใช้ทันที (CharacterStorage.create → Progression.refresh)
+- Next action: รอคุณลองหุ่นฝึก + ดู UI ใหม่ (ฉากกลางคืน + ม้วนแขวน + สมุดเย็บ); คอสตูม/stamina/TEC→สกิล/Blood Demon Art เป็นงานรอบหน้า

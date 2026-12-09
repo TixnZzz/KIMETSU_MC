@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "id": "kimetsu-eternal-night:ability/flame/blazing_step",
+  "faction": "human",
+  "style": "flame",
+  "form": 310,
+  "cooldown_ticks": 40,
+  "values": {
+    "dash.push": 1.1,
+    "dash.up": 0.05,
+    "hit.tick": 3,
+    "hit.radius": 1.68,
+    "hit.max_targets": 5,
+    "coefficient": 0.77,
+    "knockback": 0.3,
+    "zone.radius": 1.4,
+    "zone.coefficient": 0.25,
+    "zone.ticks": 40
+  }
+}

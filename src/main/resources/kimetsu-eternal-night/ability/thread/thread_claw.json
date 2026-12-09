@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "id": "kimetsu-eternal-night:ability/thread/thread_claw",
+  "faction": "demon",
+  "style": "thread",
+  "form": 100,
+  "cooldown_ticks": 0,
+  "values": {
+    "combo.window_ticks": 24,
+    "combo.length": 4,
+    "coefficient.1": 0.75,
+    "coefficient.2": 0.75,
+    "coefficient.3": 0.85,
+    "coefficient.4": 1.3,
+    "knockback": 0.15,
+    "knockback.finisher": 0.55,
+    "combo.min_interval_ticks": 9,
+    "reach.bonus": 1.5
+  }
+}

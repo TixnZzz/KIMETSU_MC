@@ -1,0 +1,14 @@
+{
+	"required": true,
+	"package": "com.kimetsu.eternalnight.pvp.mixin",
+	"compatibilityLevel": "JAVA_21",
+	"mixins": [
+		"AbilityHandlerActionMixin",
+		"FormStepCutMixin",
+		"GuardServerActionMixin",
+		"ServerPlayerMeleeMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

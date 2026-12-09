@@ -1,0 +1,13 @@
+{
+	"required": true,
+	"package": "com.kimetsu.eternalnight.client.camera.mixin",
+	"compatibilityLevel": "JAVA_21",
+	"client": [
+		"AnimPlayCameraMixin",
+		"CameraSkillMixin",
+		"GameRendererFovMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

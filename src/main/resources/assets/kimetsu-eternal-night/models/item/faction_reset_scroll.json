@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "kimetsu-eternal-night:item/faction_reset_scroll"
+  }
+}

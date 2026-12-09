@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "id": "kimetsu-eternal-night:ability/thread/blood_thread",
+  "faction": "demon",
+  "style": "thread",
+  "form": 108,
+  "cooldown_ticks": 600,
+  "values": {
+    "buff.ticks": 200,
+    "buff.damage_mult": 1.25,
+    "cost.health_fraction": 0.1
+  }
+}

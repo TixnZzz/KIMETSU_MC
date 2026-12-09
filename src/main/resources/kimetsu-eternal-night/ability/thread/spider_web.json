@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "kimetsu-eternal-night:ability/thread/spider_web",
+  "faction": "demon",
+  "style": "thread",
+  "form": 102,
+  "cooldown_ticks": 80,
+  "values": {
+    "hand.height": 1.3,
+    "ball.speed": 1.2,
+    "ball.range": 16.0,
+    "ball.hit_radius": 1.2,
+    "web.radius": 3.5,
+    "web.drop": 4.0,
+    "web.life_ticks": 60,
+    "web.tick_interval": 5,
+    "slow.amplifier": 2,
+    "slow.ticks": 20,
+    "coefficient": 0.4
+  }
+}

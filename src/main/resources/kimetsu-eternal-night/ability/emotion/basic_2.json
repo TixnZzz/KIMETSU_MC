@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "id": "kimetsu-eternal-night:ability/emotion/basic_2",
+  "faction": "demon",
+  "style": "emotion",
+  "form": 2097,
+  "cooldown_ticks": 0,
+  "values": {
+    "ult": 0,
+    "max_targets": 5,
+    "max_hits": 1,
+    "startup": 1,
+    "active": 2,
+    "stamina": 0,
+    "steps": 1,
+    "interval": 9,
+    "end_tick": 2,
+    "lock_ticks": 0,
+    "s0.kind": 3.0,
+    "s0.tick": 2.0,
+    "s0.coef": 1.023,
+    "s0.f": 5.0,
+    "s0.s": 0.0,
+    "s0.up": 0.0,
+    "s0.r": 3.63,
+    "s0.ht": 0.0,
+    "s0.vis": 8.0,
+    "s0.fx": 11.0,
+    "s0.mask": 0.0,
+    "s0.tier": 2.0,
+    "s0.shake": 1.6
+  }
+}

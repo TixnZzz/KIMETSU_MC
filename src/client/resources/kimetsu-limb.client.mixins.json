@@ -1,0 +1,13 @@
+{
+	"required": true,
+	"package": "com.kimetsu.eternalnight.client.limb.mixin",
+	"compatibilityLevel": "JAVA_21",
+	"client": [
+		"AvatarRendererLimbMixin",
+		"HumanoidModelLimbMixin",
+		"PlayerModelLimbMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

@@ -1,0 +1,12 @@
+{
+	"required": true,
+	"package": "com.kimetsu.eternalnight.client.guard.mixin",
+	"compatibilityLevel": "JAVA_21",
+	"client": [
+		"ItemInHandGuardMixin",
+		"MinecraftGuardMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "kimetsu-eternal-night:ability/common/guard",
+  "faction": "any",
+  "style": "guard",
+  "form": 0,
+  "cooldown_ticks": 0,
+  "values": {
+    "arc_degrees": 180.0,
+    "move_slow": 0.35,
+
+    "sword.reduction": 0.70,
+    "sword.perfect_window_ticks": 6,
+    "fist.reduction": 0.40,
+    "fist.perfect_window_ticks": 4,
+
+    "perfect.rearm_ticks": 6,
+    "perfect.chain_ticks": 8,
+
+    "stagger.ticks": 10,
+    "stagger.slowness_level": 3,
+    "stagger.weakness_level": 1,
+    "stagger.knockback": 0.6,
+    "stagger.max_distance": 5.0,
+
+    "stamina.block_cost": 0,
+    "input.max_toggles_per_second": 10
+  }
+}

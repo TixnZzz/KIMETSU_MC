@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "kimetsu-eternal-night:ability/beast/form_7",
+  "faction": "human",
+  "style": "beast",
+  "form": 1307,
+  "cooldown_ticks": 360,
+  "values": {
+    "ult": 0,
+    "max_targets": 1,
+    "max_hits": 1,
+    "startup": 4,
+    "active": 1,
+    "stamina": 24,
+    "steps": 1,
+    "end_tick": 4,
+    "lock_ticks": 6,
+    "s0.kind": 8.0,
+    "s0.tick": 4.0,
+    "s0.eff": 4.0,
+    "s0.eff_ticks": 40.0,
+    "s0.eff_amp": 0.0,
+    "s0.r": 0.0,
+    "s0.allies": 0.0,
+    "s0.reveal": 12.0,
+    "s0.vis": 14.0,
+    "s0.tier": 1.0
+  }
+}

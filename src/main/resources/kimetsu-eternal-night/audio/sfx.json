@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "_doc": "KIMETSU SFX mix. Files are pre-leveled by role (tools/audio/build_sfx.py), so defaults are 1.0. Edit config/kimetsu-eternal-night/sfx.json (re-read live). volume = master * category * event * code. Event = sound path without 'sfx/'. pitch 0.5-2.0, volume 0-4.",
+  "master": 1.0,
+  "pitch_variation": 0.05,
+  "replace_vanilla_sword_sounds": true,
+  "ui_charge_ticks": 3,
+  "categories": {
+    "sword": 1.0,
+    "sheath": 1.0,
+    "dash": 1.0,
+    "guard": 1.0,
+    "charge": 1.0,
+    "water": 1.0,
+    "flame": 1.0,
+    "thread": 1.0,
+    "blood": 1.0,
+    "scroll": 1.0,
+    "art": 1.0,
+    "ui": 1.0,
+    "thunder": 1.0,
+    "wind": 1.0,
+    "stone": 1.0,
+    "mist": 1.0,
+    "serpent": 1.0,
+    "sound": 1.0,
+    "insect": 1.0,
+    "flower": 1.0,
+    "love": 1.0,
+    "beast": 1.0,
+    "sun": 1.0,
+    "moon": 1.0,
+    "compass": 1.0,
+    "cryo": 1.0,
+    "sickle": 1.0,
+    "obi": 1.0,
+    "emotion": 1.0,
+    "spatial": 1.0,
+    "bloodfire": 1.0,
+    "vector": 1.0,
+    "dream": 1.0
+  },
+  "events": {
+    "sword/swing": {
+      "volume": 1.0,
+      "pitch": 1.0
+    },
+    "sword/swing_heavy": {
+      "volume": 1.0,
+      "pitch": 1.0
+    },
+    "sword/hit": {
+      "volume": 1.0,
+      "pitch": 1.0
+    },
+    "sword/hit_crit": {
+      "volume": 1.0,
+      "pitch": 1.0
+    },
+    "sword/hit_light": {
+      "volume": 1.0,
+      "pitch": 1.0
+    },
+    "water/form_1": {
+      "volume": 1.0,
+      "pitch": 1.0
+    },
+    "flame/form_9": {
+      "volume": 1.0,
+      "pitch": 1.0
+    },
+    "thread/form_11": {
+      "volume": 1.0,
+      "pitch": 1.0
+    },
+    "ui/charge_tick": {
+      "volume": 1.0,
+      "pitch": 1.0
+    },
+    "ui/level_up": {
+      "volume": 1.0,
+      "pitch": 1.0
+    }
+  }
+}

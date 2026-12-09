@@ -1,0 +1,737 @@
+package com.kimetsu.eternalnight.combat;
+
+import com.kimetsu.eternalnight.network.CameraShakePayload;
+import com.kimetsu.eternalnight.network.WaterRibbonPayload;
+import com.kimetsu.eternalnight.particle.ModParticles;
+
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
+
+import net.minecraft.core.Holder;
+import net.minecraft.core.particles.ParticleOptions;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.phys.Vec3;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * Water Breathing visual layer.
+ *
+ * <p>Look target: a woodblock-print wave. Each stroke is a bundle of long
+ * parallel strands (navy contours, banded blues, white highlight lines) that the
+ * client sweeps along the curve like a blade, with round cloud puffs riding the
+ * outer edge. Particles only accent it: a curl at the head, spray and droplets
+ * breaking off. No mist or soft haze, so the linework stays crisp.</p>
+ *
+ * <p>All curves are built tail first, head last, so the client draws the
+ * stroke in the direction of the swing.</p>
+ */
+public final class WaterVfx {
+
+    private static final double TWO_PI = Math.PI * 2.0D;
+    private static final Vec3 UP = new Vec3(0.0D, 1.0D, 0.0D);
+
+    /** Ribbon styles understood by the client renderer. */
+    public static final int STYLE_BODY = 0;
+    public static final int STYLE_AFTERIMAGE = 1;
+
+    /** Global size boost: every stroke is drawn this much wider than its hitbox suggests. */
+    private static final double GRAND_WIDTH = 1.6D;
+
+    /** Extra ticks every stroke lingers. */
+    private static final int GRAND_LINGER = 6;
+
+    /** Players further than this do not receive ribbon packets. */
+    private static final double RIBBON_SEND_DISTANCE_SQR = 80.0D * 80.0D;
+
+    private WaterVfx() {
+    }
+
+    // =========================================================================
+    // Form choreography
+    // =========================================================================
+
+    public static void cameraShake(ServerLevel level, ServerPlayer player, float intensity, int ticks) {
+        ServerPlayNetworking.send(player, new CameraShakePayload(intensity, ticks));
+    }
+
+    /**
+     * Form 1 โ€” one huge horizontal cut.
+     *
+     * @param side +1 swings right to left, -1 swings left to right
+     */
+    public static void surfaceSlash(ServerLevel level, Player player, double radius, int side, boolean afterimage) {
+        Vec3 look = horizontalLook(player);
+        Vec3 origin = player.position().add(0.0D, 1.1D, 0.0D);
+        List<Vec3> points = crescent(origin, look, radius, 160.0D, side, 0.18D * radius, -0.10D * radius);
+
+        if (afterimage) {
+            sendRibbon(level, points, 0.9D, 14, STYLE_AFTERIMAGE);
+            return;
+        }
+
+        ribbon(level, points, 2.0D, 18);
+        headCurl(level, points);
+    }
+
+    /** A flying crescent of water: one frame of a wave travelling along {@code look}. */
+    public static void flyingCrescent(ServerLevel level, Vec3 center, Vec3 look, double radius, double width, boolean trail) {
+        List<Vec3> points = crescent(center.subtract(look.scale(radius * 0.6D)), look, radius, 110.0D, 1, 0.0D, 0.0D);
+
+        sendRibbon(level, points, width, trail ? 6 : 9, trail ? STYLE_AFTERIMAGE : STYLE_BODY);
+
+        // Foam puffs come from the ribbon renderer; this runs every tick, so no
+        // foam or curl particles here or they pile up into a white haze.
+        Vec3 front = points.get(points.size() / 2);
+        level.sendParticles(ModParticles.WATER_DROPLET, front.x, front.y, front.z, 4, radius * 0.4D, 0.4D, radius * 0.4D, 0.1D);
+
+        Vec3 ground = new Vec3(front.x, center.y - 1.0D, front.z);
+        level.sendParticles(ParticleTypes.SPLASH, ground.x, ground.y, ground.z, 10, radius * 0.4D, 0.05D, radius * 0.4D, 0.1D);
+    }
+
+    /** Form 2 โ€” a giant vertical wheel rolling forward. */
+    public static void waterWheel(ServerLevel level, Player player, double radius, double forwardOffset) {
+        Vec3 look = horizontalLook(player);
+        Vec3 center = player.position().add(0.0D, radius * 0.75D, 0.0D).add(look.scale(forwardOffset));
+        wheelAt(level, center, look, radius, 2.2D, 18);
+
+        Vec3 ground = player.position().add(look.scale(forwardOffset + radius * 0.6D));
+        ripple(level, ground, radius);
+        spray(level, ground.add(0.0D, 0.2D, 0.0D), 16, radius * 0.3D);
+    }
+
+    /** A vertical wheel standing at {@code center}, spinning towards {@code look}. */
+    public static void wheelAt(ServerLevel level, Vec3 center, Vec3 look, double radius, double width, int lifetime) {
+        List<Vec3> points = new ArrayList<>();
+        int samples = 18;
+
+        for (int i = 0; i <= samples; i++) {
+            double t = i / (double) samples;
+            double angle = Math.toRadians(-110.0D + 320.0D * t);
+
+            points.add(center
+                    .add(UP.scale(Math.cos(angle) * radius))
+                    .add(look.scale(Math.sin(angle) * radius)));
+        }
+
+        ribbon(level, points, width, lifetime);
+        headCurl(level, points);
+    }
+
+    /** Form 3 โ€” a long serpent of water weaving ahead of the player. */
+    public static void flowingDanceStep(ServerLevel level, Player player, int step, double length) {
+        Vec3 look = horizontalLook(player);
+        Vec3 right = rightOf(look);
+        Vec3 base = player.position();
+        double sign = step % 2 == 0 ? 1.0D : -1.0D;
+
+        List<Vec3> points = new ArrayList<>();
+        int samples = 16;
+
+        for (int i = 0; i <= samples; i++) {
+            double t = i / (double) samples;
+
+            points.add(base
+                    .add(look.scale(-2.0D + (length + 2.0D) * t))
+                    .add(right.scale(sign * length * 0.22D * Math.sin(t * TWO_PI * 1.25D)))
+                    .add(0.0D, 0.9D + length * 0.12D * Math.sin(t * Math.PI), 0.0D));
+        }
+
+        ribbon(level, points, 1.8D, 16);
+        headCurl(level, points);
+        ripple(level, base.add(look.scale(length * 0.5D)), 2.0D);
+    }
+
+    /** Form 4 โ€” huge rising diagonal cuts, alternating sides. */
+    public static void strikingTideArc(ServerLevel level, Player player, int step, double radius) {
+        Vec3 look = horizontalLook(player);
+        Vec3 right = rightOf(look);
+        Vec3 origin = player.position().add(0.0D, 0.6D, 0.0D);
+        double side = step % 2 == 0 ? 1.0D : -1.0D;
+
+        List<Vec3> points = new ArrayList<>();
+        int samples = 14;
+
+        for (int i = 0; i <= samples; i++) {
+            double t = i / (double) samples;
+            double angle = Math.toRadians(-70.0D + 140.0D * t) * side;
+
+            points.add(origin
+                    .add(look.scale(Math.cos(angle) * radius))
+                    .add(right.scale(Math.sin(angle) * radius))
+                    .add(0.0D, -0.4D + radius * 0.9D * t, 0.0D));
+        }
+
+        ribbon(level, points, 1.8D + step * 0.3D, 17);
+        headCurl(level, points);
+        ripple(level, player.position().add(look.scale(radius * 0.8D)), radius * 0.6D);
+    }
+
+    /** Form 5 โ€” a towering, gentle downward cut onto one target, with rain. */
+    public static void blessedRain(ServerLevel level, Player player, Vec3 targetPoint) {
+        Vec3 look = horizontalLook(player);
+
+        List<Vec3> points = new ArrayList<>();
+        int samples = 14;
+
+        for (int i = 0; i <= samples; i++) {
+            double t = i / (double) samples;
+            double angle = Math.toRadians(-25.0D + 150.0D * t);
+
+            points.add(targetPoint
+                    .add(UP.scale(Math.cos(angle) * 3.6D + 0.6D))
+                    .add(look.scale(Math.sin(angle) * 1.8D - 0.5D)));
+        }
+
+        sendRibbon(level, points, 1.6D, 26, STYLE_AFTERIMAGE);
+        ribbon(level, points, 1.1D, 20);
+        headCurl(level, points);
+
+        for (int i = 0; i < 40; i++) {
+            double angle = i * 2.399963229728653D;
+            double radius = 0.3D + (i % 8) * 0.25D;
+
+            Vec3 point = targetPoint.add(Math.cos(angle) * radius, 1.5D + (i % 9) * 0.5D, Math.sin(angle) * radius);
+            emit(level, ModParticles.WATER_DROPLET, point, 0.05D);
+        }
+
+        level.sendParticles(
+                ParticleTypes.FALLING_WATER,
+                targetPoint.x, targetPoint.y + 3.5D, targetPoint.z,
+                60, 1.2D, 1.5D, 1.2D, 0.0D
+        );
+
+        bloom(level, targetPoint.add(0.0D, 0.6D, 0.0D), 0.9D);
+        ripple(level, targetPoint.add(0.0D, -0.6D, 0.0D), 2.5D);
+    }
+
+    /** Form 6 โ€” a giant whirlpool; the finale turns it into a rising water tower. */
+    public static void whirlpoolStep(ServerLevel level, Player player, double radius, double phase, boolean finale) {
+        Vec3 center = player.position();
+        int arms = 4;
+
+        for (int arm = 0; arm < arms; arm++) {
+            double baseAngle = phase + arm * (TWO_PI / arms);
+            List<Vec3> points = new ArrayList<>();
+
+            for (int i = 0; i <= 14; i++) {
+                double t = i / 14.0D;
+                double r = radius * (1.0D - t * 0.75D);
+                double angle = baseAngle + t * 3.4D;
+                double y = 0.3D + t * t * (finale ? radius * 1.4D : radius * 0.35D);
+
+                points.add(center.add(Math.cos(angle) * r, y, Math.sin(angle) * r));
+            }
+
+            ribbon(level, points, finale ? 2.0D : 1.5D, 16);
+
+            if (finale) {
+                headCurl(level, points);
+            }
+        }
+
+        ripple(level, center, radius);
+
+        if (finale) {
+            Vec3 top = center.add(0.0D, radius * 1.45D, 0.0D);
+            foamBurst(level, top, radius * 0.35D, 14);
+            level.sendParticles(ParticleTypes.SPLASH, top.x, top.y, top.z, 50, 1.5D, 0.5D, 1.5D, 0.3D);
+        }
+    }
+
+    /** Form 7 โ€” a long piercing jet with ring ripples along it. */
+    public static void dropRippleThrust(ServerLevel level, Player player, double range) {
+        Vec3 origin = player.getEyePosition().add(0.0D, -0.3D, 0.0D);
+        Vec3 direction = player.getLookAngle().normalize();
+
+        List<Vec3> points = new ArrayList<>();
+
+        for (double travelled = 0.5D; travelled <= range; travelled += range / 16.0D) {
+            points.add(origin.add(direction.scale(travelled)));
+        }
+
+        ribbon(level, points, 1.2D, 15);
+        sendRibbon(level, wrap(points, 0.9D, 0.0D, 4.0D), 0.4D, 16, STYLE_BODY);
+
+        for (int i = 1; i <= 3; i++) {
+            Vec3 at = origin.add(direction.scale(range * i / 3.0D));
+            ring(level, at, direction, 0.8D + i * 0.5D, 0.8D, 14);
+        }
+
+        Vec3 end = origin.add(direction.scale(range));
+        bloom(level, end, 1.0D);
+        foamBurst(level, end, 1.2D, 12);
+        level.sendParticles(ParticleTypes.SPLASH, end.x, end.y, end.z, 40, 0.6D, 0.5D, 0.6D, 0.15D);
+    }
+
+    /** Form 8 โ€” a towering falling curtain, before the slam. */
+    public static void waterfallCurtain(ServerLevel level, Player player, Vec3 center, double height) {
+        Vec3 look = horizontalLook(player);
+        Vec3 right = rightOf(look);
+
+        for (int strand = -2; strand <= 2; strand++) {
+            List<Vec3> points = new ArrayList<>();
+
+            for (int i = 0; i <= 12; i++) {
+                double t = i / 12.0D;
+
+                points.add(center
+                        .add(right.scale(strand * 1.0D * (1.0D - 0.3D * t)))
+                        .add(look.scale(-1.5D + 2.0D * Math.sin(t * Math.PI * 0.5D)))
+                        .add(0.0D, height * (1.0D - t) + 0.2D, 0.0D));
+            }
+
+            ribbon(level, points, strand == 0 ? 2.6D : 1.5D, 16);
+        }
+
+        foamBurst(level, center.add(0.0D, height, 0.0D), 2.0D, 12);
+        level.sendParticles(
+                ParticleTypes.FALLING_WATER,
+                center.x, center.y + height * 0.5D, center.z,
+                80, 2.0D, height * 0.4D, 2.0D, 0.0D
+        );
+    }
+
+    /** Form 8 โ€” the slam that ends the waterfall. */
+    public static void waterfallImpact(ServerLevel level, Vec3 center, double radius) {
+        ring(level, center.add(0.0D, 0.3D, 0.0D), UP, radius, 2.2D, 18);
+        ring(level, center.add(0.0D, 0.6D, 0.0D), UP, radius * 0.55D, 1.4D, 16);
+        ripple(level, center, radius);
+        ripple(level, center, radius * 0.55D);
+
+        level.sendParticles(
+                ParticleTypes.SPLASH,
+                center.x, center.y + 0.1D, center.z,
+                120, radius * 0.8D, 0.4D, radius * 0.8D, 0.3D
+        );
+
+        foamBurst(level, center.add(0.0D, 0.4D, 0.0D), radius * 0.9D, 20);
+
+        for (int i = 0; i < 30; i++) {
+            double angle = i * 2.399963229728653D;
+            double r = radius * (0.2D + (i % 6) * 0.13D);
+
+            Vec3 point = center.add(Math.cos(angle) * r, 0.4D + (i % 5) * 0.5D, Math.sin(angle) * r);
+            emit(level, ModParticles.WATER_DROPLET, point, 0.2D);
+        }
+    }
+
+    /** Form 9 โ€” a long afterimage river behind a dashing player. */
+    public static void splashingWaterFlowStep(ServerLevel level, Player player, int step) {
+        Vec3 base = player.position();
+        Vec3 look = horizontalLook(player);
+        Vec3 right = rightOf(look);
+        double sign = step % 2 == 0 ? 1.0D : -1.0D;
+
+        List<Vec3> points = new ArrayList<>();
+
+        for (int i = 0; i <= 10; i++) {
+            double t = i / 10.0D;
+
+            points.add(base
+                    .add(look.scale(-4.5D + 5.0D * t))
+                    .add(right.scale(sign * 0.8D * Math.sin(t * Math.PI * 2.0D)))
+                    .add(0.0D, 0.4D + 0.5D * t, 0.0D));
+        }
+
+        sendRibbon(level, points, 1.7D, 16, STYLE_AFTERIMAGE);
+        ribbon(level, points, 1.1D, 12);
+
+        ripple(level, base, 1.4D);
+        spray(level, base.add(0.0D, 0.2D, 0.0D), 10, 0.6D);
+    }
+
+    /** Form 10 โ€” a towering water dragon coiling up around the player. */
+    public static void constantFluxDragon(ServerLevel level, Player player, int hitIndex, double radius) {
+        Vec3 look = horizontalLook(player);
+        Vec3 right = rightOf(look);
+        Vec3 center = player.position().add(0.0D, 0.3D, 0.0D);
+
+        List<Vec3> body = new ArrayList<>();
+        int segments = 22;
+        double height = 3.0D + radius * 0.9D;
+
+        for (int seg = 0; seg <= segments; seg++) {
+            double t = seg / (double) segments;
+            double angle = t * TWO_PI * 1.5D + hitIndex * 1.1D;
+            double r = radius * (0.8D + 0.35D * t);
+
+            body.add(center
+                    .add(right.scale(Math.cos(angle) * r))
+                    .add(look.scale(Math.sin(angle) * r + t * radius * 0.8D))
+                    .add(0.0D, 0.3D + t * height, 0.0D));
+        }
+
+        ribbon(level, body, 2.0D + hitIndex * 0.2D, 20);
+        headCurl(level, body);
+        foamBurst(level, body.get(body.size() - 1), 1.2D, 10);
+
+        ripple(level, player.position(), radius);
+    }
+
+    /** Form 10 finale โ€” the dragon dives forward out of the coil. */
+    public static void dragonDive(ServerLevel level, Player player, double range) {
+        Vec3 look = horizontalLook(player);
+        Vec3 right = rightOf(look);
+        Vec3 start = player.position().add(0.0D, 5.0D, 0.0D);
+
+        List<Vec3> points = new ArrayList<>();
+        int samples = 18;
+
+        for (int i = 0; i <= samples; i++) {
+            double t = i / (double) samples;
+
+            points.add(start
+                    .add(look.scale(range * t))
+                    .add(right.scale(1.6D * Math.sin(t * TWO_PI * 1.5D)))
+                    .add(0.0D, -4.4D * Math.sin(t * Math.PI * 0.5D), 0.0D));
+        }
+
+        ribbon(level, points, 3.0D, 22);
+        headCurl(level, points);
+        waterfallImpact(level, player.position().add(look.scale(range)), 3.5D);
+    }
+
+    /** Form 11 โ€” calm, glassy rings that hang around the player. */
+    public static void deadCalmDome(ServerLevel level, Player player, double radius) {
+        Vec3 center = player.position().add(0.0D, 1.0D, 0.0D);
+
+        for (int ring = 0; ring < 4; ring++) {
+            double ringRadius = radius * (0.55D + ring * 0.15D);
+            double y = 2.4D - ring * 0.9D;
+            List<Vec3> points = new ArrayList<>();
+
+            for (int i = 0; i <= 20; i++) {
+                double angle = (i / 20.0D) * TWO_PI * 0.95D + ring * 0.9D;
+                points.add(center.add(Math.cos(angle) * ringRadius, y, Math.sin(angle) * ringRadius));
+            }
+
+            sendRibbon(level, points, 1.2D, 34, STYLE_AFTERIMAGE);
+        }
+        ripple(level, player.position(), radius);
+    }
+
+    /** Form 11 โ€” the calm breaks: a giant flat ring of water bursts outward. */
+    public static void deadCalmShatter(ServerLevel level, Player player, double radius) {
+        Vec3 center = player.position().add(0.0D, 0.9D, 0.0D);
+
+        ring(level, center, UP, radius * 0.9D, 2.4D, 18);
+        ring(level, center.add(0.0D, 0.8D, 0.0D), UP, radius * 0.55D, 1.4D, 16);
+        ripple(level, player.position(), radius);
+        ripple(level, player.position(), radius * 0.6D);
+
+        level.sendParticles(
+                ParticleTypes.SPLASH,
+                center.x, center.y, center.z,
+                90, radius * 0.8D, 0.5D, radius * 0.8D, 0.3D
+        );
+
+        foamBurst(level, center, radius * 0.9D, 20);
+        bloom(level, center, 1.6D);
+    }
+
+    /** Points of a horizontal crescent around {@code origin}, tail first. */
+    private static List<Vec3> crescent(Vec3 origin, Vec3 look, double radius, double spanDegrees, int side, double lift, double drop) {
+        Vec3 right = rightOf(look);
+        List<Vec3> points = new ArrayList<>();
+        int samples = 14;
+
+        for (int i = 0; i <= samples; i++) {
+            double t = i / (double) samples;
+            double angle = Math.toRadians(spanDegrees * 0.5D - spanDegrees * t) * side;
+
+            points.add(origin
+                    .add(look.scale(Math.cos(angle) * radius))
+                    .add(right.scale(Math.sin(angle) * radius))
+                    .add(0.0D, lift + (drop - lift) * t, 0.0D));
+        }
+
+        return points;
+    }
+
+    /** Hit feedback on a struck target. */
+    public static void impact(ServerLevel level, LivingEntity target) {
+        Vec3 center = target.position().add(0.0D, target.getBbHeight() * 0.55D, 0.0D);
+
+        level.sendParticles(ModParticles.WATER_FOAM, center.x, center.y, center.z, 3, 0.3D, 0.3D, 0.3D, 0.03D);
+        emit(level, ModParticles.WATER_CURL, center, 0.2D);
+        bloom(level, center, 0.4D);
+        spray(level, center, 10, 0.35D);
+
+        level.sendParticles(
+                ParticleTypes.CRIT,
+                center.x, center.y, center.z,
+                6, 0.25D, 0.2D, 0.25D, 0.15D
+        );
+    }
+
+    // =========================================================================
+    // Shared helpers
+    // =========================================================================
+
+    public static void ripple(ServerLevel level, Vec3 center, double radius) {
+        double y = center.y + 0.05D;
+
+        emit(level, ModParticles.WATER_RIPPLE, new Vec3(center.x, y, center.z), 0.05D);
+
+        if (radius > 1.0D) {
+            emit(level, ModParticles.WATER_RIPPLE, new Vec3(center.x, y + 0.01D, center.z), radius * 0.2D);
+        }
+
+        level.sendParticles(
+                ParticleTypes.SPLASH,
+                center.x, y, center.z,
+                10, radius * 0.5D, 0.04D, radius * 0.5D, 0.03D
+        );
+    }
+
+    public static void spray(ServerLevel level, Vec3 position, int count, double spread) {
+        level.sendParticles(
+                ModParticles.WATER_DROPLET,
+                position.x, position.y, position.z,
+                count, spread, spread * 0.8D, spread, 0.12D
+        );
+        level.sendParticles(
+                ParticleTypes.SPLASH,
+                position.x, position.y, position.z,
+                Math.max(3, count / 2), spread, spread * 0.6D, spread, 0.09D
+        );
+    }
+
+    public static void sound(ServerLevel level, Player player, SoundEvent event, float volume, float pitch) {
+        level.playSound(null, player.getX(), player.getY(), player.getZ(), event, SoundSource.PLAYERS, volume, pitch);
+    }
+
+    public static void sound(ServerLevel level, Player player, Holder<SoundEvent> event, float volume, float pitch) {
+        sound(level, player, event.value(), volume, pitch);
+    }
+
+    public static Vec3 horizontalLook(Player player) {
+        return HitShape.horizontalLook(player);
+    }
+
+    // =========================================================================
+    // Primitives
+    // =========================================================================
+
+    /**
+     * One stroke of water: the ribbon body plus a light layer of accents.
+     * Foam clings to the outside of the curve, droplets break off behind it.
+     */
+    private static void ribbon(ServerLevel level, List<Vec3> points, double width, int lifetime) {
+        int size = points.size();
+
+        if (size < 2) {
+            return;
+        }
+
+        sendRibbon(level, points, width, lifetime, STYLE_BODY);
+
+        // Two thin streams of water spiral around the main stroke.
+        double wrapRadius = width * GRAND_WIDTH * 0.55D;
+        sendRibbon(level, wrap(points, wrapRadius, 0.0D, 2.5D), width * 0.28D, lifetime + 3, STYLE_BODY);
+        sendRibbon(level, wrap(points, wrapRadius * 0.85D, Math.PI, 2.0D), width * 0.22D, lifetime + 5, STYLE_BODY);
+
+        // Foam puffs and spray dots are drawn by the client renderer along the
+        // outer edge; particles only add a few droplets breaking off.
+        Vec3 center = centroid(points);
+        double edge = width * GRAND_WIDTH * 0.5D;
+
+        for (int i = 1; i < size; i++) {
+            Vec3 point = points.get(i);
+            Vec3 out = outward(point, center);
+
+            if (i % 3 == 1) {
+                emit(level, ModParticles.WATER_DROPLET, point.add(out.scale(edge * 0.9D)), 0.25D);
+            }
+
+            if (i % 5 == 2) {
+                emit(level, ModParticles.WATER_STREAK, point, 0.08D);
+            }
+        }
+    }
+
+    /** A helix that winds around a curve, tail to head. */
+    private static List<Vec3> wrap(List<Vec3> curve, double radius, double phase, double turns) {
+        List<Vec3> path = resample(curve, WaterRibbonPayload.MAX_POINTS);
+        Vec3 center = centroid(path);
+        List<Vec3> out = new ArrayList<>(path.size());
+        int n = path.size();
+
+        for (int i = 0; i < n; i++) {
+            double t = i / (double) (n - 1);
+            Vec3 point = path.get(i);
+            Vec3 tangent = path.get(Math.min(n - 1, i + 1)).subtract(path.get(Math.max(0, i - 1)));
+
+            if (tangent.lengthSqr() < 1.0E-6D) {
+                out.add(point);
+                continue;
+            }
+
+            tangent = tangent.normalize();
+            Vec3 normal = outward(point, center);
+            normal = normal.subtract(tangent.scale(normal.dot(tangent)));
+
+            if (normal.lengthSqr() < 1.0E-6D) {
+                normal = Math.abs(tangent.y) > 0.9D ? new Vec3(1.0D, 0.0D, 0.0D) : UP.subtract(tangent.scale(tangent.y));
+            }
+
+            normal = normal.normalize();
+            Vec3 binormal = tangent.cross(normal).normalize();
+
+            double angle = phase + t * turns * TWO_PI;
+            double r = radius * (0.35D + 0.65D * Math.sin(Math.PI * Math.min(1.0D, t * 1.15D)));
+
+            out.add(point
+                    .add(normal.scale(Math.cos(angle) * r))
+                    .add(binormal.scale(Math.sin(angle) * r)));
+        }
+
+        return out;
+    }
+
+    /** Evenly re-samples a polyline by index. */
+    private static List<Vec3> resample(List<Vec3> curve, int count) {
+        List<Vec3> out = new ArrayList<>(count);
+        int last = curve.size() - 1;
+
+        for (int i = 0; i < count; i++) {
+            double f = i * last / (double) (count - 1);
+            int a = (int) Math.floor(f);
+            int b = Math.min(last, a + 1);
+            double k = f - a;
+            out.add(curve.get(a).add(curve.get(b).subtract(curve.get(a)).scale(k)));
+        }
+
+        return out;
+    }
+
+    /** Big rolling curl and spray at the leading end of a stroke. */
+    private static void headCurl(ServerLevel level, List<Vec3> points) {
+        Vec3 head = points.get(points.size() - 1);
+
+        // The renderer already draws a puff cluster at the head; one curl is enough.
+        level.sendParticles(ModParticles.WATER_CURL, head.x, head.y, head.z, 1, 0.3D, 0.3D, 0.3D, 0.0D);
+        spray(level, head, 10, 0.45D);
+    }
+
+    /** A closed loop of water around {@code axis}, e.g. a splash ring or a ripple halo. */
+    private static void ring(ServerLevel level, Vec3 center, Vec3 axis, double radius, double width, int lifetime) {
+        Vec3 n = axis.normalize();
+        Vec3 a = Math.abs(n.y) > 0.9D ? new Vec3(1.0D, 0.0D, 0.0D) : n.cross(UP).normalize();
+        Vec3 b = n.cross(a).normalize();
+
+        List<Vec3> points = new ArrayList<>();
+        int samples = 16;
+
+        for (int i = 0; i <= samples; i++) {
+            double angle = (i / (double) samples) * TWO_PI * 0.97D;
+            points.add(center.add(a.scale(Math.cos(angle) * radius)).add(b.scale(Math.sin(angle) * radius)));
+        }
+
+        ribbon(level, points, width, lifetime);
+    }
+
+    /** Sends one ribbon body to clients near it. */
+    private static void sendRibbon(ServerLevel level, List<Vec3> points, double width, int lifetime, int style) {
+        int size = points.size();
+        int count = Math.min(size, WaterRibbonPayload.MAX_POINTS);
+
+        if (count < 2) {
+            return;
+        }
+
+        float[] data = new float[count * 3];
+
+        for (int i = 0; i < count; i++) {
+            int source = Math.round(i * (size - 1) / (float) (count - 1));
+            Vec3 point = points.get(source);
+
+            data[i * 3] = (float) point.x;
+            data[i * 3 + 1] = (float) point.y;
+            data[i * 3 + 2] = (float) point.z;
+        }
+
+        WaterRibbonPayload payload = new WaterRibbonPayload(
+                data,
+                (float) (width * GRAND_WIDTH),
+                lifetime + GRAND_LINGER,
+                style
+        );
+        Vec3 anchor = points.get(size / 2);
+
+        for (ServerPlayer viewer : level.players()) {
+            if (viewer.distanceToSqr(anchor) <= RIBBON_SEND_DISTANCE_SQR) {
+                ServerPlayNetworking.send(viewer, payload);
+            }
+        }
+    }
+
+    /** Ring of foam, used for impacts and shockwaves. */
+    private static void foamBurst(ServerLevel level, Vec3 center, double radius, int count) {
+        for (int i = 0; i < count; i++) {
+            double angle = (i / (double) count) * TWO_PI;
+
+            Vec3 point = center.add(
+                    Math.cos(angle) * radius,
+                    0.05D,
+                    Math.sin(angle) * radius
+            );
+
+            emit(level, ModParticles.WATER_FOAM, point, 0.10D);
+
+            if (i % 3 == 0) {
+                emit(level, ModParticles.WATER_CURL, point, 0.12D);
+            }
+        }
+    }
+
+    private static void emit(ServerLevel level, ParticleOptions type, Vec3 point, double jitter) {
+        level.sendParticles(type, point.x, point.y, point.z, 1, jitter, jitter, jitter, 0.0D);
+    }
+
+
+    /** Bright pop of light and sparks. */
+    private static void bloom(ServerLevel level, Vec3 center, double spread) {
+        level.sendParticles(
+                ModParticles.WATER_GLOW,
+                center.x, center.y, center.z,
+                2, spread * 0.7D, spread * 0.6D, spread * 0.7D, 0.05D
+        );
+        level.sendParticles(
+                ModParticles.WATER_SPARK,
+                center.x, center.y, center.z,
+                6, spread, spread, spread, 0.12D
+        );
+    }
+
+    private static Vec3 centroid(List<Vec3> points) {
+        double x = 0.0D;
+        double y = 0.0D;
+        double z = 0.0D;
+
+        for (Vec3 point : points) {
+            x += point.x;
+            y += point.y;
+            z += point.z;
+        }
+
+        int n = Math.max(1, points.size());
+        return new Vec3(x / n, y / n, z / n);
+    }
+
+    private static Vec3 outward(Vec3 point, Vec3 center) {
+        Vec3 out = point.subtract(center);
+        return out.lengthSqr() < 1.0E-4D ? UP : out.normalize();
+    }
+
+    private static Vec3 rightOf(Vec3 look) {
+        return new Vec3(-look.z, 0.0D, look.x);
+    }
+}
