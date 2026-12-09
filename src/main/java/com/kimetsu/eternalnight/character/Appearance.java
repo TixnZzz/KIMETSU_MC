@@ -24,7 +24,7 @@ public final class Appearance {
             0xFFBC845E, 0xFFA56E4A, 0xFF8A5A3C, 0xFF6C4530, 0xFF4E3224
     };
 
-    /** Anime hairstyles: 25 per body ({@link HairStyles}), picked by index. */
+    /** Anime hairstyles ({@link HairStyles}): one shared list of 18, picked by index. */
     public static String[] hairNames(int body) {
         return HairStyles.names(body == 1);
     }
@@ -74,7 +74,7 @@ public final class Appearance {
     public int skin;
     public int hair;
     public int hairColour;
-    /** Second hair colour (the tips): 0 = none, else {@code HAIR_COLOURS[hairColour2 - 1]}. */
+    /** Old second hair colour, kept so saves load; skins ignore it (one hair colour only). */
     public int hairColour2;
     public int eyes;
     public int eyeColour;
@@ -122,7 +122,7 @@ public final class Appearance {
     public Appearance clamp(boolean demon) {
         body = clamp(body, BODIES.length);
         skin = clamp(skin, SKIN_TONES.length);
-        hair = clamp(hair, HairStyles.COUNT);
+        hair = clamp(hair, HairStyles.count(body == 1));
         hairColour = clamp(hairColour, HAIR_COLOURS.length);
         hairColour2 = clamp(hairColour2, HAIR_COLOURS.length + 1);
         eyes = clamp(eyes, EYES.length);
@@ -145,9 +145,9 @@ public final class Appearance {
         Appearance a = new Appearance();
         a.body = body;
         a.skin = random.nextInt(SKIN_TONES.length);
-        a.hair = random.nextInt(HairStyles.COUNT);
+        a.hair = random.nextInt(HairStyles.count(body == 1));
         a.hairColour = random.nextInt(HAIR_COLOURS.length);
-        a.hairColour2 = random.nextInt(3) == 0 ? 1 + random.nextInt(HAIR_COLOURS.length) : 0;
+        a.hairColour2 = 0; // one hair colour, shaded light to dark
         a.eyes = random.nextInt(demon ? EYES.length : EYES.length - 1);
         a.eyeColour = random.nextInt(EYE_COLOURS.length);
         a.outfit = random.nextInt(OUTFITS.length);

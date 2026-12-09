@@ -54,10 +54,13 @@ class AppearanceTest {
         assertEquals(0, old.hairColour2, "older array = no tip colour");
         Appearance bad = Appearance.fromArray(new int[]{0, 0, 0, 2, 0, 0, 0, 0, 0, 99}).clamp(false);
         assertEquals(0, bad.hairColour2);
-        Appearance ok = Appearance.fromArray(new int[]{0, 0, 24, 2, 0, 0, 0, 0, 0, Appearance.HAIR_COLOURS.length}).clamp(false);
+        Appearance ok = Appearance.fromArray(new int[]{1, 0, 7, 2, 0, 0, 0, 0, 0, Appearance.HAIR_COLOURS.length}).clamp(false);
         assertEquals(Appearance.HAIR_COLOURS.length, ok.hairColour2);
-        assertEquals(24, ok.hair, "25th style is valid");
-        assertEquals(0, Appearance.fromArray(new int[]{0, 0, 25, 0, 0, 0, 0, 0, 0}).clamp(false).hair);
+        assertEquals(7, ok.hair);
+        assertEquals(17, Appearance.fromArray(new int[]{1, 0, 17, 0, 0, 0, 0, 0, 0}).clamp(false).hair, "women can wear the last style");
+        assertEquals(17, Appearance.fromArray(new int[]{0, 0, 17, 0, 0, 0, 0, 0, 0}).clamp(false).hair, "men can wear the last style");
+        assertEquals(0, Appearance.fromArray(new int[]{1, 0, 18, 0, 0, 0, 0, 0, 0}).clamp(false).hair);
+        assertEquals(0, Appearance.fromArray(new int[]{0, 0, 18, 0, 0, 0, 0, 0, 0}).clamp(false).hair);
     }
 
     @Test

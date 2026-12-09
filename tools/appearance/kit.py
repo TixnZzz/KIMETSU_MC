@@ -26,8 +26,8 @@ def ramp(base):
     r, g, b = _hex(base)
     dark = (r * 0.74, g * 0.72, b * 0.8 + 6)
     deep = (r * 0.42, g * 0.4, b * 0.52 + 6)
-    light = (r + (255 - r) * 0.14 + 4, g + (255 - g) * 0.12 + 3, b + (255 - b) * 0.08)
-    shine = (r + (255 - r) * 0.3 + 6, g + (255 - g) * 0.28 + 4, b + (255 - b) * 0.2)
+    light = (r + (255 - r) * 0.16 + 2, g + (255 - g) * 0.15 + 2, b + (255 - b) * 0.14 + 1)
+    shine = (r + (255 - r) * 0.32 + 3, g + (255 - g) * 0.31 + 3, b + (255 - b) * 0.29 + 2)
     return {"": base, "_dark": _out(dark), "_deep": _out(deep), "_light": _out(light), "_shine": _out(shine)}
 
 
@@ -45,6 +45,7 @@ SYMBOLS = {
     "P": "cloth2", "p": "cloth2_dark", "q": "cloth2_light",
     "O": "obi", "o": "obi_dark", "J": "juban", "j": "juban_shadow", "R": "cord",
     "F": "shoe", "f": "shoe_dark", "U": "tabi", "M": "motif", "N": "motif2",
+    "u": "fade_dark", "v": "fade_mid", "w": "fade_light",
     "x": "transparent",
 }
 
@@ -57,7 +58,11 @@ def palette(skin, hair, tip, eye, cloth, cloth2, obi, motif="#e8e0d0", accent="#
               "blush": _out((s[0] * .98, s[1] * .72, s[2] * .7)), "mouth": _out((s[0] * .78, s[1] * .55, s[2] * .52))})
     for k, v in ramp(hair).items():
         p["hair" + k] = v
-    t = ramp(tip or hair)
+    h, k = _hex(hair), _hex(skin)
+    p["fade_dark"] = _out(tuple(h[i] * .75 + k[i] * .25 for i in range(3)))
+    p["fade_mid"] = _out(tuple(h[i] * .5 + k[i] * .5 for i in range(3)))
+    p["fade_light"] = _out(tuple(h[i] * .25 + k[i] * .75 for i in range(3)))
+    t = ramp(hair)                                   # one hair colour only (tips = hair)
     p["tip"], p["tip_dark"] = t[""], t["_dark"]
     e = ramp(eye)
     p.update({"eye": e[""], "eye_dark": e["_deep"], "eye_light": e["_shine"], "eye_glow": e["_light"],
@@ -101,23 +106,22 @@ DOTS8 = ["." * 8] * 8
 # either 1 row or 2 rows tall. Rows 4-7 of the head front; row 4 stays hair
 # unless a lash line is drawn. Right eye x1-2, left eye x5-6.
 EYES = {
-    "Round":      ["........", ".WIssIW.", ".WIssIW.", "...m...."],   # 2 rows, open
-    "Sharp":      ["........", "KKzsszKK", ".WIssIW.", "...m...."],   # 1 row, lash wing up
-    "Gentle":     ["........", "........", ".WIssIW.", "...m...."],   # 1 row, low and soft
-    "Wide":       ["........", ".KKssKK.", ".WIssIW.", ".WIssIW."],  # 2 rows + lash, mouth hidden
-    "Demon Slit": ["........", ".WGssGW.", ".WGssGW.", "..zmmz.."],   # 2 rows, glowing iris
+    # 1D-style: lash row over 2 px, then white (outer) + iris (inner)
+    "Round":      [".KKssKK.", ".WIssIW.", "........"],
+    # 2B-style: long flat lash past the eye, narrow look
+    "Sharp":      ["KKKssKKK", ".WIssIW.", "........"],
+    # 3E-style: lash with drooping outer corners (tareme)
+    "Gentle":     [".KKssKK.", ".WIssIW.", "K......K"],
+    # 1A-style: lash with an outer wing that flicks up
+    "Wide":       ["KKKssKKK", "KWIssIWK", "........"],
+    # demon: glowing iris, red-dark lid
+    "Demon Slit": [".KKssKK.", ".WGssGW.", "........"],
 }
-EYES["Wide"] = ["........", ".KKssKK.", ".WIssIW.", ".WImmIW."]
+EYES["Wide"] = [".KKssKK.", "KWIssIWK", "........"]
 
 
 def face(eyes, female):
-    rows = deepcopy(EYES[eyes])
-    if female:
-        r3 = list(rows[3])
-        if r3[0] == ".":
-            r3[0] = r3[7] = "B"                      # blush on the cheeks
-        rows[3] = "".join(r3)
-    return [px("head.base.front", rows, at=(0, 4))]
+    return [px("head.base.front", deepcopy(EYES[eyes]), at=(0, 4))]
 
 
 # --------------------------------------------------------------------------- hair parts
@@ -250,13 +254,15 @@ def tail(cx, width, top, length, tie=True, braid=False, face_="body.outer.back")
 
 # --------------------------------------------------------------------------- styles
 # Each style: fringe, side kind, back kind, extra ops builder, female?
-def style_ops(name, female):
-    S = STYLES_F if female else STYLES_M
+def style_ops(name, female=False):
+    """Hair is shared: any style fits either body (none of them uses the arms)."""
+    return [px(t, rows) for t, rows in HAIR[name].items()]
+    S = STYLES_F
     f, sd, bk, extra = S[name]
     ops = [px("head.base.top", CAP_TOP), px("head.outer.top", ["HHHHHHHH"] + ["HxxxxxxH"] * 6 + ["HLLHHLLH"])]
     ops += fringe(f) + side(sd, asym_long=(f == "asym")) + back(bk)
     ops += extra() if extra else []
-    return [_texture(o, name) for o in ops]
+    return _layer(ops, name)
 
 
 def _seed(name):
@@ -303,6 +309,112 @@ def _texture(op, name):
     op = dict(op)
     op["rows"] = rows
     return op
+
+
+HAIRSET = set("HDELSYT")
+FACES8 = ("top", "front", "left", "right", "back")
+
+
+def _grid(ops, target):
+    g = [["." for _ in range(8)] for _ in range(8)]
+    for o in ops:
+        if o["target"] != target:
+            continue
+        ax, ay = o["at"]
+        for y, r in enumerate(o["rows"]):
+            for x, ch in enumerate(r):
+                if ch != "." and 0 <= ax + x < 8 and 0 <= ay + y < 8:
+                    g[ay + y][ax + x] = ch
+    return g
+
+
+def _tone(face, x, y, o, outer):
+    """Single-colour ramp: light crown, mid body, dark ends, dark lock lines."""
+    xx = x if face != "right" else 7 - x
+    k = (xx + o) % 4
+    if face == "top":
+        return "L" if (3 <= y <= 4 and k in (1, 2)) else ("D" if k == 0 and y >= 6 else "H")
+    if not outer:                                   # the base shows only through gaps: keep it deep
+        return "E" if y >= 5 or k == 0 else "D"
+    if y <= 1 and k in (1, 2):
+        return "L"
+    if k == 0 and y >= 3:
+        return "E" if y >= 6 else "D"
+    return "D" if y >= 6 else "H"
+
+
+def _layer(ops, name):
+    """Hair in two layers like hand-made anime skins: the head base holds a deep
+    undercoat, the hat layer holds the lit hair plus ragged locks that hang past
+    the hairline. One hair colour, shaded light to dark."""
+    o = _seed(name) % 4
+    head = [op for op in ops if op["target"].startswith("head.")]
+    rest = [op for op in ops if not op["target"].startswith("head.")]
+    out = []
+    for face in FACES8 + ("bottom",):
+        b = _grid(head, f"head.base.{face}")
+        u = _grid(head, f"head.outer.{face}")
+        if face == "bottom":
+            out.append(px("head.base.bottom", ["".join("D" if c in HAIRSET else c for c in r) for r in b]))
+            continue
+        hair = [[b[y][x] in HAIRSET or u[y][x] in HAIRSET for x in range(8)] for y in range(8)]
+        if face == "front":                               # face starts at row 4 (lashes)
+            for y in range(4, 8):
+                for x in range(1, 7):
+                    hair[y][x] = False
+        ext = [[False] * 8 for _ in range(8)]
+        if face != "top":
+            for x in range(8):
+                col = [hair[y][x] for y in range(8)]
+                if not col[0]:
+                    continue
+                end = col.index(False) if False in col else 8
+                if end >= 8:
+                    continue
+                n = (0, 1, 2, 1)[(x + o) % 4]
+                if face == "front":
+                    limit = 7 if x in (0, 7) else 4            # never over the eyes (lash row 4)
+                    n = min(n, max(0, limit - end))
+                    if x in (0, 7) and end <= 6:
+                        n = max(n, 1)
+                for y in range(end, min(8, end + n)):
+                    if b[y][x] not in HAIRSET:
+                        ext[y][x] = True
+        base_rows, outer_rows = [], []
+        for y in range(8):
+            br, ur = [], []
+            for x in range(8):
+                bc, uc = b[y][x], u[y][x]
+                if face == "front" and y >= 4 and 1 <= x <= 6 and bc in HAIRSET:
+                    bc = "s"                                # face starts at row 4
+                if face == "front" and y >= 4 and 1 <= x <= 6 and uc in HAIRSET:
+                    uc = "x"
+                if bc in HAIRSET:
+                    br.append(_tone(face, x, y, o, False))
+                else:
+                    br.append(bc)
+                if uc not in HAIRSET and uc not in ".x":
+                    ur.append(uc)                          # accessories stay on top
+                elif hair[y][x] or ext[y][x]:
+                    tip = ext[y][x] or (y + 1 < 8 and not hair[y + 1][x])
+                    gap = (not ext[y][x] and bc in HAIRSET and face != "top" and y >= 3
+                           and (x + o + y) % 5 == 0)
+                    ur.append("x" if gap else ("E" if ext[y][x] and (x + o) % 2 else
+                                               ("D" if tip else _tone(face, x, y, o, True))))
+                else:
+                    ur.append("x")
+            base_rows.append("".join(br))
+            outer_rows.append("".join(ur))
+        out.append(px(f"head.base.{face}", base_rows))
+        out.append(px(f"head.outer.{face}", outer_rows))
+    for op in rest:
+        if op["target"].startswith("body.") or op["target"].endswith("arm.outer.front"):
+            op = dict(op)
+            n = len(op["rows"])
+            op["rows"] = ["".join(("E" if (x + o) % 4 == 0 or y >= n - 2 else ("L" if y == 0 else "H"))
+                                  if c in HAIRSET else c for x, c in enumerate(r)) for y, r in enumerate(op["rows"])]
+        out.append(op)
+    return out
 
 
 def _none():
@@ -369,61 +481,15 @@ def _updo():
     return _bun(0) + _kanzashi() + [px("head.base.back", CAP_BACK[:6] + ["zDzzDzzD", "ssssssss"])]
 
 
-STYLES_M = {
-    "Messy Short": ("messy", "short", "short", _none),
-    "Spiky Hair": ("spiky", "short", "short", lambda: [px("head.outer.top", ["HxHxxHxH", "xHxHHxHx", "HxxHxxxH", "HxxxxxxH", "HxxxxxxH", "HxxxxxxH", "HxxxxxxH", "HxHxHxHx"])]),
-    "Wolf Cut": ("wolf", "chin", "chin", lambda: [px("body.outer.back", ["xDHHHHDx", "xxDHHDxx", "xxxDDxxx"] + ["........"] * 9)]),
-    "Two Block": ("straight", "shaved", "shaved", _none),
-    "Curtain Hair": ("curtain", "short", "short", _none),
-    "Side Swept": ("swept", "short", "short", _none),
-    "Middle Part": ("middle", "short", "short", _none),
-    "Undercut": ("swept", "shaved", "shaved", _none),
-    "Samurai Topknot": ("parted_top", "tied", "short", _topknot),
-    "Low Ponytail": ("messy", "tied", "short", lambda: [tail(3, 2, 0, 9)]),
-    "High Ponytail": ("wolf", "tied", "short", lambda: [px("head.outer.back", ["xxxxxxxx", "xxxAAxxx", "xxxHDxxx", "xxxHDxxx", "xxxHDxxx", "xxxDHxxx", "xxxHDxxx", "xxxHDxxx"]), tail(3, 2, 0, 8, tie=False)]),
-    "Long Straight": ("straight", "long", "chin", lambda: long_body(10, tips=False)),
-    "Long Messy": ("messy", "long", "chin", lambda: long_body(9, tips=False, ragged=True)),
-    "Short Bob": ("bowl", "chin", "chin", _none),
-    "Layered Hair": ("wispy", "chin", "chin", lambda: [px("body.outer.back", ["HDHHDHHD", "xHxDxHxD", "xxxxxxxx"] + ["........"] * 9)]),
-    "Slicked Back": ("slick", "short", "short", _none),
-    "Spiky Fringe": ("spiky", "shaved", "short", _none),
-    "Asymmetrical": ("asym", "short", "short", _none),
-    "Bowl Cut": ("bowl", "short", "short", _none),
-    "Short Curly": ("curly", "short", "short", _none),
-    "Shaggy Hair": ("wolf", "chin", "short", lambda: [px("head.outer.back", ["HHHHHHHH", "HHHHHHHH", "HxxHxxHx", "xHxxHxxH", "HxxHxxHx", "xDxxDxxD", "DxDxxDxx", "xxxxxxxx"])]),
-    "Braided Hair": ("messy", "tied", "short", lambda: [tail(3, 2, 0, 10, braid=True)]),
-    "Half Up": ("curtain", "chin", "chin", lambda: _bun(1) + long_body(5, tips=False, front=False)),
-    "Side Undercut": ("asym", "shaved", "short", _none),
-    "Flame Layer": ("flame", "short", "short", lambda: [px("head.outer.back", ["HYHHYHHY", "YxYxYxYx", "xxxxxxxx", "xxxxxxxx", "xxxxxxxx", "xYxxYxxY", "YxYxxYxx", "xxxxxxxx"])]),
-}
-
-STYLES_F = {
-    "Long Straight": ("straight", "long", "chin", lambda: long_body(12)),
-    "Long Wavy": ("wispy", "long", "chin", lambda: long_body(12, ragged=True)),
-    "Short Bob": ("straight", "chin", "chin", _none),
-    "Hime Cut": ("hime", "long", "chin", lambda: long_body(12, front=False)),
-    "Wolf Cut": ("wolf", "chin", "chin", lambda: long_body(4, tips=True, front=True)),
-    "Twin Tails": ("straight", "tied", "short", _twin_tails),
-    "High Ponytail": ("curtain", "tied", "short", lambda: [px("head.outer.back", ["xxxxxxxx", "xxxAAxxx", "xxHHDHxx", "xxHDHHxx", "xxHHDHxx", "xxHDHHxx", "xxHHDHxx", "xxHDHHxx"]), tail(2, 4, 0, 10, tie=False)]),
-    "Low Ponytail": ("wispy", "tied", "short", lambda: [tail(2, 4, 0, 10)]),
-    "Side Ponytail": ("swept", "tied", "short", _side_pony),
-    "Twin Braids": ("straight", "tied", "short", _twin_braids),
-    "Single Braid": ("curtain", "tied", "short", lambda: [tail(3, 2, 0, 11, braid=True)]),
-    "French Braid": ("middle", "tied", "short", lambda: [px("head.outer.back", ["xxxxxxxx", "xxxHDxxx", "xxxDHxxx", "xxxHDxxx", "xxxDHxxx", "xxxHDxxx", "xxxDHxxx", "xxxHDxxx"]), tail(3, 2, 0, 9, braid=True, tie=False)]),
-    "Half Up": ("wispy", "long", "chin", lambda: _ribbon() + long_body(9)),
-    "Bun Hair": ("straight", "tied", "short", lambda: _bun(1)),
-    "Japanese Updo": ("parted_top", "tied", "short", _updo),
-    "Messy Bun": ("messy", "tied", "short", lambda: _bun(0) + [px("head.outer.front", ["xxxxxxxx"] * 5 + ["HxxxxxxH", "HxxxxxxH", "xxxxxxxx"])]),
-    "Short Pixie": ("pixie", "short", "short", _none),
-    "Side Swept": ("swept", "long", "chin", lambda: long_body(8)),
-    "Curtain Bangs": ("curtain", "long", "chin", lambda: long_body(10)),
-    "Straight Bangs": ("bowl", "long", "chin", lambda: long_body(10, front=False)),
-    "Wispy Bangs": ("wispy", "chin", "chin", lambda: long_body(3, tips=False, front=False)),
-    "Shaggy Hair": ("wolf", "chin", "chin", lambda: long_body(5, ragged=True)),
-    "Curly Bob": ("curly", "chin", "chin", _none),
-    "Long Layered": ("asym", "long", "chin", lambda: long_body(11, ragged=True)),
-    "Odango": ("straight", "tied", "short", _odango),
-}
+import json as _json
+import os as _os
+_HERE = _os.path.dirname(_os.path.abspath(__file__))
+# tone grids made by women_from_refs.py from Tin's hair picks: 10 from the
+# men's skins, then 8 from the women's. One list, both bodies can use any.
+HAIR = {**_json.load(open(_os.path.join(_HERE, "men_hair.json"))),
+        **_json.load(open(_os.path.join(_HERE, "women_hair.json")))}
+STYLES = {n: None for n in HAIR}
+STYLES_M = STYLES_F = STYLES
 
 
 # --------------------------------------------------------------------------- body / outfits
