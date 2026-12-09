@@ -3,6 +3,8 @@ package com.kimetsu.eternalnight.client.screen;
 import com.kimetsu.eternalnight.KIMETSUETERNALNIGHT;
 import com.kimetsu.eternalnight.character.Appearance;
 import com.kimetsu.eternalnight.character.AppearanceSync;
+import com.kimetsu.eternalnight.character.HairStyles;
+import com.kimetsu.eternalnight.client.appearance.ClientAppearance;
 import com.kimetsu.eternalnight.client.appearance.SkinPainter;
 import com.kimetsu.eternalnight.client.sound.ClientSfx;
 import com.kimetsu.eternalnight.sound.KimetsuSounds;
@@ -54,6 +56,16 @@ public final class CharacterCreationScreen extends Screen {
 
     private static final int FOOTER_H = 20;
     private static final int PANEL_TOP = 36;
+    /** Tip dye choices: a "none" swatch first, then every hair colour. */
+    private static final int[] TIP_COLOURS = buildTipColours();
+
+    private static int[] buildTipColours() {
+        int[] out = new int[Appearance.HAIR_COLOURS.length + 1];
+        out[0] = PAPER_SHADE;
+        System.arraycopy(Appearance.HAIR_COLOURS, 0, out, 1, Appearance.HAIR_COLOURS.length);
+        return out;
+    }
+
     private static final ResourceLocation PREVIEW_ID = KIMETSUETERNALNIGHT.id("character_skin/preview");
 
     private final boolean demon;
@@ -147,6 +159,7 @@ public final class CharacterCreationScreen extends Screen {
             SkinPainter.paint(previewTexture.getPixels(), look);
             previewTexture.upload();
         }
+        ClientAppearance.mapLook(PREVIEW_ID, look); // the 3D hair layer reads the look from the skin
         ClientAsset.ResourceTexture asset = new ClientAsset.ResourceTexture(PREVIEW_ID, PREVIEW_ID);
         previewSkin = PlayerSkin.insecure(asset, null, null, look.female() ? PlayerModelType.SLIM : PlayerModelType.WIDE);
     }
@@ -160,6 +173,7 @@ public final class CharacterCreationScreen extends Screen {
     @Override
     public void removed() {
         if (minecraft != null && previewTexture != null) {
+            ClientAppearance.unmapLook(PREVIEW_ID);
             minecraft.getTextureManager().release(PREVIEW_ID);
             previewTexture = null;
         }
@@ -200,9 +214,9 @@ public final class CharacterCreationScreen extends Screen {
         int midR = rp[0];
         drawPreview(g, (midL + midR) / 2, PANEL_TOP, h - FOOTER_H - 8, phase);
 
-        drawPanel(g, lp, "APPEARANCE", "容姿", 401);
+        drawPanel(g, lp, "YOUR LOOK", "容姿", 401);
         drawAppearance(g, lp, mouseX, mouseY);
-        drawPanel(g, rp, "NAME", "名", 402);
+        drawPanel(g, rp, "IDENTITY", "名", 402);
         drawNamePanel(g, rp, mouseX, mouseY);
 
         drawFooter(g, w, h);
@@ -212,7 +226,14 @@ public final class CharacterCreationScreen extends Screen {
     private void drawBackdrop(GuiGraphics g, int w, int h, float phase) {
         if (demon) g.fillGradient(0, 0, w, h, 0xFF0C0206, 0xFF3C0712);
         else g.fillGradient(0, 0, w, h, 0xFF0D1226, 0xFF4A2616);
-        seigaiha(g, 0, 0, w, h, 12, withAlpha(demon ? BLOOD_LIGHT : WATER_LIGHT, 0x10), (int) (phase * 0.2f));
+        // Faint ichimatsu checks: a few hundred fills, never per-pixel patterns on the whole screen.
+        int cell = 20;
+        int a = withAlpha(demon ? BLOOD_LIGHT : SUN_MID, 0x0C);
+        for (int cy = 0; cy * cell < h; cy++) {
+            for (int cx = (cy & 1); cx * cell < w; cx += 2) {
+                g.fill(cx * cell, cy * cell, Math.min(w, cx * cell + cell), Math.min(h, cy * cell + cell), a);
+            }
+        }
         // Drifting embers or petals.
         for (int i = 0; i < 18; i++) {
             int hv = hash(i, 3, demon ? 17 : 5);
@@ -223,7 +244,7 @@ public final class CharacterCreationScreen extends Screen {
     }
 
     private void drawTitle(GuiGraphics g, int w) {
-        String title = "CHARACTER CREATION";
+        String title = "A NEW LIFE · 新生";
         int tw = Math.max(150, font.width(title) + 70);
         int x = (w - tw) / 2;
         g.fill(x + 3, 9, x + tw + 3, 31, 0x66000000);
@@ -254,40 +275,44 @@ public final class CharacterCreationScreen extends Screen {
         int top = p[1] + 30;
         int bottom = p[1] + p[3] - 8;
         int shuffleH = 14;
-        int rows = 9;
-        int rowH = Math.max(13, Math.min(22, (bottom - top - shuffleH - 4) / rows));
+        int rows = 10;
+        int rowH = Math.max(12, Math.min(22, (bottom - top - shuffleH - 4) / rows));
         int labelW = 50;
         int cx = x + labelW;
         int cw = p[2] - 16 - labelW;
         int ch = Math.min(12, rowH - 2);
 
         int y = top;
-        label(g, "Body", x, y, rowH);
+        label(g, "Frame", x, y, rowH);
         int half = (cw - 3) / 2;
-        toggle(g, cx, rowCtrlY(y, rowH, ch), half, ch, "Male", look.body == 0, mx, my, () -> { look.body = 0; changed(); });
-        toggle(g, cx + half + 3, rowCtrlY(y, rowH, ch), cw - half - 3, ch, "Female", look.body == 1, mx, my, () -> { look.body = 1; changed(); });
+        toggle(g, cx, rowCtrlY(y, rowH, ch), half, ch, "Man", look.body == 0, mx, my, () -> { look.body = 0; changed(); });
+        toggle(g, cx + half + 3, rowCtrlY(y, rowH, ch), cw - half - 3, ch, "Woman", look.body == 1, mx, my, () -> { look.body = 1; changed(); });
         y += rowH;
 
-        label(g, "Skin", x, y, rowH);
+        label(g, "Complexion", x, y, rowH);
         swatches(g, cx, rowCtrlY(y, rowH, ch), cw, ch, Appearance.SKIN_TONES, look.skin, mx, my, i -> look.skin = i);
         y += rowH;
 
-        label(g, "Hair", x, y, rowH);
-        stepper(g, cx, rowCtrlY(y, rowH, ch), cw, ch, Appearance.HAIRS[look.hair], mx, my,
-                d -> look.hair = Math.floorMod(look.hair + d, Appearance.HAIRS.length));
+        label(g, "Hairstyle", x, y, rowH);
+        stepper(g, cx, rowCtrlY(y, rowH, ch), cw, ch, Appearance.hairNames(look.body)[look.hair], mx, my,
+                d -> look.hair = Math.floorMod(look.hair + d, HairStyles.COUNT));
         y += rowH;
 
-        label(g, "Hair Colour", x, y, rowH);
+        label(g, "Hair Dye", x, y, rowH);
         swatches(g, cx, rowCtrlY(y, rowH, ch), cw, ch, Appearance.HAIR_COLOURS, look.hairColour, mx, my, i -> look.hairColour = i);
         y += rowH;
 
-        label(g, "Eyes", x, y, rowH);
+        label(g, "Tip Dye", x, y, rowH);
+        swatches(g, cx, rowCtrlY(y, rowH, ch), cw, ch, TIP_COLOURS, look.hairColour2, mx, my, i -> look.hairColour2 = i, true);
+        y += rowH;
+
+        label(g, "Gaze", x, y, rowH);
         int eyeCount = demon ? Appearance.EYES.length : Appearance.EYES.length - 1;
         stepper(g, cx, rowCtrlY(y, rowH, ch), cw, ch, Appearance.EYES[look.eyes], mx, my,
                 d -> look.eyes = Math.floorMod(look.eyes + d, eyeCount));
         y += rowH;
 
-        label(g, "Eye Colour", x, y, rowH);
+        label(g, "Iris", x, y, rowH);
         swatches(g, cx, rowCtrlY(y, rowH, ch), cw, ch, Appearance.EYE_COLOURS, look.eyeColour, mx, my, i -> look.eyeColour = i);
         y += rowH;
 
@@ -296,20 +321,21 @@ public final class CharacterCreationScreen extends Screen {
                 d -> look.outfit = Math.floorMod(look.outfit + d, Appearance.OUTFITS.length));
         y += rowH;
 
-        label(g, "Cloth", x, y, rowH);
+        label(g, "Fabric", x, y, rowH);
         swatches(g, cx, rowCtrlY(y, rowH, ch), cw, ch, Appearance.OUTFIT_COLOURS, look.outfitColour, mx, my, i -> look.outfitColour = i);
         y += rowH;
 
-        label(g, "Height", x, y, rowH);
+        label(g, "Stature", x, y, rowH);
         heightSlider(g, cx, rowCtrlY(y, rowH, ch), cw, ch);
         y += rowH;
 
         int sy = Math.max(y + 2, bottom - shuffleH);
-        woodButton(g, x, sy, p[2] - 16, shuffleH, "SHUFFLE · 運", mx, my, () -> {
+        woodButton(g, x, sy, p[2] - 16, shuffleH, "RANDOMISE · 運", mx, my, () -> {
             Appearance r = Appearance.random(random, look.body, demon);
             look.skin = r.skin;
             look.hair = r.hair;
             look.hairColour = r.hairColour;
+            look.hairColour2 = r.hairColour2;
             look.eyes = r.eyes;
             look.eyeColour = r.eyeColour;
             look.outfit = r.outfit;
@@ -343,6 +369,11 @@ public final class CharacterCreationScreen extends Screen {
 
     private void swatches(GuiGraphics g, int x, int y, int w, int h, int[] colors, int selected,
                           int mx, int my, Pick pick) {
+        swatches(g, x, y, w, h, colors, selected, mx, my, pick, false);
+    }
+
+    private void swatches(GuiGraphics g, int x, int y, int w, int h, int[] colors, int selected,
+                          int mx, int my, Pick pick, boolean noneFirst) {
         int n = colors.length;
         int step = Math.max(5, Math.min(h + 1, w / n));
         int size = step - 1;
@@ -358,6 +389,12 @@ public final class CharacterCreationScreen extends Screen {
                 g.fill(sx, sy, sx + size, sy + size, hover ? INK : INK_SOFT);
             }
             g.fill(sx + 1, sy + 1, sx + size - 1, sy + size - 1, colors[i]);
+            if (noneFirst && i == 0) {
+                // "No second colour": a crossed-out paper swatch.
+                for (int k = 2; k < size - 2; k++) {
+                    g.fill(sx + k, sy + size - 1 - k, sx + k + 1, sy + size - k, INK_SOFT);
+                }
+            }
             int index = i;
             zones.add(new Zone(sx, sy, size, size, () -> { pick.set(index); changed(); }));
         }
@@ -460,7 +497,7 @@ public final class CharacterCreationScreen extends Screen {
         washi(g, cx - pw / 2, floorY + 8, pw, 14, 91);
         inkFrame(g, cx - pw / 2, floorY + 8, pw, 14, 1, INK, 92);
         g.drawCenteredString(font, shown, cx, floorY + 11, INK);
-        text(g, font, "DRAG TO TURN", cx, floorY + 26, 0.75f, PAPER_SHADE, true);
+        text(g, font, "SPIN WITH MOUSE", cx, floorY + 26, 0.75f, PAPER_SHADE, true);
     }
 
     // ----- Right: name -----
@@ -473,10 +510,10 @@ public final class CharacterCreationScreen extends Screen {
         // Chosen path.
         hanko(g, font, x, y, 18, demon ? "鬼" : "人", demon ? 32 : 31);
         g.drawString(font, demon ? "DEMON" : "SLAYER CORPS", x + 24, y + 1, INK, false);
-        text(g, font, "ESC to change path", x + 24, y + 11, 0.75f, INK_FADE, false);
+        text(g, font, "Esc: pick another path", x + 24, y + 11, 0.75f, INK_FADE, false);
 
         int by = nameBoxY();
-        text(g, font, "What everyone will call you", x, by - 10, 0.8f, INK_SOFT, false);
+        text(g, font, "The name this world will know", x, by - 10, 0.8f, INK_SOFT, false);
         boolean focused = nameBox != null && nameBox.isFocused();
         g.fill(x, by, x + w, by + 16, focused ? PAPER : PAPER_SHADE);
         g.fill(x, by + 15, x + w, by + 17, focused ? GOLD : INK_SOFT);
@@ -485,15 +522,15 @@ public final class CharacterCreationScreen extends Screen {
         String value = nameBox == null ? "" : nameBox.getValue();
         boolean valid = Appearance.isValidName(value);
         int ruleColor = value.isEmpty() || valid ? INK_FADE : HANKO;
-        text(g, font, "3 to 16 letters, numbers or _", x, by + 21, 0.8f, ruleColor, false);
+        text(g, font, "3-16 characters: A-Z, 0-9 and _", x, by + 21, 0.8f, ruleColor, false);
         if (!serverError.isEmpty()) {
             text(g, font, serverError, x, by + 31, 0.8f, HANKO, false);
         }
 
         int ty = by + 46;
         List<FormattedCharSequence> lines = font.split(Component.literal(
-                "Everyone will know you by this name and see this look, never your username "
-                        + "or your own skin. Only an admin can change it later."), w);
+                "This name and this look are all anyone will ever see. Your account name and own "
+                        + "skin stay hidden. Only an admin can rename you."), w);
         int createY = p[1] + p[3] - 26;
         for (FormattedCharSequence line : lines) {
             if (ty + 9 > createY - 4) break;
@@ -507,7 +544,7 @@ public final class CharacterCreationScreen extends Screen {
         g.fill(x + 2, createY + 2, x + w + 2, createY + 20, 0x60000000);
         g.fill(x, createY, x + w, createY + 18, ready ? (hover ? HANKO_LIGHT : HANKO) : PAPER_DARK);
         inkFrame(g, x, createY, w, 18, 1, ready ? HANKO_DARK : INK_FADE, 93);
-        String label = waiting ? "CREATING..." : "CREATE CHARACTER · 決定";
+        String label = waiting ? "WEAVING FATE..." : "BEGIN LIFE · 決定";
         g.drawCenteredString(font, label, x + w / 2, createY + 5, ready ? PAPER : INK_FADE);
         zones.add(new Zone(x, createY, w, 18, this::create));
     }
@@ -515,7 +552,7 @@ public final class CharacterCreationScreen extends Screen {
     private void drawFooter(GuiGraphics g, int w, int h) {
         g.fill(0, h - FOOTER_H, w, h, 0xF00A0605);
         g.fill(0, h - FOOTER_H, w, h - FOOTER_H + 1, HANKO_DARK);
-        String controls = "CLICK  CHOOSE      DRAG  TURN      ENTER  決定 · CREATE      ESC  BACK";
+        String controls = "CLICK  PICK      DRAG  SPIN      ENTER  決定 · BEGIN      ESC  BACK";
         g.drawCenteredString(font, controls, w / 2, h - FOOTER_H + 6, PAPER_SHADE);
     }
 

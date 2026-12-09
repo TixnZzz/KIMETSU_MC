@@ -1,6 +1,7 @@
 package com.kimetsu.eternalnight.client.appearance;
 
 import com.kimetsu.eternalnight.character.Appearance;
+import com.kimetsu.eternalnight.character.HairStyles;
 import com.mojang.blaze3d.platform.NativeImage;
 
 /**
@@ -231,178 +232,106 @@ public final class SkinPainter {
         return 0;
     }
 
-    /** Hair on the head itself. 0 = skin shows. */
+    // ----- Hair (skin layers; the 3D part is drawn by HairLayer) -----
+
+    private int hairTip() {
+        return a.hairColour2 > 0 ? Appearance.HAIR_COLOURS[a.hairColour2 - 1] : hair;
+    }
+
+    /** Main colour, or the tip colour on the last two rows of a lock. */
+    private int lockColour(int y, int rows) {
+        return a.hairColour2 > 0 && y >= rows - 2 ? hairTip() : hair;
+    }
+
+    /** Forehead pattern below the hairline: true = hair on this pixel. */
+    private static boolean fringeOn(HairStyles.Fringe f, int x, int y, int len) {
+        int r = y - 2;           // 0 = first row under the hairline
+        if (r < 0 || r >= len) {
+            return false;
+        }
+        if (y >= 4 && x >= 1 && x <= 6) {
+            return false; // never cover the eyes
+        }
+        return switch (f) {
+            case NONE, SLICK -> false;
+            case SHORT -> r == 0 && x % 3 != 2;
+            case SPIKY -> r == 0 ? x % 2 == 0 || x == 3 : r == 1 && (x == 1 || x == 4 || x == 6);
+            case MESSY -> r == 0 ? x != 3 && x != 6 : r == 1 && (x == 0 || x == 2 || x == 5 || x == 7);
+            case SWEPT -> x <= 5 - r * 2 + (len > 2 ? 1 : 0);
+            case CURTAIN -> x <= 2 - r / 2 || x >= 5 + r / 2;
+            case BLUNT, BOWL -> true;
+            case WISPY -> r == 0 ? x != 3 && x != 4 : r == 1 && x % 2 == 0;
+            case ASYM -> x <= 3 ? true : r == 0;
+            case FLAME -> r <= (x % 2 == 0 ? len - 1 : len - 2) && !(x == 3 || x == 4) || (r == 0 && (x == 3 || x == 4));
+        };
+    }
+
+    /** Hair on the head itself (opaque base layer). 0 = skin shows. */
     private int hairBase(Face f, int x, int y) {
-        int main = hair;
+        HairStyles.Style hs = style();
         int dark = shade(hair, 0.72F);
         int hi = mix(hair, 0xFFFFFFFF, 0.35F);
-        int style = a.hair;
-
         switch (f) {
             case TOP -> {
-                // Parting line or crown whorl, in the darker tone.
-                if ((style == 2 && x == 2) || (style == 4 && x == 4 && y < 6)) return dark;
-                return (x + y * 3) % 7 == 0 ? dark : main;
+                return (x + y * 3) % 7 == 0 ? dark : hair;
             }
             case BOTTOM -> {
                 return 0;
             }
             case BACK -> {
-                int len = switch (style) {
-                    case 0 -> 6;   // short crop
-                    case 1 -> 7;   // spiky
-                    case 2 -> 6;
-                    case 7 -> 7;   // bob
-                    default -> 8;  // long
-                };
-                if (y >= len) return 0;
-                if (y == 1 && x % 3 == 1) return hi; // anime shine band
-                return y == len - 1 || x == 0 || x == 7 ? dark : main;
+                int rows = Math.max(1, hs.back());
+                if (y >= rows) return 0;
+                if (y == 1 && x % 3 == 1) return hi;
+                int c = lockColour(y, rows);
+                return x == 0 || x == 7 ? shade(c, 0.8F) : c;
             }
             case RIGHT, LEFT -> {
-                // x near the back: RIGHT x=0, LEFT x=7.
-                int back = f == Face.RIGHT ? 7 - x : x;   // 0 = front edge, 7 = back edge
-                int len = switch (style) {
-                    case 0 -> back >= 4 ? 5 : 3;
-                    case 1 -> back >= 3 ? 6 : 3;
-                    case 2 -> back >= 3 ? 5 : 4;
-                    case 3 -> 7;
-                    case 4 -> 8;
-                    case 5 -> back >= 4 ? 5 : 3;
-                    case 6 -> back >= 3 ? 6 : 4;
-                    default -> 7; // bob
-                };
-                if (style == 1 && back < 3 && y == 3 && back == 1) return dark; // sideburn spike
-                if (y >= len) return 0;
-                if (y == 1 && back % 3 == 2) return hi;
-                return y == len - 1 ? dark : main;
+                int col = f == Face.RIGHT ? 7 - x : x; // 0 = front edge, 7 = back edge
+                int rows = col >= 4 ? Math.max(1, hs.sideBack()) : Math.max(1, hs.sideFront());
+                if (y >= rows) return 0;
+                if (y == 1 && col % 3 == 2) return hi;
+                return lockColour(y, rows);
             }
             case FRONT -> {
-                if (y <= 1) {
-                    if (y == 0 && (x == 2 || x == 5)) return hi;
-                    return main;
+                int line = hs.fringe() == HairStyles.Fringe.SLICK ? 1 : 2;
+                if (y < line) {
+                    return y == 0 && (x == 2 || x == 5) ? hi : hair;
                 }
-                boolean on = switch (style) {
-                    case 0 -> y == 2 && (x <= 1 || x >= 6 || x == 3);
-                    case 1 -> (y == 2 && x != 1 && x != 4 && x != 6) || (y == 3 && (x == 2 || x == 5));
-                    case 2 -> (y == 2 && x <= 5) || (y == 3 && x <= 2 && x != 1) || (y == 4 && x == 0);
-                    case 3 -> (y == 2 && x != 3) || (y == 3 && (x == 0 || x == 2 || x == 5 || x == 7))
-                            || (y >= 4 && y <= 6 && (x == 0 || x == 7));
-                    case 4 -> y == 2 || (y >= 3 && (x == 0 || x == 7));
-                    case 5 -> y == 2 && (x <= 1 || x >= 5);
-                    case 6 -> y == 2 && (x == 0 || x == 7 || x == 2 || x == 5);
-                    default -> y == 2 && x != 4 || (y >= 3 && y <= 6 && (x == 0 || x == 7));
-                };
-                if (!on) return 0;
-                return y >= 3 ? dark : main;
+                if (!fringeOn(hs.fringe(), x, y, hs.fringeLen())) return 0;
+                return lockColour(y - 2, hs.fringeLen());
             }
         }
         return 0;
     }
 
-    /** Hat layer: volume, spikes and tied-up hair. 0 = transparent. */
+    /** Hat layer: a thin shell over the base hair so the scalp has volume. 0 = transparent. */
     private int hairOuter(Face f, int x, int y, int w, int h) {
-        int c = hairOuterStyle(f, x, y);
-        if (c != 0 || a.hair == 1) {
-            return c;
-        }
-        // Every style gets a soft crown of volume, like anime hair.
-        return switch (f) {
-            case TOP -> (x + y) % 6 == 0 ? mix(hair, 0xFFFFFFFF, 0.35F) : hair;
-            case FRONT -> y == 0 ? hair : 0;
-            case BACK, RIGHT, LEFT -> y <= 1 ? hair : 0;
-            default -> 0;
-        };
-    }
-
-    private int hairOuterStyle(Face f, int x, int y) {
-        int main = hair;
-        int dark = shade(hair, 0.72F);
+        HairStyles.Style hs = style();
         int hi = mix(hair, 0xFFFFFFFF, 0.35F);
-        switch (a.hair) {
-            case 0 -> { // Short crop: a thin cap on top only.
-                return f == Face.TOP ? ((x + y) % 5 == 0 ? hi : main) : 0;
+        switch (f) {
+            case TOP -> {
+                return (x + y) % 6 == 0 ? hi : hair;
             }
-            case 1 -> { // Spiky: jagged crown everywhere.
-                if (f == Face.TOP) return (x * 3 + y) % 4 == 0 ? hi : main;
-                if (f == Face.FRONT) return y == 0 && x % 2 == 0 ? main : 0;
-                if (f == Face.BACK) return y <= 3 && (y < 2 || (x + y) % 2 == 0) ? (y == 3 ? dark : main) : 0;
-                if (f == Face.RIGHT || f == Face.LEFT) return (y == 0 && x % 2 == 1) || (y == 1 && x % 3 == 0) ? main : 0;
-                return 0;
+            case FRONT -> {
+                return y == 0 ? hair : 0;
             }
-            case 2 -> { // Swept fringe: one long lock over the brow.
-                if (f == Face.TOP) return y >= 4 ? main : 0;
-                if (f == Face.FRONT) return (y <= 2 && x <= 4) || (y == 3 && x <= 1) ? (y == 0 ? hi : main) : 0;
-                return 0;
+            case BACK -> {
+                int rows = Math.min(hs.back(), 6);
+                return y < Math.max(2, rows) ? lockColour(y, Math.max(2, rows)) : 0;
             }
-            case 3 -> { // Wild mane: big messy outline.
-                if (f == Face.TOP) return (x + y * 2) % 5 == 0 ? hi : main;
-                if (f == Face.FRONT) return (y == 0 && x % 2 == 1) || ((x == 0 || x == 7) && y <= 6 && y % 2 == 0) ? main : 0;
-                if (f == Face.BACK) return (y < 7 || x % 2 == 0) ? (y >= 6 ? dark : main) : 0;
-                if (f == Face.RIGHT || f == Face.LEFT) {
-                    int back = f == Face.RIGHT ? 7 - x : x;
-                    return (y <= 6 && (back >= 3 || y % 2 == 0)) ? main : 0;
-                }
-                return 0;
-            }
-            case 4 -> { // Hime cut: neat straight volume and side locks.
-                if (f == Face.TOP) return main;
-                if (f == Face.BACK) return main;
-                if (f == Face.RIGHT || f == Face.LEFT) return y >= 1 ? main : 0;
-                if (f == Face.FRONT) return y <= 2 || ((x == 0 || x == 7) && y <= 7) ? main : 0;
-                return 0;
-            }
-            case 5 -> { // High ponytail: tied bunch high on the back of the head.
-                if (f == Face.BACK) {
-                    if (y == 1 && (x == 3 || x == 4)) return RIBBON;
-                    return (x >= 2 && x <= 5 && y >= 1 && y <= 7) ? (x == 2 || x == 5 ? dark : main) : 0;
-                }
-                if (f == Face.TOP) return y <= 2 ? main : 0;
-                return 0;
-            }
-            case 6 -> { // Low tail: tie at the nape.
-                if (f == Face.BACK) {
-                    if (y == 7 && (x == 3 || x == 4)) return RIBBON;
-                    return 0;
-                }
-                return 0;
-            }
-            default -> { // Bob: rounded flare at the bottom.
-                if (f == Face.TOP) return main;
-                if (f == Face.BACK) return y >= 4 && y <= 6 ? (y == 6 ? dark : main) : 0;
-                if (f == Face.RIGHT || f == Face.LEFT) return y >= 4 && y <= 6 ? (y == 6 ? dark : main) : 0;
-                if (f == Face.FRONT) return (x == 0 || x == 7) && y >= 4 && y <= 6 ? dark : 0;
-                return 0;
-            }
-        }
-    }
-
-    /** Long hair and tails down the back (jacket layer, painted over the outfit). */
-    private int hairOnBack(Face f, int x, int y) {
-        int main = hair;
-        int dark = shade(hair, 0.72F);
-        switch (a.hair) {
-            case 3 -> { // wild mane reaches the shoulders
-                if (f == Face.BACK && (y <= 1 || (y == 2 && x % 2 == 0))) return y == 2 ? dark : main;
-                return 0;
-            }
-            case 4 -> { // hime cut: straight curtain to mid back
-                if (f == Face.BACK && y <= 7) return y == 7 ? dark : (x == 0 || x == 7 ? dark : main);
-                if ((f == Face.RIGHT || f == Face.LEFT) && y <= 2) return main;
-                return 0;
-            }
-            case 5 -> { // ponytail falls from high up
-                if (f == Face.BACK && (x == 3 || x == 4) && y <= 6) return y == 6 ? dark : main;
-                return 0;
-            }
-            case 6 -> { // low tail down to the waist
-                if (f == Face.BACK && (x == 3 || x == 4) && y <= 8) return y >= 7 ? dark : main;
-                return 0;
+            case RIGHT, LEFT -> {
+                int col = f == Face.RIGHT ? 7 - x : x;
+                int rows = Math.min(col >= 4 ? hs.sideBack() : hs.sideFront(), 6);
+                return y < Math.max(1, rows) ? lockColour(y, Math.max(1, rows)) : 0;
             }
             default -> {
                 return 0;
             }
         }
+    }
+
+    private HairStyles.Style style() {
+        return HairStyles.get(a.female(), a.hair);
     }
 
     // ---------------------------------------------------------------------
@@ -518,10 +447,6 @@ public final class SkinPainter {
     }
 
     private int torsoOuter(Face f, int x, int y, int w, int h) {
-        int hairPx = hairOnBack(f, x, y);
-        if (hairPx != 0) {
-            return hairPx;
-        }
         int c = cloth;
         int d = shade(cloth, 0.72F);
         switch (a.outfit) {

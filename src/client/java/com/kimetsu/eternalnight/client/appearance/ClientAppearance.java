@@ -9,8 +9,13 @@ import com.mojang.blaze3d.platform.NativeImage;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
+import net.fabricmc.fabric.api.client.rendering.v1.LivingEntityFeatureRendererRegistrationCallback;
 
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.model.PlayerModel;
+import net.minecraft.client.renderer.entity.RenderLayerParent;
+import net.minecraft.client.renderer.entity.player.AvatarRenderer;
+import net.minecraft.client.renderer.entity.state.AvatarRenderState;
 import net.minecraft.client.renderer.texture.DynamicTexture;
 import net.minecraft.core.ClientAsset;
 import net.minecraft.resources.ResourceLocation;
@@ -32,6 +37,8 @@ public final class ClientAppearance implements ClientModInitializer {
 
     private static final Map<UUID, Entry> ENTRIES = new HashMap<>();
     private static final Map<String, PlayerSkin> SKINS = new HashMap<>();
+    /** Which look a painted skin texture belongs to (the hair layer reads it). */
+    private static final Map<ResourceLocation, Appearance> LOOKS = new HashMap<>();
 
     @Override
     public void onInitializeClient() {
@@ -58,6 +65,14 @@ public final class ClientAppearance implements ClientModInitializer {
                     }
                 }));
 
+        LivingEntityFeatureRendererRegistrationCallback.EVENT.register((type, renderer, helper, context) -> {
+            if (renderer instanceof AvatarRenderer<?> avatarRenderer) {
+                @SuppressWarnings("unchecked")
+                var parent = (RenderLayerParent<AvatarRenderState, PlayerModel>) (Object) avatarRenderer;
+                helper.register(new HairLayer(parent));
+            }
+        });
+
         ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> client.execute(ClientAppearance::clear));
     }
 
@@ -74,8 +89,23 @@ public final class ClientAppearance implements ClientModInitializer {
             NativeImage image = new NativeImage(64, 64, true);
             SkinPainter.paint(image, look);
             Minecraft.getInstance().getTextureManager().register(id, new DynamicTexture(id::toString, image));
+            LOOKS.put(id, look.copy());
             return skin(id, look);
         });
+    }
+
+    /** The look painted onto this skin texture, or null for any other skin. */
+    public static Appearance lookOf(ResourceLocation texture) {
+        return LOOKS.get(texture);
+    }
+
+    /** Lets the creation screen's preview skin show its 3D hair too. */
+    public static void mapLook(ResourceLocation texture, Appearance look) {
+        LOOKS.put(texture, look.copy());
+    }
+
+    public static void unmapLook(ResourceLocation texture) {
+        LOOKS.remove(texture);
     }
 
     static PlayerSkin skin(ResourceLocation id, Appearance look) {
@@ -92,5 +122,7 @@ public final class ClientAppearance implements ClientModInitializer {
             }
         }
         SKINS.clear();
+        LOOKS.clear();
+        HairLayer.clear();
     }
 }
