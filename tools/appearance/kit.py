@@ -97,34 +97,25 @@ DOTS8 = ["." * 8] * 8
 
 # --------------------------------------------------------------------------- eyes (rows 5-6, x1-2 / x5-6)
 # '.' keeps whatever the fringe drew (framing locks at x0/x7).
-# Eyes: rows 4-7 of the head front (row 4 = upper lash over the fringe tips,
-# 5-6 = eye, 7 = lower lid / mouth). Right eye x0-2, left eye x5-7.
-# W white, I iris, V pupil, i catchlight, G glow, K lash, z lid shadow.
+# Eyes: each eye is 2 px wide = 1 white (outer) + 1 iris (inner),
+# either 1 row or 2 rows tall. Rows 4-7 of the head front; row 4 stays hair
+# unless a lash line is drawn. Right eye x1-2, left eye x5-6.
 EYES = {
-    # big rounded: no lash corners, catchlight, round bottom
-    "Round":      ["sKKssKKs", "WiIssIiW", "sVIssIVs", "...m...."],
-    # tsurime: thin straight lid, lash wing up-out, white inside, one-row iris
-    "Sharp":      ["KKzsszKK", "zWVssVWz", "sszsszss", "...m...."],
-    # tareme: low soft eye, lash only above, white outer-low (droop)
-    "Gentle":     ["........", "sKKssKKs", "WIissiIW", "...m...."],
-    # tall sparkly: three rows of iris, lower lid
-    "Wide":       ["KKKssKKK", "WiIssIiW", "WIVssVIW", "szzmszzs"],
-    # demon: glowing iris with a vertical slit pupil, red lid shadow
-    "Demon Slit": ["KKKssKKK", "WGVssVGW", "zGVssVGz", "..zmmz.."],
+    "Round":      ["........", ".WIssIW.", ".WIssIW.", "...m...."],   # 2 rows, open
+    "Sharp":      ["........", "KKzsszKK", ".WIssIW.", "...m...."],   # 1 row, lash wing up
+    "Gentle":     ["........", "........", ".WIssIW.", "...m...."],   # 1 row, low and soft
+    "Wide":       ["........", ".KKssKK.", ".WIssIW.", ".WIssIW."],  # 2 rows + lash, mouth hidden
+    "Demon Slit": ["........", ".WGssGW.", ".WGssGW.", "..zmmz.."],   # 2 rows, glowing iris
 }
+EYES["Wide"] = ["........", ".KKssKK.", ".WIssIW.", ".WImmIW."]
 
 
 def face(eyes, female):
     rows = deepcopy(EYES[eyes])
     if female:
-        r0 = list(rows[0] if rows[0] != "........" else rows[1])
-        r0[0], r0[7] = "K", "K"                      # outer lash flick
-        if rows[0] == "........":
-            rows[1] = "".join(r0)
-        else:
-            rows[0] = "".join(r0)
         r3 = list(rows[3])
-        r3[1] = r3[6] = "B"                          # blush
+        if r3[0] == ".":
+            r3[0] = r3[7] = "B"                      # blush on the cheeks
         rows[3] = "".join(r3)
     return [px("head.base.front", rows, at=(0, 4))]
 
