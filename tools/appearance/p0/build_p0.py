@@ -54,22 +54,22 @@ def mirror(rows):
 # Male side (left face: column 0 meets the front): sideburn at the front, ear, nape tufts
 SIDE_M = [
     "HHHHHHHH",
-    "HHHSLHHH",
+    "HHHLHHHH",
+    "HHHHHHHH",
     "HHHHHHHH",
     "HHHHHHHD",
-    "HHszzHDD",
-    "HsssyzDD",
-    "zsssssDD",
-    "sssssssz",
+    "HHzsyHDD",
+    "HzsszsDD",
+    "sssssszz",
 ]
 OUTER_SIDE_M = [
     "HHHHHHHH",
-    "HHxHHxHH",
+    "HHHHLHHH",
     "HxxxxxxH",
-    "DxxxxxxH",
-    "DxxxxxxD",
+    "HxxxxxxH",
+    "DxxxxxHD",
+    "xxxxxxDD",
     "xxxxxxxD",
-    "xxxxxxxx",
     "xxxxxxxx",
 ]
 SIDE_F = [
@@ -123,7 +123,7 @@ def male():
         "blush": "#e0a090", "mouth": "#b07868",
         "hair": "#2a2430", "hair_dark": "#16121c", "hair_light": "#3e3850",
         "hair_shine": "#5c5878", "hair_tip": "#a8323a", "brow": "#1c1824",
-        "lash": "#120e14", "eye_white": "#f2efe8", "eye": "#6a4028", "eye_light": "#a0683c",
+        "lash": "#120e14", "eye_white": "#f2efe8", "eye": "#8a3a1e", "eye_light": "#d07a30",
         # Kimono & Hakama: cloth = kimono, cloth2 = hakama
         "cloth": "#2b3a67", "cloth_dark": "#1c2648", "cloth_light": "#3e5088",
         "cloth2": "#3a3a40", "cloth2_dark": "#26262c", "cloth2_light": "#54545c",
@@ -146,27 +146,28 @@ def male():
         ]),
         px("head.base.front", [
             "HHHHHHHH",
-            "HLSHHYLH",
-            "HHHDHYHH",
-            "HbsDssbH",
-            "sKKssKKs",
-            "sWIssIWs",
-            "ssssssss",
+            "HHLHHHLH",
+            "HHHHHYHH",
+            "HHDHHYDH",
+            "HDsHDsDH",
+            "HKKssKKH",
+            "HWIssIWH",
             "sssmssss",
         ]),
         px("head.base.right", mirror(SIDE_M)),
         px("head.base.left", SIDE_M),
         px("head.base.back", [
-            "HHHHHHHH", "HLLSSLLH", "HHHHHHHH", "HHDHHDHH",
-            "HHDHHDHH", "HDHHHHDH", "DHDHHDHD", "zzzzzzzz",
+            "HHHHHHHH", "HLLHHLLH", "HHHHHHHH", "HHDHHHDH",
+            "HHDHHHDH", "DHDHHDHD", "DDHDDHDD", "DzDDzDzD",
         ]),
         px("head.outer.front", [
-            "HHLHHHLH",
-            "HHHxxHHH",
-            "HDxxxxDH",
-            "Hxxxxxxx",
-            "Dxxxxxxx",
-        ] + ["xxxxxxxx"] * 3),
+            "HHHHHHHH",
+            "HLHHHLHH",
+            "HHxHHxHH",
+            "HxxHxxxH",
+            "HxxxxxxH",
+            "DxxxxxxD",
+        ] + ["xxxxxxxx"] * 2),
         px("head.outer.top", [
             "xHHHHHHx", "HHxxxxHH", "HxxxHxxH", "HxxxxxxH",
             "HxxxxxxH", "HxxxxxxH", "HxxxxxxH", "HLHHHLHH",
@@ -174,8 +175,8 @@ def male():
         px("head.outer.right", mirror(OUTER_SIDE_M)),
         px("head.outer.left", OUTER_SIDE_M),
         px("head.outer.back", [
-            "HHHHHHHH", "HxHHxHHx", "xxxxxxxx", "xxxxxxxx",
-            "xxxxxxxx", "xHxxxHxx", "xDxxxDxx", "xxxxxxxx",
+            "HHHHHHHH", "HHHHHHHH", "xxxxxxxx", "xxxxxxxx",
+            "xxxxxxxx", "xDxxxxDx", "xDxDxxDx", "xxxDxxxx",
         ]),
     ]}
     kimono = {"id": "kimono-hakama", "paint": [
@@ -277,13 +278,13 @@ def female():
         # blunt fringe, hime sidelocks down both cheeks, ombre tips
         px("head.base.front", [
             "HHHHHHHH",
+            "HHLLLLHH",
             "HHHHHHHH",
             "HHHHHHHH",
             "HDDDDDDH",
             "HKKssKKH",
             "HIissiIH",
-            "HBssssBH",
-            "YsssmssY",
+            "YBsmssBY",
         ]),
         px("head.base.right", mirror(SIDE_F)),
         px("head.base.left", SIDE_F),
@@ -294,9 +295,9 @@ def female():
         px("head.outer.front", [
             "HHHHHHHH",
             "HHLLLLHH",
-            "HHxxxxHH",
-            "DHDDDHDD",
-            "HxxxxxxH",
+            "HHHHHHHH",
+            "HHHxxHHH",
+            "DHDDHDDD",
             "HxxxxxxH",
             "HxxxxxxH",
             "YxxxxxxY",
@@ -316,9 +317,10 @@ def female():
         # long straight hair down the back and over the shoulder blades
         px("body.outer.back", [
             "HHHHHHHH", "HHHHHHHH", "HHDHHDHH", "HHDHHDHH",
-            "HHDHHDHH", "HDHHHHDH", "HDHHHHDH", "HYHHHHYH",
-            "YYYHHYYY", "xYYYYYYx", "xxYxxYxx", "xxxxxxxx",
+            "HHDHHDHH", "HDHHHHDH", "HDHHHHDH", "HDHHHHDH",
+            "HYHHHHYH", "YYYHHYYY", "YYYYYYYY", "xYxYYxYx",
         ]),
+        px("body.outer.front", ["HHxxxxHH", "HDxxxxDH", "HDxxxxDH", "HHxxxxHH", "DHxxxxHD", "YDxxxxDY", "xYxxxxYx"] + ["xxxxxxxx"] * 5),
         px("body.outer.right", ["Hxxx"] * 7 + ["Yxxx", "Yxxx"] + ["xxxx"] * 3),
         px("body.outer.left", ["xxxH"] * 7 + ["xxxY", "xxxY"] + ["xxxx"] * 3),
     ]}
