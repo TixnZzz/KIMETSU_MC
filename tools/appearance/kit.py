@@ -57,7 +57,7 @@ def palette(skin, hair, tip, eye, cloth, cloth2, obi, motif="#e8e0d0", accent="#
               "blush": _out((s[0] * .98, s[1] * .72, s[2] * .7)), "mouth": _out((s[0] * .78, s[1] * .55, s[2] * .52))})
     for k, v in ramp(hair).items():
         p["hair" + k] = v
-    t = ramp(tip or hair)
+    t = ramp(hair)                                   # one hair colour only (tips = hair)
     p["tip"], p["tip_dark"] = t[""], t["_dark"]
     e = ramp(eye)
     p.update({"eye": e[""], "eye_dark": e["_deep"], "eye_light": e["_shine"], "eye_glow": e["_light"],
@@ -101,21 +101,26 @@ DOTS8 = ["." * 8] * 8
 # either 1 row or 2 rows tall. Rows 4-7 of the head front; row 4 stays hair
 # unless a lash line is drawn. Right eye x1-2, left eye x5-6.
 EYES = {
-    "Round":      ["........", ".WIssIW.", ".WIssIW.", "...m...."],   # 2 rows, open
-    "Sharp":      ["........", "KKzsszKK", ".WIssIW.", "...m...."],   # 1 row, lash wing up
-    "Gentle":     ["........", "........", ".WIssIW.", "...m...."],   # 1 row, low and soft
-    "Wide":       ["........", ".KKssKK.", ".WIssIW.", ".WIssIW."],  # 2 rows + lash, mouth hidden
-    "Demon Slit": ["........", ".WGssGW.", ".WGssGW.", "..zmmz.."],   # 2 rows, glowing iris
+    # 1D-style: lash row over 2 px, then white (outer) + iris (inner)
+    "Round":      ["........", ".KKssKK.", ".WIssIW.", "...m...."],
+    # 2B-style: long flat lash past the eye, narrow look
+    "Sharp":      ["........", "KKKssKKK", ".WIssIW.", "...m...."],
+    # 3E-style: lash with drooping outer corners (tareme)
+    "Gentle":     ["........", ".KKssKK.", ".WIssIW.", "K..m...K"],
+    # 1A-style: lash with an outer wing that flicks up
+    "Wide":       [".......", "KKKssKKK", "KWIssIWK", "...m...."],
+    # demon: glowing iris, red-dark lid
+    "Demon Slit": ["........", ".KKssKK.", ".WGssGW.", "..zmmz.."],
 }
-EYES["Wide"] = ["........", ".KKssKK.", ".WIssIW.", ".WImmIW."]
+EYES["Wide"] = ["........", ".KKssKK.", "KWIssIWK", "...m...."]
 
 
 def face(eyes, female):
     rows = deepcopy(EYES[eyes])
     if female:
         r3 = list(rows[3])
-        if r3[0] == ".":
-            r3[0] = r3[7] = "B"                      # blush on the cheeks
+        if r3[1] == ".":
+            r3[1] = r3[6] = "B"                      # blush under the eyes
         rows[3] = "".join(r3)
     return [px("head.base.front", rows, at=(0, 4))]
 
@@ -256,7 +261,7 @@ def style_ops(name, female):
     ops = [px("head.base.top", CAP_TOP), px("head.outer.top", ["HHHHHHHH"] + ["HxxxxxxH"] * 6 + ["HLLHHLLH"])]
     ops += fringe(f) + side(sd, asym_long=(f == "asym")) + back(bk)
     ops += extra() if extra else []
-    return [_texture(o, name) for o in ops]
+    return _layer(ops, name)
 
 
 def _seed(name):
@@ -303,6 +308,104 @@ def _texture(op, name):
     op = dict(op)
     op["rows"] = rows
     return op
+
+
+HAIRSET = set("HDELSYT")
+FACES8 = ("top", "front", "left", "right", "back")
+
+
+def _grid(ops, target):
+    g = [["." for _ in range(8)] for _ in range(8)]
+    for o in ops:
+        if o["target"] != target:
+            continue
+        ax, ay = o["at"]
+        for y, r in enumerate(o["rows"]):
+            for x, ch in enumerate(r):
+                if ch != "." and 0 <= ax + x < 8 and 0 <= ay + y < 8:
+                    g[ay + y][ax + x] = ch
+    return g
+
+
+def _tone(face, x, y, o, outer):
+    """Single-colour ramp: light crown, mid body, dark ends, dark lock lines."""
+    xx = x if face != "right" else 7 - x
+    k = (xx + o) % 4
+    if face == "top":
+        return "L" if (3 <= y <= 4 and k in (1, 2)) else ("D" if k == 0 and y >= 6 else "H")
+    if not outer:                                   # the base shows only through gaps: keep it deep
+        return "E" if y >= 5 or k == 0 else "D"
+    if y <= 1 and k in (1, 2):
+        return "L"
+    if k == 0 and y >= 3:
+        return "E" if y >= 6 else "D"
+    return "D" if y >= 6 else "H"
+
+
+def _layer(ops, name):
+    """Hair in two layers like hand-made anime skins: the head base holds a deep
+    undercoat, the hat layer holds the lit hair plus ragged locks that hang past
+    the hairline. One hair colour, shaded light to dark."""
+    o = _seed(name) % 4
+    head = [op for op in ops if op["target"].startswith("head.")]
+    rest = [op for op in ops if not op["target"].startswith("head.")]
+    out = []
+    for face in FACES8 + ("bottom",):
+        b = _grid(head, f"head.base.{face}")
+        u = _grid(head, f"head.outer.{face}")
+        if face == "bottom":
+            out.append(px("head.base.bottom", ["".join("D" if c in HAIRSET else c for c in r) for r in b]))
+            continue
+        hair = [[b[y][x] in HAIRSET or u[y][x] in HAIRSET for x in range(8)] for y in range(8)]
+        ext = [[False] * 8 for _ in range(8)]
+        if face != "top":
+            for x in range(8):
+                col = [hair[y][x] for y in range(8)]
+                if not col[0]:
+                    continue
+                end = col.index(False) if False in col else 8
+                if end >= 8:
+                    continue
+                n = (0, 1, 2, 1)[(x + o) % 4]
+                if face == "front":
+                    limit = 7 if x in (0, 7) else 5            # never over the eyes
+                    n = min(n, max(0, limit - end))
+                    if x in (0, 7) and end <= 6:
+                        n = max(n, 1)
+                for y in range(end, min(8, end + n)):
+                    if b[y][x] not in HAIRSET:
+                        ext[y][x] = True
+        base_rows, outer_rows = [], []
+        for y in range(8):
+            br, ur = [], []
+            for x in range(8):
+                bc, uc = b[y][x], u[y][x]
+                if bc in HAIRSET:
+                    br.append(_tone(face, x, y, o, False))
+                else:
+                    br.append(bc)
+                if uc not in HAIRSET and uc not in ".x":
+                    ur.append(uc)                          # accessories stay on top
+                elif hair[y][x] or ext[y][x]:
+                    tip = ext[y][x] or (y + 1 < 8 and not hair[y + 1][x])
+                    gap = (not ext[y][x] and bc in HAIRSET and face != "top" and y >= 3
+                           and (x + o + y) % 5 == 0)
+                    ur.append("x" if gap else ("E" if ext[y][x] and (x + o) % 2 else
+                                               ("D" if tip else _tone(face, x, y, o, True))))
+                else:
+                    ur.append("x")
+            base_rows.append("".join(br))
+            outer_rows.append("".join(ur))
+        out.append(px(f"head.base.{face}", base_rows))
+        out.append(px(f"head.outer.{face}", outer_rows))
+    for op in rest:
+        if op["target"].startswith("body.") or op["target"].endswith("arm.outer.front"):
+            op = dict(op)
+            n = len(op["rows"])
+            op["rows"] = ["".join(("E" if (x + o) % 4 == 0 or y >= n - 2 else ("L" if y == 0 else "H"))
+                                  if c in HAIRSET else c for x, c in enumerate(r)) for y, r in enumerate(op["rows"])]
+        out.append(op)
+    return out
 
 
 def _none():

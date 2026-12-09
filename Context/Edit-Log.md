@@ -3,9 +3,9 @@
 เขียนด้วย `tools/context/log-edit.py` เท่านั้น เก็บล่าสุด 10 งาน รายการเก่าอยู่ใน [archive/edit-log/](archive/edit-log/)
 
 <!-- log:start -->
-- 2026-12-09 08:10Z · Q-20261209-character-creation · character/SkinKit, HairStyles, client/appearance/{SkinPainter, ClientAppearance} (HairLayer removed), CharacterCreationScreen, assets/kimetsu-eternal-night/appearance/skinkit.json, tools/appearance/*, SkinKitTest
-  - แก้: สกินทั้งหมดออกแบบใหม่แบบ skin-only (ฐาน+hat/jacket ไม่มีผม 3D): ผม 25+25 ทรง ตา 5 แบบ (ขาว 1 สี 1) ชุด 6 แบบ ลงเงานุ่ม; เกมอ่านข้อมูลจาก skinkit.json แล้ววาดด้วย SkinKit.java; ถอด HairLayer กับกล่องผม 3D
-  - ตรวจ: 2026-12-09 รัน SkinKit บน JDK แยก: 1500 ลุคถูกกติกาสกิน, 50 ทรงไม่ซ้ำ, ตรงกับ Python kit ±1/255 (2 ตัวอย่าง); skin-maker/Skin Toolkit ผ่าน 62 สกิน; ยัง compile ฝั่ง client ไม่ได้ในคอนเทนเนอร์นี้ (ไม่มี Loom) และยังไม่ได้ลองในเกม
+- 2026-12-09 08:50Z · Q-20261209-character-creation · tools/appearance/kit.py, golden.py, skinkit.json, character/SkinKit, Appearance, CharacterCreationScreen, test resources
+  - แก้: รอบ 4: ตา 5 แบบตามรูปอ้างอิง (ขนตาดำ+ตาขาว+ตาดำ), ผมสองชั้น (ฐานเข้ม hat layer สว่าง ปลายผมแตกลงมา) ชาย/หญิง, ผมยาวทับเสื้อ, สีผมสีเดียวไล่อ่อน-เข้ม เอาช่อง Tip Dye ออก
+  - ตรวจ: 2026-12-09 Java SkinKit บน JDK แยก: 1500 ลุคถูกกติกา, ตรง Python ±1; Skin Toolkit ผ่าน 62 สกิน; ยังไม่ได้ลองในเกม
 - 2026-12-08 17:09Z · Q-20261209-breath-pixel-tex · tools/vfx/gen_breath_textures.py, assets/kimetsu/textures/particle/<12 สาย>_{band, band_glow, band_spikes, shard_0..3}.png
   - แก้: วาด texture เส้นฟันของปราณ 12 สายใหม่ให้เป็น pixel art แบบเดียวกับน้ำ/เพลิง (ใช้ลายเดิมของน้ำ/เพลิง สีของแต่ละธาตุ, หนามตามธาตุ)
   - ตรวจ: เทียบภาพขยาย 5 เท่ากับน้ำ/เพลิง; runClient โหลดได้ไม่มี missing texture; ของเดิมสำรองไว้ที่ scratchpad

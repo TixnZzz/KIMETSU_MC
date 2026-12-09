@@ -194,7 +194,7 @@ public final class SkinKit {
     static Map<String, Integer> palette(Appearance a) {
         int skin = Appearance.SKIN_TONES[a.skin];
         int hair = Appearance.HAIR_COLOURS[a.hairColour];
-        int tip = a.hairColour2 == 0 ? hair : Appearance.HAIR_COLOURS[a.hairColour2 - 1];
+        int tip = hair; // one hair colour only; the ramp gives light and dark
         int eye = Appearance.EYE_COLOURS[a.eyeColour];
         int cloth = Appearance.OUTFIT_COLOURS[a.outfitColour];
         boolean light = luma(cloth) > 1500;

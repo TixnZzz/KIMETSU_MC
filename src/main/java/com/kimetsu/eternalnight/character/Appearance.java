@@ -74,7 +74,7 @@ public final class Appearance {
     public int skin;
     public int hair;
     public int hairColour;
-    /** Second hair colour (the tips): 0 = none, else {@code HAIR_COLOURS[hairColour2 - 1]}. */
+    /** Old second hair colour, kept so saves load; skins ignore it (one hair colour only). */
     public int hairColour2;
     public int eyes;
     public int eyeColour;
@@ -147,7 +147,7 @@ public final class Appearance {
         a.skin = random.nextInt(SKIN_TONES.length);
         a.hair = random.nextInt(HairStyles.COUNT);
         a.hairColour = random.nextInt(HAIR_COLOURS.length);
-        a.hairColour2 = random.nextInt(3) == 0 ? 1 + random.nextInt(HAIR_COLOURS.length) : 0;
+        a.hairColour2 = 0; // one hair colour, shaded light to dark
         a.eyes = random.nextInt(demon ? EYES.length : EYES.length - 1);
         a.eyeColour = random.nextInt(EYE_COLOURS.length);
         a.outfit = random.nextInt(OUTFITS.length);

@@ -56,16 +56,6 @@ public final class CharacterCreationScreen extends Screen {
 
     private static final int FOOTER_H = 20;
     private static final int PANEL_TOP = 36;
-    /** Tip dye choices: a "none" swatch first, then every hair colour. */
-    private static final int[] TIP_COLOURS = buildTipColours();
-
-    private static int[] buildTipColours() {
-        int[] out = new int[Appearance.HAIR_COLOURS.length + 1];
-        out[0] = PAPER_SHADE;
-        System.arraycopy(Appearance.HAIR_COLOURS, 0, out, 1, Appearance.HAIR_COLOURS.length);
-        return out;
-    }
-
     private static final ResourceLocation PREVIEW_ID = KIMETSUETERNALNIGHT.id("character_skin/preview");
 
     private final boolean demon;
@@ -273,7 +263,7 @@ public final class CharacterCreationScreen extends Screen {
         int top = p[1] + 30;
         int bottom = p[1] + p[3] - 8;
         int shuffleH = 14;
-        int rows = 10;
+        int rows = 9;
         int rowH = Math.max(12, Math.min(22, (bottom - top - shuffleH - 4) / rows));
         int labelW = 50;
         int cx = x + labelW;
@@ -298,10 +288,6 @@ public final class CharacterCreationScreen extends Screen {
 
         label(g, "Hair Dye", x, y, rowH);
         swatches(g, cx, rowCtrlY(y, rowH, ch), cw, ch, Appearance.HAIR_COLOURS, look.hairColour, mx, my, i -> look.hairColour = i);
-        y += rowH;
-
-        label(g, "Tip Dye", x, y, rowH);
-        swatches(g, cx, rowCtrlY(y, rowH, ch), cw, ch, TIP_COLOURS, look.hairColour2, mx, my, i -> look.hairColour2 = i, true);
         y += rowH;
 
         label(g, "Gaze", x, y, rowH);
@@ -333,7 +319,7 @@ public final class CharacterCreationScreen extends Screen {
             look.skin = r.skin;
             look.hair = r.hair;
             look.hairColour = r.hairColour;
-            look.hairColour2 = r.hairColour2;
+            look.hairColour2 = 0;
             look.eyes = r.eyes;
             look.eyeColour = r.eyeColour;
             look.outfit = r.outfit;

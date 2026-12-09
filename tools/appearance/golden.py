@@ -25,7 +25,7 @@ def lum(h):
 
 def build(female, style, eyes, outfit, skin, hair, tip, eye, cloth):
     light = lum(CLOTH[cloth]) > 1500
-    pal = kit.palette(SKIN[skin], HAIR[hair], HAIR[tip - 1] if tip else None, EYE[eye], CLOTH[cloth],
+    pal = kit.palette(SKIN[skin], HAIR[hair], None, EYE[eye], CLOTH[cloth],
                       "#4a3442" if light else "#3e3a4c", "#b85a5a" if light else "#d8b060",
                       motif="#4a6ab0" if light else "#f4eee0")
     names = list(kit.STYLES_F if female else kit.STYLES_M)
