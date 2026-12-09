@@ -73,7 +73,7 @@ def male():
         "skin": "#e8c2a4", "skin_shadow": "#c99a7e", "skin_light": "#f4d8c0",
         "blush": "#e0a090", "mouth": "#b07868",
         "hair": "#2a2430", "hair_dark": "#16121c", "hair_light": "#3e3850",
-        "hair_shine": "#5c5878",
+        "hair_shine": "#5c5878", "hair_tip": "#a8323a",
         "lash": "#120e14", "eye_white": "#f2efe8", "eye": "#6a4028", "eye_light": "#a0683c",
         # Kimono & Hakama: cloth = kimono, cloth2 = hakama
         "cloth": "#2b3a67", "cloth_dark": "#1c2648", "cloth_light": "#3e5088",
@@ -83,6 +83,7 @@ def male():
         "tabi": "#f0ece2", "tabi_shadow": "#cfc8b8", "zori": "#5a3a24",
     }
     sym = dict(SYMBOLS, **{
+        "Y": "hair_tip",
         "C": "cloth", "c": "cloth_dark", "l": "cloth_light",
         "P": "cloth2", "p": "cloth2_dark", "q": "cloth2_light",
         "J": "juban", "j": "juban_shadow", "O": "obi", "o": "obi_dark",
@@ -91,9 +92,9 @@ def male():
     hair = {"id": "hair-messy-short", "paint": [
         # top: crown whorl, light from the front-left
         px("head.base.top", [
-            "DHHHHHHD",
-            "HHDHHDHH",
-            "HDHHHHDH",
+            "HHHHHHHH",
+            "HHHDHHHH",
+            "HHDHHHHH",
             "HHHHHHHH",
             "HHHHHHHH",
             "HHLLLLHH",
@@ -102,8 +103,8 @@ def male():
         ]),
         px("head.base.front", [
             "HHHHHHHH",
-            "HSLHHSLH",
-            "HHsHHHsH",
+            "HSLHHYLH",
+            "HHsHHYsH",
             "Hzsszssz",
             "HKKssKKH",
             "sWIssIWs",
@@ -135,17 +136,17 @@ def male():
             "HHHHHHHH",
             "HLLLLLLH",
             "HHHHHHHH",
-            "HDHHDHHD",
-            "DHHDHHDH",
-            "DDHDDHDD",
+            "HHHDHHHH",
+            "HHDHHHDH",
+            "DHDHHDHD",
             "DDDzDDDD",
             "zzzzzzzz",
         ]),
         # outer layer: messy fringe and tufts that stand off the head
         px("head.outer.front", [
-            "HLHHLHHH",
-            "SLxxSLxH",
-            "Hxxxxxxx",
+            "HLHHLYHH",
+            "SLxxSYxH",
+            "HxxxxYxx",
             "xxxxxxxx",
             "xxxxxxxx",
             "xxxxxxxx",
@@ -153,14 +154,14 @@ def male():
             "xxxxxxxx",
         ]),
         px("head.outer.top", [
-            "xxDHHDxx",
-            "xHHHHHHx",
-            "DHxHHxHD",
-            "HHxxxxHH",
+            "xxHHHHxx",
+            "xHHxxHHx",
             "HxxxxxxH",
-            "HLxxxxLH",
-            "HxxLLxxH",
-            "xLHHHHLx",
+            "HxxxxxxH",
+            "HxxxxxxH",
+            "HxxxxxxH",
+            "LxxxxxxL",
+            "xLHHYHLx",
         ]),
         px("head.outer.right", [
             "HHHHLHHH",
@@ -183,11 +184,11 @@ def male():
             "xxxxxxxx",
         ]),
         px("head.outer.back", [
-            "HHLHHLHH",
+            "HHHHHHHH",
             "xHHxHHxH",
-            "xDxxDxxD",
             "xxxxxxxx",
-            "xDxxxDxx",
+            "xxxxxxxx",
+            "xxxxxxxx",
             "xxxxxxxx",
             "xxxxxxxx",
             "xxxxxxxx",
@@ -385,21 +386,6 @@ def female():
             "HxxxxxxH",
             "DxxxxxxD",
             "DHHDDHHD",
-        ]),
-        # long straight hair down the back (body outer back)
-        px("body.outer.back", [
-            "HHHHHHHH",
-            "HHHHHHHH",
-            "HDHHHHDH",
-            "HDHHHHDH",
-            "HDHLLHDH",
-            "HDHHHHDH",
-            "DDHHHHDD",
-            "DHDHHDHD",
-            "xDxDDxDx",
-            "xxxxxxxx",
-            "xxxxxxxx",
-            "xxxxxxxx",
         ]),
     ]}
     yukata = {"id": "yukata", "paint": [
