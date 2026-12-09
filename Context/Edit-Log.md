@@ -3,6 +3,9 @@
 เขียนด้วย `tools/context/log-edit.py` เท่านั้น เก็บล่าสุด 10 งาน รายการเก่าอยู่ใน [archive/edit-log/](archive/edit-log/)
 
 <!-- log:start -->
+- 2026-12-09 02:51Z · Q-20261209-character-creation · character/Appearance*, client/appearance/*, CharacterCreationScreen, FactionSelectionScreen
+  - แก้: หน้าสร้างตัวละครหลังเลือกเผ่า: ทรงผมอนิเมะ 8 แบบ ชุดยุคไทโช 6 แบบ ชื่อตัวละคร สกินวาดด้วยโค้ด
+  - ตรวจ: compileClientJava + test build ผ่าน 2026-12-09; ยังไม่ได้ทดสอบในเกม
 - 2026-12-08 17:09Z · Q-20261209-breath-pixel-tex · tools/vfx/gen_breath_textures.py, assets/kimetsu/textures/particle/<12 สาย>_{band, band_glow, band_spikes, shard_0..3}.png
   - แก้: วาด texture เส้นฟันของปราณ 12 สายใหม่ให้เป็น pixel art แบบเดียวกับน้ำ/เพลิง (ใช้ลายเดิมของน้ำ/เพลิง สีของแต่ละธาตุ, หนามตามธาตุ)
   - ตรวจ: เทียบภาพขยาย 5 เท่ากับน้ำ/เพลิง; runClient โหลดได้ไม่มี missing texture; ของเดิมสำรองไว้ที่ scratchpad
@@ -30,7 +33,4 @@
 - 2026-12-03 03:50Z · Q-20261203-art-scroll · src/main/java/com/kimetsu/eternalnight/item/ArtScrollItem.java, src/main/java/com/kimetsu/eternalnight/ability/ArtScrolls.java, src/client/java/com/kimetsu/eternalnight/client/ArtScrollClient.java, tools/anim/build_scroll_anims.py
   - แก้: Art scrolls (water/flame/thread swap, blank forgets): right click in hand or in an inventory slot, clip misc.scroll_use + element VFX, uses one scroll
   - ตรวจ: gradlew build passed; runVfx: hand and inventory paths swap art, scroll count 2 to 1, thread refused for humans; not committed
-- 2026-12-03 02:34Z · Q-20261203-thread-claw-rclick · ability/thread/{ThreadClaw, ThreadClawPayload, ThreadArts}, client/pvp/{ThreadClawClient, ActionClient, mixin/MinecraftClawMixin}, client/anim/{PlayerAnimator, AnimAutoShot}, client/vfx/ThreadFx, client/book/CharacterBookScreen, docs/architecture/NETWORK_PROTOCOL, tools/anim/make_claw_check.py
-  - แก้: กรงเล็บเดิมตีไม่เข้า: AttackEntityCallback กับ melee gate mixin อยู่ที่ ServerPlayer.attack HEAD ทั้งคู่ gate ถูกเรียกซ้ำ รอบสองได้ TOO_SOON. ใหม่: คลิกซ้าย=ต่อย vanilla, คลิกขวามือเปล่า=กรงเล็บ 4 จังหวะ (thread_claw C2S, server ยิง ray เอง reach+1.5), คลิกขวาที่บล็อกยังใช้ประตู/หีบได้, การ์ดยังเป็น R
-  - ตรวจ: 2026-12-03 gradlew build ผ่าน test 43/43; runClient KANIM_CLAW + make_claw_check.py: หมัด 2.05, กรงเล็บ 3.04/3.04/3.45/5.27, ขวา 4m เข้า ซ้าย 4m ไม่เข้า; ยังไม่ทดสอบ 2 client
 <!-- log:end -->

@@ -7,6 +7,8 @@ File: `<world>/data/kimetsu/characters.json` — map `playerUuid → CharacterPr
 |---|---|---|
 | characterId | UUID string | separate from player UUID ✅ |
 | playerUuid, playerName | string | name is a snapshot |
+| displayName | string? | character name from the creation screen (3-16 `[A-Za-z0-9_]`, unique among live characters); null in older saves = account name. Admin only: `/kimetsu core <player> rename <name>` |
+| appearance | object? | `body, skin, hair, hairColour, eyes, eyeColour, outfit, outfitColour, height` (indexes into `Appearance` tables, height -8..8 %); null in older saves = own skin. Optional field, no schema bump |
 | faction, rank | string | enum names |
 | level, experience, unspentPoints | int | |
 | strength, agility, vitality, stamina, technique | int | |
