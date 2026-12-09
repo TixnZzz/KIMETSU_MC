@@ -279,6 +279,7 @@ def tail(cx, width, top, length, tie=True, braid=False, face_="body.outer.back")
 def style_ops(name, female):
     if not female:
         return men20.ops(name)
+    return [px(t, rows) for t, rows in WOMEN[name].items()]
     S = STYLES_F
     f, sd, bk, extra = S[name]
     ops = [px("head.base.top", CAP_TOP), px("head.outer.top", ["HHHHHHHH"] + ["HxxxxxxH"] * 6 + ["HLLHHLLH"])]
@@ -505,33 +506,10 @@ def _updo():
 
 STYLES_M = {n: None for n in men20.NAMES}   # drawn by men20.py from the reference sheet
 
-STYLES_F = {
-    "Long Straight": ("straight", "long", "chin", lambda: long_body(12)),
-    "Long Wavy": ("wispy", "long", "chin", lambda: long_body(12, ragged=True)),
-    "Short Bob": ("straight", "chin", "chin", _none),
-    "Hime Cut": ("hime", "long", "chin", lambda: long_body(12, front=False)),
-    "Wolf Cut": ("wolf", "chin", "chin", lambda: long_body(4, tips=True, front=True)),
-    "Twin Tails": ("straight", "tied", "short", _twin_tails),
-    "High Ponytail": ("curtain", "tied", "short", lambda: [px("head.outer.back", ["xxxxxxxx", "xxxAAxxx", "xxHHDHxx", "xxHDHHxx", "xxHHDHxx", "xxHDHHxx", "xxHHDHxx", "xxHDHHxx"]), tail(2, 4, 0, 10, tie=False)]),
-    "Low Ponytail": ("wispy", "tied", "short", lambda: [tail(2, 4, 0, 10)]),
-    "Side Ponytail": ("swept", "tied", "short", _side_pony),
-    "Twin Braids": ("straight", "tied", "short", _twin_braids),
-    "Single Braid": ("curtain", "tied", "short", lambda: [tail(3, 2, 0, 11, braid=True)]),
-    "French Braid": ("middle", "tied", "short", lambda: [px("head.outer.back", ["xxxxxxxx", "xxxHDxxx", "xxxDHxxx", "xxxHDxxx", "xxxDHxxx", "xxxHDxxx", "xxxDHxxx", "xxxHDxxx"]), tail(3, 2, 0, 9, braid=True, tie=False)]),
-    "Half Up": ("wispy", "long", "chin", lambda: _ribbon() + long_body(9)),
-    "Bun Hair": ("straight", "tied", "short", lambda: _bun(1)),
-    "Japanese Updo": ("parted_top", "tied", "short", _updo),
-    "Messy Bun": ("messy", "tied", "short", lambda: _bun(0) + [px("head.outer.front", ["xxxxxxxx"] * 5 + ["HxxxxxxH", "HxxxxxxH", "xxxxxxxx"])]),
-    "Short Pixie": ("pixie", "short", "short", _none),
-    "Side Swept": ("swept", "long", "chin", lambda: long_body(8)),
-    "Curtain Bangs": ("curtain", "long", "chin", lambda: long_body(10)),
-    "Straight Bangs": ("bowl", "long", "chin", lambda: long_body(10, front=False)),
-    "Wispy Bangs": ("wispy", "chin", "chin", lambda: long_body(3, tips=False, front=False)),
-    "Shaggy Hair": ("wolf", "chin", "chin", lambda: long_body(5, ragged=True)),
-    "Curly Bob": ("curly", "chin", "chin", _none),
-    "Long Layered": ("asym", "long", "chin", lambda: long_body(11, ragged=True)),
-    "Odango": ("straight", "tied", "short", _odango),
-}
+import json as _json
+import os as _os
+WOMEN = _json.load(open(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "women_hair.json")))
+STYLES_F = {n: None for n in WOMEN}   # tone grids made by women_from_refs.py from Tin's hair picks
 
 
 # --------------------------------------------------------------------------- body / outfits

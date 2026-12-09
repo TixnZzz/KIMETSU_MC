@@ -87,7 +87,7 @@ sheet(tiles, 5, f"{OUT}/eyes.png", "Eyes: Round, Sharp, Gentle, Wide, Demon Slit
 tiles = []
 for female in (False, True):
     for j, o in enumerate(kit.OUTFITS):
-        img, problems = build(o, female, "Middle Part" if not female else "Hime Cut", "Round", o, j)
+        img, problems = build(o, female, "Middle Part" if not female else "Short Bob", "Round", o, j)
         if problems.get("errors"):
             bad.append((o, problems))
         img.save(f"{OUT}/skins/outfit_{'f' if female else 'm'}_{o.replace(' ', '_').replace('&', 'and')}.png")
