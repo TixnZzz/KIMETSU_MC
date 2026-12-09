@@ -1,14 +1,14 @@
 package com.kimetsu.eternalnight.character;
 
 /**
- * Anime hairstyles: 20 for men (from the reference sheet) and 25 for women. The pixels live
+ * Anime hairstyles: 20 for men and 8 for women (both from Tin's reference picks). The pixels live
  * in {@link SkinKit}'s data file (skin layers only, no 3D geometry); this class only gives
  * the counts and the names.
  */
 public final class HairStyles {
 
     public static final int MALE_COUNT = 20;
-    public static final int FEMALE_COUNT = 25;
+    public static final int FEMALE_COUNT = 8;
 
     private HairStyles() {
     }
