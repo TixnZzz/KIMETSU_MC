@@ -102,17 +102,17 @@ DOTS8 = ["." * 8] * 8
 # unless a lash line is drawn. Right eye x1-2, left eye x5-6.
 EYES = {
     # 1D-style: lash row over 2 px, then white (outer) + iris (inner)
-    "Round":      [".KKssKK.", ".WIssIW.", "...m...."],
+    "Round":      [".KKssKK.", ".WIssIW.", "........"],
     # 2B-style: long flat lash past the eye, narrow look
-    "Sharp":      ["KKKssKKK", ".WIssIW.", "...m...."],
+    "Sharp":      ["KKKssKKK", ".WIssIW.", "........"],
     # 3E-style: lash with drooping outer corners (tareme)
-    "Gentle":     [".KKssKK.", ".WIssIW.", "K..m...K"],
+    "Gentle":     [".KKssKK.", ".WIssIW.", "K......K"],
     # 1A-style: lash with an outer wing that flicks up
-    "Wide":       ["KKKssKKK", "KWIssIWK", "...m...."],
+    "Wide":       ["KKKssKKK", "KWIssIWK", "........"],
     # demon: glowing iris, red-dark lid
-    "Demon Slit": [".KKssKK.", ".WGssGW.", "..zmmz.."],
+    "Demon Slit": [".KKssKK.", ".WGssGW.", "........"],
 }
-EYES["Wide"] = [".KKssKK.", "KWIssIWK", "...m...."]
+EYES["Wide"] = [".KKssKK.", "KWIssIWK", "........"]
 
 
 def face(eyes, female):
