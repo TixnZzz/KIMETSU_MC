@@ -102,26 +102,26 @@ DOTS8 = ["." * 8] * 8
 # unless a lash line is drawn. Right eye x1-2, left eye x5-6.
 EYES = {
     # 1D-style: lash row over 2 px, then white (outer) + iris (inner)
-    "Round":      ["........", ".KKssKK.", ".WIssIW.", "...m...."],
+    "Round":      [".KKssKK.", ".WIssIW.", "...m...."],
     # 2B-style: long flat lash past the eye, narrow look
-    "Sharp":      ["........", "KKKssKKK", ".WIssIW.", "...m...."],
+    "Sharp":      ["KKKssKKK", ".WIssIW.", "...m...."],
     # 3E-style: lash with drooping outer corners (tareme)
-    "Gentle":     ["........", ".KKssKK.", ".WIssIW.", "K..m...K"],
+    "Gentle":     [".KKssKK.", ".WIssIW.", "K..m...K"],
     # 1A-style: lash with an outer wing that flicks up
-    "Wide":       [".......", "KKKssKKK", "KWIssIWK", "...m...."],
+    "Wide":       ["KKKssKKK", "KWIssIWK", "...m...."],
     # demon: glowing iris, red-dark lid
-    "Demon Slit": ["........", ".KKssKK.", ".WGssGW.", "..zmmz.."],
+    "Demon Slit": [".KKssKK.", ".WGssGW.", "..zmmz.."],
 }
-EYES["Wide"] = ["........", ".KKssKK.", "KWIssIWK", "...m...."]
+EYES["Wide"] = [".KKssKK.", "KWIssIWK", "...m...."]
 
 
 def face(eyes, female):
     rows = deepcopy(EYES[eyes])
     if female:
-        r3 = list(rows[3])
-        if r3[1] == ".":
-            r3[1] = r3[6] = "B"                      # blush under the eyes
-        rows[3] = "".join(r3)
+        r2 = list(rows[2])
+        if r2[1] == ".":
+            r2[1] = r2[6] = "B"                      # blush under the eyes
+        rows[2] = "".join(r2)
     return [px("head.base.front", rows, at=(0, 4))]
 
 
@@ -357,6 +357,10 @@ def _layer(ops, name):
             out.append(px("head.base.bottom", ["".join("D" if c in HAIRSET else c for c in r) for r in b]))
             continue
         hair = [[b[y][x] in HAIRSET or u[y][x] in HAIRSET for x in range(8)] for y in range(8)]
+        if face == "front":                               # face starts at row 4 (lashes)
+            for y in range(4, 8):
+                for x in range(1, 7):
+                    hair[y][x] = False
         ext = [[False] * 8 for _ in range(8)]
         if face != "top":
             for x in range(8):
@@ -368,7 +372,7 @@ def _layer(ops, name):
                     continue
                 n = (0, 1, 2, 1)[(x + o) % 4]
                 if face == "front":
-                    limit = 7 if x in (0, 7) else 5            # never over the eyes
+                    limit = 7 if x in (0, 7) else 4            # never over the eyes (lash row 4)
                     n = min(n, max(0, limit - end))
                     if x in (0, 7) and end <= 6:
                         n = max(n, 1)
@@ -380,6 +384,10 @@ def _layer(ops, name):
             br, ur = [], []
             for x in range(8):
                 bc, uc = b[y][x], u[y][x]
+                if face == "front" and y >= 4 and 1 <= x <= 6 and bc in HAIRSET:
+                    bc = "s"                                # face starts at row 4
+                if face == "front" and y >= 4 and 1 <= x <= 6 and uc in HAIRSET:
+                    uc = "x"
                 if bc in HAIRSET:
                     br.append(_tone(face, x, y, o, False))
                 else:
