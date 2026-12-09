@@ -15,9 +15,10 @@ from pathlib import Path
 OUT = Path(sys.argv[1] if len(sys.argv) > 1 else ".")
 
 SYMBOLS = {
-    "s": "skin", "z": "skin_shadow", "y": "skin_light", "b": "blush", "m": "mouth",
+    "s": "skin", "z": "skin_shadow", "y": "skin_light", "B": "blush", "m": "mouth",
     "H": "hair", "D": "hair_dark", "L": "hair_light", "S": "hair_shine",
-    "K": "lash", "W": "eye_white", "I": "eye", "i": "eye_light",
+    "K": "lash", "W": "eye_white", "I": "eye", "i": "eye_light", "b": "brow", "Y": "hair_tip",
+    "k": "kanzashi", "n": "kanzashi_gold",
     "x": "transparent",
 }
 
@@ -43,6 +44,54 @@ def stamp(rows, flowers):
             if 0 <= y < len(grid) and 0 <= x < len(grid[y]) and grid[y][x] in "Cc":
                 grid[y][x] = ch
     return ["".join(r) for r in grid]
+
+
+def mirror(rows):
+    """Left-face rows (column 0 meets the front) -> right-face rows (last column meets the front)."""
+    return [r[::-1] for r in rows]
+
+
+# Male side (left face: column 0 meets the front): sideburn at the front, ear, nape tufts
+SIDE_M = [
+    "HHHHHHHH",
+    "HHHSLHHH",
+    "HHHHHHHH",
+    "HHHHHHHD",
+    "HHszzHDD",
+    "HsssyzDD",
+    "zsssssDD",
+    "sssssssz",
+]
+OUTER_SIDE_M = [
+    "HHHHHHHH",
+    "HHxHHxHH",
+    "HxxxxxxH",
+    "DxxxxxxH",
+    "DxxxxxxD",
+    "xxxxxxxD",
+    "xxxxxxxx",
+    "xxxxxxxx",
+]
+SIDE_F = [
+    "HHHHHHHH",
+    "HHHLSHHH",
+    "HHHHHHHH",
+    "HHHHHHHH",
+    "HHHHHHHD",
+    "HHHHHHHD",
+    "HHHHHHDD",
+    "YYHHHHDD",
+]
+OUTER_SIDE_F = [
+    "HHHHHHHH",
+    "HxxxxxxH",
+    "HxxxxxxH",
+    "HxxxxxxH",
+    "HxxxxxxD",
+    "HxxxxxxD",
+    "HxxxxxxD",
+    "YxxxxxDD",
+]
 
 
 # ---------------------------------------------------------------- shared body
@@ -73,7 +122,7 @@ def male():
         "skin": "#e8c2a4", "skin_shadow": "#c99a7e", "skin_light": "#f4d8c0",
         "blush": "#e0a090", "mouth": "#b07868",
         "hair": "#2a2430", "hair_dark": "#16121c", "hair_light": "#3e3850",
-        "hair_shine": "#5c5878", "hair_tip": "#a8323a",
+        "hair_shine": "#5c5878", "hair_tip": "#a8323a", "brow": "#1c1824",
         "lash": "#120e14", "eye_white": "#f2efe8", "eye": "#6a4028", "eye_light": "#a0683c",
         # Kimono & Hakama: cloth = kimono, cloth2 = hakama
         "cloth": "#2b3a67", "cloth_dark": "#1c2648", "cloth_light": "#3e5088",
@@ -90,108 +139,43 @@ def male():
         "T": "tabi", "t": "tabi_shadow", "Z": "zori",
     })
     hair = {"id": "hair-messy-short", "paint": [
-        # top: crown whorl, light from the front-left
+        # base: cap, face, sideburns; outer: layered locks standing off the cap
         px("head.base.top", [
-            "HHHHHHHH",
-            "HHHDHHHH",
-            "HHDHHHHH",
-            "HHHHHHHH",
-            "HHHHHHHH",
-            "HHLLLLHH",
-            "HLHHHHLH",
-            "HHHHHHHH",
+            "HHHHHHHH", "HHHHHHHH", "HHHHHHHH", "HHHHHHHH",
+            "HLLLLLLH", "HHHHHHHH", "HHHHHHHH", "HHHHHHHH",
         ]),
         px("head.base.front", [
             "HHHHHHHH",
-            "HSLHHYLH",
-            "HHsHHYsH",
-            "Hzsszssz",
-            "HKKssKKH",
+            "HLSHHYLH",
+            "HHHDHYHH",
+            "HbsDssbH",
+            "sKKssKKs",
             "sWIssIWs",
             "ssssssss",
-            "ssssmsss",
+            "sssmssss",
         ]),
-        # wearer right side: column 7 meets the front
-        px("head.base.right", [
-            "HHHHHHHH",
-            "HHHLLHHH",
-            "DHHHHHHH",
-            "DHHHzsHH",
-            "DDHzszsH",
-            "DDHzzsss",
-            "DDDsssss",
-            "zzzsssss",
-        ]),
-        px("head.base.left", [
-            "HHHHHHHH",
-            "HHHLLHHH",
-            "HHHHHHHD",
-            "HHszHHHD",
-            "HszszHDD",
-            "ssszzHDD",
-            "sssssDDD",
-            "ssssszzz",
-        ]),
+        px("head.base.right", mirror(SIDE_M)),
+        px("head.base.left", SIDE_M),
         px("head.base.back", [
-            "HHHHHHHH",
-            "HLLLLLLH",
-            "HHHHHHHH",
-            "HHHDHHHH",
-            "HHDHHHDH",
-            "DHDHHDHD",
-            "DDDzDDDD",
-            "zzzzzzzz",
+            "HHHHHHHH", "HLLSSLLH", "HHHHHHHH", "HHDHHDHH",
+            "HHDHHDHH", "HDHHHHDH", "DHDHHDHD", "zzzzzzzz",
         ]),
-        # outer layer: messy fringe and tufts that stand off the head
         px("head.outer.front", [
-            "HLHHLYHH",
-            "SLxxSYxH",
-            "HxxxxYxx",
-            "xxxxxxxx",
-            "xxxxxxxx",
-            "xxxxxxxx",
-            "xxxxxxxx",
-            "xxxxxxxx",
-        ]),
-        px("head.outer.top", [
-            "xxHHHHxx",
-            "xHHxxHHx",
-            "HxxxxxxH",
-            "HxxxxxxH",
-            "HxxxxxxH",
-            "HxxxxxxH",
-            "LxxxxxxL",
-            "xLHHYHLx",
-        ]),
-        px("head.outer.right", [
-            "HHHHLHHH",
-            "xHxHHxHx",
-            "xxxxxxxx",
+            "HHLHHHLH",
+            "HHHxxHHH",
+            "HDxxxxDH",
+            "Hxxxxxxx",
             "Dxxxxxxx",
-            "xxxxxxxx",
-            "xxxxxxxx",
-            "xxxxxxxx",
-            "xxxxxxxx",
+        ] + ["xxxxxxxx"] * 3),
+        px("head.outer.top", [
+            "xHHHHHHx", "HHxxxxHH", "HxxxHxxH", "HxxxxxxH",
+            "HxxxxxxH", "HxxxxxxH", "HxxxxxxH", "HLHHHLHH",
         ]),
-        px("head.outer.left", [
-            "HHHLHHHH",
-            "xHxHHxHx",
-            "xxxxxxxx",
-            "xxxxxxxD",
-            "xxxxxxxx",
-            "xxxxxxxx",
-            "xxxxxxxx",
-            "xxxxxxxx",
-        ]),
+        px("head.outer.right", mirror(OUTER_SIDE_M)),
+        px("head.outer.left", OUTER_SIDE_M),
         px("head.outer.back", [
-            "HHHHHHHH",
-            "xHHxHHxH",
-            "xxxxxxxx",
-            "xxxxxxxx",
-            "xxxxxxxx",
-            "xxxxxxxx",
-            "xxxxxxxx",
-            "xxxxxxxx",
+            "HHHHHHHH", "HxHHxHHx", "xxxxxxxx", "xxxxxxxx",
+            "xxxxxxxx", "xHxxxHxx", "xDxxxDxx", "xxxxxxxx",
         ]),
     ]}
     kimono = {"id": "kimono-hakama", "paint": [
@@ -271,8 +255,9 @@ def female():
         "skin": "#f0d2bc", "skin_shadow": "#d8ae96", "skin_light": "#fae4d4",
         "blush": "#eca8a0", "mouth": "#c47c78",
         "hair": "#2c2230", "hair_dark": "#180f1c", "hair_light": "#4a3650",
-        "hair_shine": "#6c5478",
-        "lash": "#140c14", "eye_white": "#f4f0ea", "eye": "#8a3a5a", "eye_light": "#c4607e",
+        "hair_shine": "#6c5478", "hair_tip": "#b04a6e", "brow": "#2a1c2a",
+        "kanzashi": "#c8283a", "kanzashi_gold": "#e8b84c",
+        "lash": "#140c14", "eye_white": "#f4f0ea", "eye": "#5a2e78", "eye_light": "#9a62c0",
         # Yukata: cloth = yukata ground, cloth2 = obi, accent = asagao print
         "cloth": "#e6dcc4", "cloth_dark": "#c4b8a0", "cloth_light": "#f4ecda",
         "accent": "#3e5aa8", "accent_light": "#7890d0",
@@ -286,107 +271,56 @@ def female():
     })
     hair = {"id": "hair-hime-cut", "paint": [
         px("head.base.top", [
-            "HHHHHHHH",
-            "HHHHHHHH",
-            "HHHHHHHH",
-            "HHHHHHHH",
-            "HLLLLLLH",
-            "HHHHHHHH",
-            "HHHHHHHH",
-            "HHHHHHHH",
+            "HHHHHHHH", "HHHHHHHH", "HHHHHHHH", "HHHHHHHH",
+            "HLLSSLLH", "HHHHHHHH", "HHHHHHHH", "HHHHHHHH",
         ]),
-        # blunt fringe at row 2, hime sidelocks down both cheeks
+        # blunt fringe, hime sidelocks down both cheeks, ombre tips
         px("head.base.front", [
             "HHHHHHHH",
-            "HSLLSLLH",
-            "DHHHHHHD",
-            "HzsssszH",
+            "HHHHHHHH",
+            "HHHHHHHH",
+            "HDDDDDDH",
             "HKKssKKH",
-            "HIWssWIH",
-            "HbssssbH",
-            "DsssmssD",
+            "HIissiIH",
+            "HBssssBH",
+            "YsssmssY",
         ]),
-        px("head.base.right", [
-            "HHHHHHHH",
-            "HHHLLHHH",
-            "HHHHHHHH",
-            "HHHHHHHH",
-            "HHHHHHHD",
-            "HHHHHHHD",
-            "HHHHHHDD",
-            "DHHHHHDD",
-        ]),
-        px("head.base.left", [
-            "HHHHHHHH",
-            "HHHLLHHH",
-            "HHHHHHHH",
-            "HHHHHHHH",
-            "DHHHHHHH",
-            "DHHHHHHH",
-            "DDHHHHHH",
-            "DDHHHHHD",
-        ]),
+        px("head.base.right", mirror(SIDE_F)),
+        px("head.base.left", SIDE_F),
         px("head.base.back", [
-            "HHHHHHHH",
-            "HHLLLLHH",
-            "HHHHHHHH",
-            "HHHHHHHH",
-            "HDHHHHDH",
-            "HDHHHHDH",
-            "DDHHHHDD",
-            "DDHDDHDD",
+            "HHHHHHHH", "HLLSSLLH", "HHHHHHHH", "HHDHHDHH",
+            "HHDHHDHH", "HHDHHDHH", "HDHHHHDH", "HHHHHHHH",
         ]),
-        # outer: blunt fringe edge + sidelocks standing proud of the face
         px("head.outer.front", [
             "HHHHHHHH",
-            "HSLxxSLH",
-            "DHHHHHHD",
+            "HHLLLLHH",
+            "HHxxxxHH",
+            "DHDDDHDD",
             "HxxxxxxH",
-            "DxxxxxxD",
             "HxxxxxxH",
             "HxxxxxxH",
-            "DxxxxxxD",
+            "YxxxxxxY",
         ]),
         px("head.outer.top", [
-            "HHHHHHHH",
-            "HxxxxxxH",
-            "HxxxxxxH",
-            "HxxxxxxH",
-            "HLLLLLLH",
-            "HxxxxxxH",
-            "HxxxxxxH",
-            "HHHHHHHH",
+            "HHHHHHHH", "HxxxxxxH", "HxxxxxxH", "HxxxxxxH",
+            "HxxxxxxH", "HxxxxxxH", "HxxxxxxH", "HLLHHLLH",
         ]),
-        px("head.outer.right", [
-            "HHHHHHHH",
-            "HxxxxxxH",
-            "HxxxxxxH",
-            "HxxxxxxH",
-            "HxxxxxxD",
-            "HxxxxxxD",
-            "HxxxxxDD",
-            "DHHHHHDD",
-        ]),
-        px("head.outer.left", [
-            "HHHHHHHH",
-            "HxxxxxxH",
-            "HxxxxxxH",
-            "HxxxxxxH",
-            "DxxxxxxH",
-            "DxxxxxxH",
-            "DDxxxxxH",
-            "DDHHHHHD",
-        ]),
+        # kanzashi hairpin on the wearer's right
+        px("head.outer.right", mirror(OUTER_SIDE_F)),
+        px("head.outer.right", ["........", "........", ".kn.....", "nkk.....", ".n......"]),
+        px("head.outer.left", OUTER_SIDE_F),
         px("head.outer.back", [
-            "HHHHHHHH",
-            "HLLxxLLH",
-            "HxxxxxxH",
-            "HxxxxxxH",
-            "HxxxxxxH",
-            "HxxxxxxH",
-            "DxxxxxxD",
-            "DHHDDHHD",
+            "HHHHHHHH", "HxxxxxxH", "HxxxxxxH", "HxxxxxxH",
+            "HxxxxxxH", "HxxxxxxH", "HxxxxxxH", "HHHDDHHH",
         ]),
+        # long straight hair down the back and over the shoulder blades
+        px("body.outer.back", [
+            "HHHHHHHH", "HHHHHHHH", "HHDHHDHH", "HHDHHDHH",
+            "HHDHHDHH", "HDHHHHDH", "HDHHHHDH", "HYHHHHYH",
+            "YYYHHYYY", "xYYYYYYx", "xxYxxYxx", "xxxxxxxx",
+        ]),
+        px("body.outer.right", ["Hxxx"] * 7 + ["Yxxx", "Yxxx"] + ["xxxx"] * 3),
+        px("body.outer.left", ["xxxH"] * 7 + ["xxxY", "xxxY"] + ["xxxx"] * 3),
     ]}
     yukata = {"id": "yukata", "paint": [
         fill("body.base.top", "cloth"),
@@ -410,8 +344,6 @@ def female():
         px("body.base.right", stamp(["CCCC"] * 4 + ["OOOO", "OOOO", "RRRR", "OOOO"] + ["CCCC"] * 4, [(1, 9)])),
         px("body.base.left", stamp(["CCCC"] * 4 + ["OOOO", "OOOO", "RRRR", "OOOO"] + ["CCCC"] * 4, [(2, 1)])),
         fill("body.base.bottom", "cloth_dark"),
-        # bunko bow (obi knot) standing off the back
-        px("body.outer.back", ["........"] * 4 + [".QOOOOQ.", "QOoOOoOQ", ".OoOOoO.", "..OxxO.."] + ["........"] * 4),
     ]}
     legs = {"id": "yukata-legs", "paint": []}
     hem = ["cccc", "sshs", "gGGg"]
