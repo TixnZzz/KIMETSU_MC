@@ -18,6 +18,14 @@ public class CharacterProfile {
     public String characterId;
     public String playerUuid;
     public String playerName;
+    /**
+     * Character name picked on the creation screen (3-16 letters, numbers or _).
+     * Everyone sees this instead of the account name. Null in older saves.
+     * Only an admin can change it ({@code /kimetsu core <player> rename}).
+     */
+    public String displayName;
+    /** Look picked on the creation screen. Null in older saves = own Minecraft skin. */
+    public Appearance appearance;
 
     // Faction and Rank
     public String faction;
@@ -92,6 +100,11 @@ public class CharacterProfile {
             this.part = part;
             this.since = since;
         }
+    }
+
+    /** Name everyone sees: the character name, or the account name for older saves. */
+    public String characterName() {
+        return displayName != null && !displayName.isEmpty() ? displayName : playerName;
     }
 
     public int mastery(String art) {

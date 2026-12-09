@@ -1,0 +1,11 @@
+{
+	"required": true,
+	"package": "com.kimetsu.eternalnight.character.mixin",
+	"compatibilityLevel": "JAVA_21",
+	"mixins": [
+		"PlayerDisplayNameMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

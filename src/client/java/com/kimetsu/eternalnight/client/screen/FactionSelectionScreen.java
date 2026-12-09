@@ -3,9 +3,7 @@ package com.kimetsu.eternalnight.client.screen;
 import com.kimetsu.eternalnight.client.sound.ClientSfx;
 import com.kimetsu.eternalnight.sound.KimetsuSounds;
 import com.kimetsu.eternalnight.KIMETSUETERNALNIGHT;
-import com.kimetsu.eternalnight.network.ChooseFactionPayload;
 import com.mojang.authlib.GameProfile;
-import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
@@ -393,7 +391,7 @@ public final class FactionSelectionScreen extends Screen {
         g.drawString(font, human ? "JOIN THE SLAYER CORPS?" : "BECOME A DEMON?", tx, by + 20, INK, false);
         g.drawString(font, human ? "CREATE HUMAN CHARACTER" : "CREATE DEMON CHARACTER", tx, by + 34, INK_SOFT, false);
         brushStroke(g, tx, by + 46, Math.min(160, boxW - 80), 2, human ? SUN_DARK : BLOOD, 5);
-        g.drawString(font, "Your faction sets your starting path.", tx, by + 54, INK_FADE, false);
+        g.drawString(font, "Next: your name and look.", tx, by + 54, INK_FADE, false);
         g.drawCenteredString(font, "ENTER  決定        ESC  取消", split, by + 80, human ? SUN_DARK : BLOOD_LIGHT);
     }
 
@@ -419,8 +417,8 @@ public final class FactionSelectionScreen extends Screen {
     private void chooseFaction() {
         if (selected < 0) return;
         ClientSfx.ui(KimetsuSounds.UI_SELECT);
-        ClientPlayNetworking.send(new ChooseFactionPayload(selected == HUMAN ? "HUMAN" : "DEMON"));
-        minecraft.setScreen(null);
+        // Next step: name and look. Nothing is created until Create is pressed there.
+        minecraft.setScreen(new CharacterCreationScreen(selected == DEMON));
     }
 
     @Override

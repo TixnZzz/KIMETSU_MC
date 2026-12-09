@@ -2,6 +2,7 @@ package com.kimetsu.eternalnight.command;
 
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
+import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 
@@ -62,6 +63,12 @@ public final class CharacterCommands {
                                                                 .executes(context -> setLives(context.getSource(),
                                                                         EntityArgument.getPlayer(context, "player"),
                                                                         IntegerArgumentType.getInteger(context, "value")))))
+                                                // Admin only: change the character name (players cannot after creation).
+                                                .then(Commands.literal("rename")
+                                                        .then(Commands.argument("name", StringArgumentType.word())
+                                                                .executes(context -> rename(context.getSource(),
+                                                                        EntityArgument.getPlayer(context, "player"),
+                                                                        StringArgumentType.getString(context, "name")))))
                                                 // Test/admin: cut off one arm now (same path as a 1% critical).
                                                 .then(Commands.literal("sever")
                                                         .executes(context -> {
@@ -75,6 +82,19 @@ public final class CharacterCommands {
                                                         }))))
                 )
         );
+    }
+
+    private static int rename(CommandSourceStack source, ServerPlayer target, String name) {
+        switch (com.kimetsu.eternalnight.character.AppearanceSync.rename(target, name)) {
+            case OK -> {
+                source.sendSuccess(() -> Component.literal("Character renamed to " + name + "."), true);
+                return Command.SINGLE_SUCCESS;
+            }
+            case NO_CHARACTER -> source.sendFailure(Component.literal("That player has no KIMETSU character."));
+            case INVALID -> source.sendFailure(Component.literal("Name must be 3 to 16 letters, numbers or _."));
+            case TAKEN -> source.sendFailure(Component.literal("That name is already taken."));
+        }
+        return 0;
     }
 
     private static int show(CommandSourceStack source, ServerPlayer player) {
