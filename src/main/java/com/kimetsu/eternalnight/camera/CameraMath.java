@@ -17,7 +17,7 @@ public final class CameraMath {
     /** Projectile range counted toward the framing (the shot itself flies farther). */
     public static final float PROJECTILE_REACH_CAP = 6F;
     /** Pivot raised above the eyes so the character sits low in the frame. */
-    public static final float PIVOT_LIFT = 0.5F;
+    public static final float PIVOT_LIFT = 0.6F;
     public static final int OUT_TICKS = 6;
     public static final int RETURN_TICKS = 20;
     /** Frame margin around the reach. */

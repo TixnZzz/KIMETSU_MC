@@ -54,6 +54,11 @@ public final class CameraSettings {
         return data.ultShift();
     }
 
+    /** Over-the-shoulder side offset in blocks (+ right), 0 when the rig is off. */
+    public static float shoulder() {
+        return data.rigEnabled() ? data.shoulder() : 0;
+    }
+
     public static boolean crosshair() {
         return data.crosshair();
     }

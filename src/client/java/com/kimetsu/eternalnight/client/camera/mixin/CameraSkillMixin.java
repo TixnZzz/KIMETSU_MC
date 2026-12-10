@@ -66,14 +66,20 @@ public abstract class CameraSkillMixin {
         if (lift > 0.01F) {
             kimetsu$shift(new Vec3(0, lift, 0));
         }
+        double yaw = Math.toRadians(yRot);
+        Vec3 right = new Vec3(-Math.cos(yaw), 0, -Math.sin(yaw));
+        // Over the shoulder: the player sits off centre, angled like a third-person action game.
+        float shoulder = CameraSettings.shoulder();
         // ULT: shift the pivot to the freer side and turn the view a little back toward the player.
         float ult = SkillCamera.ult(pt);
         if (ult > 0.01F && level != null) {
-            double yaw = Math.toRadians(yRot);
-            Vec3 right = new Vec3(-Math.cos(yaw), 0, -Math.sin(yaw));
             int side = UltSide.choose(level, entity, getPosition(), right, CameraMath.ULT_SIDE);
-            kimetsu$shift(right.scale(side * CameraMath.ULT_SIDE * ult));
+            // The ULT shift takes over from the shoulder offset (no double shift).
+            float total = shoulder * (1 - ult) + side * CameraMath.ULT_SIDE * ult;
+            kimetsu$shift(right.scale(total));
             setRotation(yRot - side * CameraMath.ULT_YAW * ult, xRot);
+        } else if (Math.abs(shoulder) > 0.01F) {
+            kimetsu$shift(right.scale(shoulder));
         }
         // vanilla = 4 x entity scale x camera-distance attribute: keep that scale.
         float scale = vanilla / 4F;

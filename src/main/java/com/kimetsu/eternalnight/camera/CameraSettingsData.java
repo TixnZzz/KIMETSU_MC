@@ -13,15 +13,18 @@ import java.util.Properties;
  * @param vfxFade    fade effects and the player model close to the camera
  * @param ultShift   ULT side shift
  * @param crosshair  third-person crosshair on the real aim point
+ * @param shoulder   over-the-shoulder side offset in blocks (+ right, - left, 0 centred)
  */
 public record CameraSettingsData(boolean rigEnabled, float skillZoom, float shake, boolean vfxFade,
-                                 boolean ultShift, boolean crosshair) {
+                                 boolean ultShift, boolean crosshair, float shoulder) {
 
-    public static final CameraSettingsData DEFAULTS = new CameraSettingsData(true, 1, 1, true, true, true);
+    public static final float MAX_SHOULDER = 1.5F;
+    public static final CameraSettingsData DEFAULTS = new CameraSettingsData(true, 1, 1, true, true, true, 0.75F);
 
     public CameraSettingsData {
         skillZoom = clamp01(skillZoom);
         shake = clamp01(shake);
+        shoulder = Float.isNaN(shoulder) ? 0 : Math.max(-MAX_SHOULDER, Math.min(MAX_SHOULDER, shoulder));
     }
 
     public static CameraSettingsData parse(Properties p) {
@@ -41,7 +44,8 @@ public record CameraSettingsData(boolean rigEnabled, float skillZoom, float shak
                 num(p, "shake", DEFAULTS.shake),
                 bool(p, "vfx_fade", DEFAULTS.vfxFade),
                 bool(p, "ult_shift", DEFAULTS.ultShift),
-                bool(p, "crosshair", DEFAULTS.crosshair));
+                bool(p, "crosshair", DEFAULTS.crosshair),
+                num(p, "shoulder", DEFAULTS.shoulder));
     }
 
     public Properties write() {
@@ -52,31 +56,36 @@ public record CameraSettingsData(boolean rigEnabled, float skillZoom, float shak
         p.setProperty("vfx_fade", Boolean.toString(vfxFade));
         p.setProperty("ult_shift", Boolean.toString(ultShift));
         p.setProperty("crosshair", Boolean.toString(crosshair));
+        p.setProperty("shoulder", Float.toString(shoulder));
         return p;
     }
 
     public CameraSettingsData withRig(boolean v) {
-        return new CameraSettingsData(v, skillZoom, shake, vfxFade, ultShift, crosshair);
+        return new CameraSettingsData(v, skillZoom, shake, vfxFade, ultShift, crosshair, shoulder);
     }
 
     public CameraSettingsData withSkillZoom(float v) {
-        return new CameraSettingsData(rigEnabled, v, shake, vfxFade, ultShift, crosshair);
+        return new CameraSettingsData(rigEnabled, v, shake, vfxFade, ultShift, crosshair, shoulder);
     }
 
     public CameraSettingsData withShake(float v) {
-        return new CameraSettingsData(rigEnabled, skillZoom, v, vfxFade, ultShift, crosshair);
+        return new CameraSettingsData(rigEnabled, skillZoom, v, vfxFade, ultShift, crosshair, shoulder);
     }
 
     public CameraSettingsData withVfxFade(boolean v) {
-        return new CameraSettingsData(rigEnabled, skillZoom, shake, v, ultShift, crosshair);
+        return new CameraSettingsData(rigEnabled, skillZoom, shake, v, ultShift, crosshair, shoulder);
     }
 
     public CameraSettingsData withUltShift(boolean v) {
-        return new CameraSettingsData(rigEnabled, skillZoom, shake, vfxFade, v, crosshair);
+        return new CameraSettingsData(rigEnabled, skillZoom, shake, vfxFade, v, crosshair, shoulder);
     }
 
     public CameraSettingsData withCrosshair(boolean v) {
-        return new CameraSettingsData(rigEnabled, skillZoom, shake, vfxFade, ultShift, v);
+        return new CameraSettingsData(rigEnabled, skillZoom, shake, vfxFade, ultShift, v, shoulder);
+    }
+
+    public CameraSettingsData withShoulder(float v) {
+        return new CameraSettingsData(rigEnabled, skillZoom, shake, vfxFade, ultShift, crosshair, v);
     }
 
     private static boolean bool(Properties p, String key, boolean fallback) {

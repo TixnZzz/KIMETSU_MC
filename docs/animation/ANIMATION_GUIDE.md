@@ -194,12 +194,12 @@ Plan: [cinematic camera plan](https://claude.ai/artifact/VQaSppamseKQNM7E6Rkkov)
 
 | What | Where |
 |---|---|
-| Normal framing (rig) | `client/camera/CameraRig.java`: behind the player, centred, 4.5 blocks, pivot +0.5 above the eyes (character low in the frame). Back and front view |
+| Normal framing (rig) | `client/camera/CameraRig.java`: behind the player, over the right shoulder (0.75 blocks, `/kcamera shoulder`), 4.5 blocks, pivot +0.6 above the eyes (character low and off centre). Back and front view |
 | Skill frames | `client/camera/SkillFrames.java`: hand-tuned table `SkillCameraProfiles` first, else computed from the form's ability JSON (`camera/SkillReach` -> `CameraMath.distanceFor`), else `FALLBACK` |
 | Player | `client/camera/SkillCamera.java`: out in 6 ticks (ease-out cubic), hold to `holdEnd`, back in 20 ticks (ease in-out sine); a new cast blends from the current values; `cancel(n)` on stagger |
 | Hooks | `client/camera/mixin/`: `AnimPlayCameraMixin` (start), `CameraSkillMixin` (distance, pivot, ULT shift, soft walls), `GameRendererFovMixin` (FOV) |
 | Crosshair | `client/camera/ThirdPersonCrosshair.java`: drawn on the real aim point (aim stays at the eyes), back view only |
-| Settings | `camera/CameraSettingsData` (model) + `client/camera/CameraSettings` (file `config/kimetsu-camera.properties`); `/kcamera`, `/kcamera rig|vfxfade|ultshift|crosshair on|off`, `/kcamera zoom|shake <0..1>`, `/kcamera off|low|full` |
+| Settings | `camera/CameraSettingsData` (model) + `client/camera/CameraSettings` (file `config/kimetsu-camera.properties`); `/kcamera`, `/kcamera rig|vfxfade|ultshift|crosshair on|off`, `/kcamera zoom|shake <0..1>`, `/kcamera shoulder <-1.5..1.5>`, `/kcamera off|low|full` |
 | Test | `/kcamera test skill.water_10`, `/kanim play skill.water_10`; unit tests `camera/CameraMathTest` |
 
 Rules:

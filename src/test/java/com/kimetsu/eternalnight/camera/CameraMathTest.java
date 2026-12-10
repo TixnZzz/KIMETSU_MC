@@ -124,7 +124,8 @@ class CameraMathTest {
         old.setProperty("skill_camera", "off");
         assertEquals(0, CameraSettingsData.parse(old).skillZoom(), 1e-6);
 
-        CameraSettingsData custom = CameraSettingsData.DEFAULTS.withRig(false).withShake(0.25F).withCrosshair(false);
+        CameraSettingsData custom = CameraSettingsData.DEFAULTS.withRig(false).withShake(0.25F).withCrosshair(false)
+                .withShoulder(-0.5F);
         assertEquals(custom, CameraSettingsData.parse(custom.write()));
 
         Properties bad = new Properties();
@@ -133,5 +134,7 @@ class CameraMathTest {
         CameraSettingsData parsed = CameraSettingsData.parse(bad);
         assertEquals(1, parsed.shake(), 1e-6);
         assertEquals(1, parsed.skillZoom(), 1e-6);
+        assertEquals(CameraSettingsData.MAX_SHOULDER, CameraSettingsData.DEFAULTS.withShoulder(9).shoulder(), 1e-6);
+        assertEquals(0.75F, CameraSettingsData.DEFAULTS.shoulder(), 1e-6);
     }
 }

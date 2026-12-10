@@ -26,7 +26,7 @@ import java.util.function.BiFunction;
  *
  * <p>{@code /kcamera} shows the settings. {@code /kcamera off|low|full} sets the skill zoom
  * (kept from the first version); {@code rig|vfxfade|ultshift|crosshair on|off},
- * {@code zoom|shake <0..1>} change one setting; {@code /kcamera test <clip>} plays a frame.
+ * {@code zoom|shake <0..1>}, {@code shoulder <-1.5..1.5>} change one setting; {@code /kcamera test <clip>} plays a frame.
  */
 public final class KimetsuCameraClient implements ClientModInitializer {
 
@@ -46,6 +46,12 @@ public final class KimetsuCameraClient implements ClientModInitializer {
             root.then(toggle("crosshair", CameraSettingsData::withCrosshair));
             root.then(amount("zoom", CameraSettingsData::withSkillZoom));
             root.then(amount("shake", CameraSettingsData::withShake));
+            root.then(ClientCommandManager.literal("shoulder")
+                    .then(ClientCommandManager.argument("blocks", FloatArgumentType.floatArg(
+                            -CameraSettingsData.MAX_SHOULDER, CameraSettingsData.MAX_SHOULDER)).executes(ctx -> {
+                        CameraSettings.set(CameraSettings.get().withShoulder(FloatArgumentType.getFloat(ctx, "blocks")));
+                        return show(ctx.getSource());
+                    })));
             root.then(ClientCommandManager.literal("test")
                     .then(ClientCommandManager.argument("clip", StringArgumentType.greedyString())
                             .executes(ctx -> {
@@ -88,8 +94,8 @@ public final class KimetsuCameraClient implements ClientModInitializer {
     private static int show(FabricClientCommandSource source) {
         CameraSettingsData s = CameraSettings.get();
         source.sendFeedback(Component.literal(String.format(Locale.ROOT,
-                "Camera: rig %s, zoom %.2f, shake %.2f, vfxfade %s, ultshift %s, crosshair %s",
-                on(s.rigEnabled()), s.skillZoom(), s.shake(), on(s.vfxFade()), on(s.ultShift()), on(s.crosshair()))));
+                "Camera: rig %s, shoulder %.2f, zoom %.2f, shake %.2f, vfxfade %s, ultshift %s, crosshair %s",
+                on(s.rigEnabled()), s.shoulder(), s.skillZoom(), s.shake(), on(s.vfxFade()), on(s.ultShift()), on(s.crosshair()))));
         return 1;
     }
 
