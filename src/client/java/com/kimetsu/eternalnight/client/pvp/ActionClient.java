@@ -1,7 +1,6 @@
 package com.kimetsu.eternalnight.client.pvp;
 
 import com.kimetsu.eternalnight.KIMETSUETERNALNIGHT;
-import com.kimetsu.eternalnight.client.camera.CameraProfile;
 import com.kimetsu.eternalnight.client.camera.SkillCamera;
 import com.kimetsu.eternalnight.client.guard.GuardClient;
 import com.kimetsu.eternalnight.client.pvp.mixin.MinecraftAttackInvoker;
@@ -71,7 +70,7 @@ public final class ActionClient implements ClientModInitializer {
         // Skill camera: a stagger cut ends the cinematic move with a soft return, not a snap.
         if (previous == ActionState.Kind.SKILL.ordinal() && kind == ActionState.Kind.STAGGER.ordinal()
                 && SkillCamera.isActive()) {
-            SkillCamera.play(CameraProfile.builder().restBy(6));
+            SkillCamera.cancel(6);
         }
     }
 

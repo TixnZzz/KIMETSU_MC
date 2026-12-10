@@ -188,25 +188,27 @@ Rules:
 8. Raised arms turn inward with **Y**, not Z (Z inverts once the arm is above level). Author raised free arms with `r_at(hand)` / `l_at(hand)` in `build_guard_anims.py` (solved by `katana.arm_euler`); the generator warns if an arm sinks into the body.
 9. Head down at most about 12 deg total with the torso lean (chin tucked, not a broken neck).
 
-## 11. Skill camera (third person)
+## 11. Cinematic camera (third person)
+
+Plan: [cinematic camera plan](https://claude.ai/artifact/VQaSppamseKQNM7E6Rkkov) · Quest `Q-20261210-cinematic-camera`.
 
 | What | Where |
 |---|---|
-| Profiles | `client/camera/SkillCameraProfiles.java` (one per `skill.<style>_<n>` clip; other `skill.*` clips get `FALLBACK`) |
-| Player | `client/camera/SkillCamera.java` (eases keys, adds punches, blends from the current values when a new skill starts) |
-| Hooks | `client/camera/mixin/`: `AnimPlayCameraMixin` (starts on the local player's clip), `CameraSkillMixin` (distance + lift), `GameRendererFovMixin` (FOV) |
-| Setting | `/kcamera off|low|full` (saved in `config/kimetsu-camera.properties`); FOV part also follows vanilla "FOV Effects" |
-| Test | `/kcamera test skill.water_8` (camera only) or `/kanim play skill.water_8`; shots with `view back` in the animshot marker |
-
-A profile is keys in server ticks: `key(tick, dist, fov, lift)` eases there (ease in-out sine), `hold(tick)` stays, `punch(tick, fov, len)` is a short FOV kick, `restBy(tick)` returns to (1, 1, 0).
+| Normal framing (rig) | `client/camera/CameraRig.java`: behind the player, centred, 4.5 blocks, pivot +0.5 above the eyes (character low in the frame). Back and front view |
+| Skill frames | `client/camera/SkillFrames.java`: hand-tuned table `SkillCameraProfiles` first, else computed from the form's ability JSON (`camera/SkillReach` -> `CameraMath.distanceFor`), else `FALLBACK` |
+| Player | `client/camera/SkillCamera.java`: out in 6 ticks (ease-out cubic), hold to `holdEnd`, back in 20 ticks (ease in-out sine); a new cast blends from the current values; `cancel(n)` on stagger |
+| Hooks | `client/camera/mixin/`: `AnimPlayCameraMixin` (start), `CameraSkillMixin` (distance, pivot, ULT shift, soft walls), `GameRendererFovMixin` (FOV) |
+| Crosshair | `client/camera/ThirdPersonCrosshair.java`: drawn on the real aim point (aim stays at the eyes), back view only |
+| Settings | `camera/CameraSettingsData` (model) + `client/camera/CameraSettings` (file `config/kimetsu-camera.properties`); `/kcamera`, `/kcamera rig|vfxfade|ultshift|crosshair on|off`, `/kcamera zoom|shake <0..1>`, `/kcamera off|low|full` |
+| Test | `/kcamera test skill.water_10`, `/kanim play skill.water_10`; unit tests `camera/CameraMathTest` |
 
 Rules:
-1. Third person only. First person never changes (all hooks check `isDetached`).
-2. Time it from the server schedule (`WaterForms`): reach the wide shot 1-2 ticks **before** the big hit, punch **on** the hit tick (only hits that already have camera shake), rest 12-18 ticks after the last hit.
-3. Wide AoE (wheel, whirlpool, waterfall, dragon) = pull out 1.2-1.55 + lift 0.4-0.9 so the whole VFX and the targets fit. Single target = push in at most to 0.93 **with lift** so the player's back never hides the target. Dash/thrust = FOV up 1.08-1.1 for speed.
-4. Comfort limits are enforced in `CameraProfile`: dist 0.8-1.6, FOV 0.9-1.12, punch at most ±0.08, lift at most 1 block, at least 2 ticks between keys. No roll, no yaw/pitch changes (the player keeps aim).
-5. Distance goes through vanilla `getMaxZoom`, so walls and ceilings stop it; lift is ray-checked against the ceiling.
-6. Spammable skills (short cooldown) get small moves (form 1: dist 1.08).
+1. Third person only. First person never changes (`getMaxZoom` only runs for a detached camera).
+2. Distance in blocks: rest 4.5, skills up to 10, Blood Demon Art basics up to 5.5. Projectile range counts at most 6 blocks.
+3. Auto frame: reach = movement + largest hit shape of the form; distance = reach / tan(fov/2) x 1.15. Put a hand-tuned frame in `SkillCameraProfiles` when the VFX is bigger than the hitbox (dragon, tiger, dome) or the form has no JSON.
+4. Fast out, slow back. Punch (FOV kick, at most +-0.08) only on hits that already shake.
+5. ULT only: camera-only side shift (1.5 blocks) to the freer side, view turn 12 degrees. Player yaw and pitch are never touched.
+6. Walls stop the camera through vanilla `getMaxZoom`; the wall ratio snaps in and grows back slowly. Pivot rise and side shift are ray-checked.
 
 ## 12. Hold pose (hold-and-release forms)
 
