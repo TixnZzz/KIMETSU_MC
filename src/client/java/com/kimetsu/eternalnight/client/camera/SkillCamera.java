@@ -21,6 +21,8 @@ public final class SkillCamera {
     private static float fromDist, fromLift, fromFov = 1, fromUlt;
     /** Return length; shorter when a stagger cuts the move. */
     private static int returnTicks = CameraMath.RETURN_TICKS;
+    /** ULT weight at full hold: 1 for a cast, the current weight for a stagger cut. */
+    private static float ultPeak = 1;
     /** Side of the ULT shift: 1 right, -1 left, 0 not chosen yet. */
     private static int ultSide;
 
@@ -55,6 +57,7 @@ public final class SkillCamera {
             ultSide = 0;
         }
         returnTicks = CameraMath.RETURN_TICKS;
+        ultPeak = 1;
         active = frame;
         start = clock;
     }
@@ -70,6 +73,7 @@ public final class SkillCamera {
         fromLift = now[1];
         fromFov = now[2];
         fromUlt = now[3];
+        ultPeak = now[3]; // return from where the shift is, never widen it
         active = cut;
         start = clock - CameraMath.OUT_TICKS; // already "out": go straight to the return
         returnTicks = Math.max(2, ticks);
@@ -144,7 +148,7 @@ public final class SkillCamera {
             dist = lerp(base, f.distance(), w);
             lift = f.lift() * w;
             fov = lerp(1, f.fov(), w);
-            ult = f.ult() ? w : 0;
+            ult = f.ult() ? w * ultPeak : 0;
         }
         return new float[] {dist, lift, fov, ult, f.punchAt(t)};
     }
