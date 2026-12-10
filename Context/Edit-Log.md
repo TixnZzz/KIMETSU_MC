@@ -3,6 +3,9 @@
 เขียนด้วย `tools/context/log-edit.py` เท่านั้น เก็บล่าสุด 10 งาน รายการเก่าอยู่ใน [archive/edit-log/](archive/edit-log/)
 
 <!-- log:start -->
+- 2026-12-10 06:51Z · Q-20261210-cinematic-camera · client/camera/*, main/camera/*, test/camera/*, CameraShake, ActionClient, SigilFx, GuardVfx, ANIMATION_GUIDE §11
+  - แก้: กล้อง cinematic: rig 4.5 บล็อก pivot สูง, ซูมสกิลถึง 10 จากตาราง/JSON, ออกเร็วกลับช้า, กำแพงนุ่ม, ULT เฉียง, crosshair จุดเล็ง, จาง VFX/ผีผู้เล่นใกล้กล้อง, /kcamera ใหม่
+  - ตรวจ: 2026-12-10 gradlew test+build ผ่านบนเครื่อง Tin; runVfx Water 10 เห็นมังกรครบ; ยังไม่ทดสอบที่แคบ/F5/Iris/2 client
 - 2026-12-10 03:14Z · Q-20261210-glow-shader · client/{glow, light, water, screenfx, shadow}/ (รอบ 5: shadow/DemonEyeLayer), 4 mixins, shaders/core/*, water textures, tools/water/, evidence/glow-adr.md; hooks: KIMETSUETERNALNIGHTClient, WaterRibbonRenderer, CameraShake, vfx/{AbilityFxClient, BreathFx, BdaFx, DragonHeadFx, FlameFx, ThreadFx}, client.mixins.json, lang en_us
   - แก้: รอบ 5 (คุณ Tin): ตาอสูรเรืองเลื่อนลง 1 พิกเซลจากแถวคิ้ว (แถว 4) ไปแถวลูกตา (แถว 5 ตาม skinkit), สีเรืองใช้สีตาของตัวละครจาก Appearance (อ่านจาก skin id, ใช้ได้กับผู้เล่นอื่น) ดันความสว่าง; ตาเทา/ดำ/ขาว ใช้แดงส้มเดิม. รอบ 1-4: แสงสกิล, glow, ScreenFx, เงา, น้ำ, Low/Mid/High
   - ตรวจ: 2026-12-10 gradlew build ผ่าน; runVfx PRANATEST อสูร front view กลางคืน ซูมภาพ: จุดเรืองอยู่แถวลูกตา ใต้แถวคิ้วสีเข้ม คอลัมน์ 2 และ 5; ยังไม่ commit
@@ -30,7 +33,4 @@
 - 2026-12-03 04:29Z · Q-20261203-prana-needs-nichirin · ability/AbilityHandler, ability/SkillArts, character/CharacterProfile, client/ClientSkillMode, client/mixin/HotbarKeyMixin, client/SkillHotbarOverlay, client/book/CharacterBookScreen, client/VfxCapture, lang/en_us.json
   - แก้: ตัวใหม่เริ่มไม่มีปราณ (art none, ไม่มีตัวละคร=none); ปราณน้ำ/เพลิงใช้ได้เมื่อเรียนแล้ว+ถือดาบนิจิริน 6 เล่มเล่มไหนก็ได้ (AbilityHandler.holdsNichirin) เช็ก server use/canUseForm(กดค้าง) และ client blockReason; ดาบ vanilla ไม่นับ; ใยอสูรไม่เปลี่ยน; สมุดเอาปุ่ม Learn ออก บอกให้ใช้ม้วน/คำสั่ง; แถบสกิลเทา+ข้อความเมื่อไม่ถือนิจิริน; save เก่า art=null มนุษย์ยังได้น้ำ
   - ตรวจ: 2026-12-03 gradlew build ผ่าน (test รัน); runVfx PRANATEST: ตัวใหม่ No art, ไม่มีปราณ+นิจิริน ไม่ออก, เรียนน้ำแล้ว ไม้/ดาบเหล็ก ไม่ออก, ดาบเพลิง/หิน ออก; hudshot แถบเทาตอนถือไม้; ยังไม่กดปุ่มค้างจริงในเกม ยังไม่ commit
-- 2026-12-03 04:03Z · Q-20261203-flame-breathing · src/main/java/com/kimetsu/eternalnight/ability/flame/FlameForms.java, src/main/java/com/kimetsu/eternalnight/ability/flame/FlameZone.java, src/main/java/com/kimetsu/eternalnight/combat/DamagePipeline.java, src/main/resources/kimetsu-eternal-night/ability/flame
-  - แก้: Flame rework: coefficients x2.2, sizes x1.4, +3 targets, no per-hit cap vs mobs (PvP capped), every hit burns, end-of-form fire blasts, lingering burning ground (FlameZone)
-  - ตรวจ: 2026-12-03 gradlew build passed (tests ran); runVfx 301-310 screenshots, no exceptions; damage numbers not measured in game; not committed
 <!-- log:end -->
