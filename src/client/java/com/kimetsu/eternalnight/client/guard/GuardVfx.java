@@ -117,7 +117,10 @@ public final class GuardVfx {
                     continue;
                 }
                 float fade = 1.0F - t / b.life;
-                cube(glow, at(b, t), size(b, t) * (b.solid ? 1.7F : 1.0F), b.rgb, fade * 0.8F);
+                Vec3 at = at(b, t);
+                // Third-person lens fade (see CameraFade).
+                fade *= com.kimetsu.eternalnight.client.camera.CameraFade.alphaAt(at);
+                cube(glow, at, size(b, t) * (b.solid ? 1.7F : 1.0F), b.rgb, fade * 0.8F);
             }
         });
     }

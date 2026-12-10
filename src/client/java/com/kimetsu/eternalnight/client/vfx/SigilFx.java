@@ -187,11 +187,13 @@ public final class SigilFx {
                 double size = d.size * pop;
                 float fade = k < 0.6F ? 1.0F : 1.0F - (k - 0.6F) / 0.4F;
                 float flash = t < 0.25F ? 1.0F + (0.25F - t) * 2.4F : 1.0F;
-                if (k < 0.75F) {
+                // Third-person lens fade: cutout core hidden, additive glow dimmed (see CameraFade).
+                float lens = com.kimetsu.eternalnight.client.camera.CameraFade.alphaAt(d.center);
+                if (k < 0.75F && lens > 0.5F) {
                     draw(consumers.getBuffer(d.sigil.core), d, t, size, 1.0F, 0.0D);
                 }
                 draw(consumers.getBuffer(d.sigil.glow), d, t, size * (1.04D + (flash - 1.0F) * 0.15D),
-                        Math.min(1.0F, 0.75F * fade * flash), 0.012D);
+                        Math.min(1.0F, 0.75F * fade * flash) * lens, 0.012D);
             }
         });
     }

@@ -1,122 +1,159 @@
 package com.kimetsu.eternalnight.client.camera;
 
+import com.kimetsu.eternalnight.camera.CameraMath;
+import com.kimetsu.eternalnight.camera.SkillFrame;
+
 import net.minecraft.client.Minecraft;
 
 /**
- * Plays {@link CameraProfile}s on the local third-person camera.
+ * Plays {@link SkillFrame}s on the local third-person camera: fast ease out to the
+ * frame, hold, slow ease back. A new cast blends from where the camera is now.
  *
- * <p>Third person only: {@link #distance}, {@link #lift} and {@link #fov} are
- * read by the camera mixins only while the camera is detached, so first person
- * never changes. A new skill blends from the current values (no jump).
+ * <p>Third person only: values are read by the camera mixins only while the
+ * camera is detached, so first person never changes.
  */
 public final class SkillCamera {
 
-    private static CameraProfile active;
-    private static float start;
-    private static float fromDist = 1, fromFov = 1, fromLift = 0;
+    private static SkillFrame active;
+    private static long start;
     private static long clock;
+    /** Values the current move started from (blend, no jump). */
+    private static float fromDist, fromLift, fromFov = 1, fromUlt;
+    /** Return length; shorter when a stagger cuts the move. */
+    private static int returnTicks = CameraMath.RETURN_TICKS;
+    /** ULT weight at full hold: 1 for a cast, the current weight for a stagger cut. */
+    private static float ultPeak = 1;
+    /** Side of the ULT shift: 1 right, -1 left, 0 not chosen yet. */
+    private static int ultSide;
 
     private SkillCamera() {
     }
 
     /** Called from the client tick. Time stops while the game is paused. */
     public static void tick(Minecraft client) {
-        if (client.level == null || client.isPaused()) {
+        if (client.level == null) {
+            active = null;
+            return;
+        }
+        if (client.isPaused()) {
             return;
         }
         clock++;
-        if (active != null && clock - start > active.length + 1) {
+        if (active != null && clock - start > active.length() + 1 + returnTicks - CameraMath.RETURN_TICKS) {
             active = null;
         }
     }
 
-    public static void play(CameraProfile profile) {
-        if (profile == null || CameraSettings.strength() <= 0) {
+    public static void play(SkillFrame frame) {
+        if (frame == null || CameraSettings.skillZoom() <= 0) {
             return;
         }
-        float[] now = sample(0);
+        float[] now = raw(0);
         fromDist = now[0];
-        fromFov = now[1];
-        fromLift = now[2];
-        active = profile;
+        fromLift = now[1];
+        fromFov = now[2];
+        fromUlt = now[3];
+        if (fromUlt <= 0.01F) {
+            ultSide = 0;
+        }
+        returnTicks = CameraMath.RETURN_TICKS;
+        ultPeak = 1;
+        active = frame;
         start = clock;
+    }
+
+    /** Ends the move with a short return from where it is (stagger cut). */
+    public static void cancel(int ticks) {
+        if (active == null) {
+            return;
+        }
+        float[] now = raw(0);
+        SkillFrame cut = SkillFrame.of(now[0], now[1], now[2], 0, now[3] > 0.01F);
+        fromDist = now[0];
+        fromLift = now[1];
+        fromFov = now[2];
+        fromUlt = now[3];
+        ultPeak = now[3]; // return from where the shift is, never widen it
+        active = cut;
+        start = clock - CameraMath.OUT_TICKS; // already "out": go straight to the return
+        returnTicks = Math.max(2, ticks);
     }
 
     public static void stop() {
         active = null;
     }
 
-    /** Third-person distance multiplier (1 = vanilla). */
-    public static float distance(float partialTick) {
-        float s = CameraSettings.strength();
-        return 1 + (sample(partialTick)[0] - 1) * s;
-    }
-
-    /** Blocks to raise the third-person camera. */
-    public static float lift(float partialTick) {
-        return sample(partialTick)[2] * CameraSettings.strength();
-    }
-
-    /** FOV multiplier, already scaled by the vanilla "FOV Effects" slider. */
-    public static float fov(float partialTick) {
-        float s = CameraSettings.strength();
-        double effects = Minecraft.getInstance().options.fovEffectScale().get();
-        float[] v = sample(partialTick);
-        return 1 + (v[1] - 1 + v[3]) * s * (float) effects;
-    }
-
     public static boolean isActive() {
         return active != null;
     }
 
-    /** {dist, fov, lift, punch} at the current time. */
-    private static float[] sample(float partialTick) {
-        float[] out = {1, 1, 0, 0};
-        CameraProfile p = active;
-        if (p == null) {
-            return out;
+    /** Camera distance in blocks (rest = rig base). */
+    public static float distance(float partialTick) {
+        float base = CameraRig.baseDistance();
+        if (active == null) {
+            return base;
+        }
+        return base + (raw(partialTick)[0] - base) * CameraSettings.skillZoom();
+    }
+
+    /** Extra pivot rise in blocks. */
+    public static float lift(float partialTick) {
+        return active == null ? 0 : raw(partialTick)[1] * CameraSettings.skillZoom();
+    }
+
+    /** FOV multiplier, already scaled by the vanilla "FOV Effects" slider. */
+    public static float fov(float partialTick) {
+        if (active == null) {
+            return 1;
+        }
+        double effects = Minecraft.getInstance().options.fovEffectScale().get();
+        float[] v = raw(partialTick);
+        return 1 + (v[2] - 1 + v[4]) * CameraSettings.skillZoom() * (float) effects;
+    }
+
+    /** ULT side weight 0..1 (0 when not a ULT or the setting is off). */
+    public static float ult(float partialTick) {
+        if (active == null || !CameraSettings.ultShift()) {
+            return 0;
+        }
+        return raw(partialTick)[3] * CameraSettings.skillZoom();
+    }
+
+    public static int ultSide() {
+        return ultSide;
+    }
+
+    public static void ultSide(int side) {
+        ultSide = side;
+    }
+
+    /** {dist, lift, fov, ult, punch} at the current time, before settings. */
+    private static float[] raw(float partialTick) {
+        float base = CameraRig.baseDistance();
+        SkillFrame f = active;
+        if (f == null) {
+            return new float[] {base, 0, 1, 0, 0};
         }
         float t = clock - start + partialTick;
-        var keys = p.keys;
-        CameraProfile.Key last = keys.get(keys.size() - 1);
-        if (t >= last.tick()) {
-            out[0] = last.dist();
-            out[1] = last.fov();
-            out[2] = last.lift();
+        float out = CameraMath.OUT_TICKS;
+        float dist, lift, fov, ult;
+        if (t < out) {
+            float k = CameraMath.easeOutCubic(t / out);
+            dist = lerp(fromDist, f.distance(), k);
+            lift = lerp(fromLift, f.lift(), k);
+            fov = lerp(fromFov, f.fov(), k);
+            ult = lerp(fromUlt, f.ult() ? 1 : 0, k);
         } else {
-            for (int i = 1; i < keys.size(); i++) {
-                CameraProfile.Key b = keys.get(i);
-                if (t < b.tick()) {
-                    CameraProfile.Key a = keys.get(i - 1);
-                    float ad = i == 1 ? fromDist : a.dist();
-                    float af = i == 1 ? fromFov : a.fov();
-                    float al = i == 1 ? fromLift : a.lift();
-                    float k = ease((t - a.tick()) / (b.tick() - a.tick()));
-                    out[0] = ad + (b.dist() - ad) * k;
-                    out[1] = af + (b.fov() - af) * k;
-                    out[2] = al + (b.lift() - al) * k;
-                    break;
-                }
-            }
+            float w = CameraMath.envelope(t, out, f.holdEnd(), returnTicks);
+            dist = lerp(base, f.distance(), w);
+            lift = f.lift() * w;
+            fov = lerp(1, f.fov(), w);
+            ult = f.ult() ? w * ultPeak : 0;
         }
-        for (CameraProfile.Punch punch : p.punches) {
-            float dt = t - punch.tick();
-            if (dt < 0 || dt > punch.length()) {
-                continue;
-            }
-            float w = dt < 1 ? ease(dt) : sq(1 - (dt - 1) / (punch.length() - 1));
-            out[3] += punch.fov() * w;
-        }
-        return out;
+        return new float[] {dist, lift, fov, ult, f.punchAt(t)};
     }
 
-    /** Ease in-out sine: soft start and soft stop at every key. */
-    private static float ease(float x) {
-        x = Math.max(0, Math.min(1, x));
-        return (float) (0.5 - 0.5 * Math.cos(Math.PI * x));
-    }
-
-    private static float sq(float x) {
-        return x * x;
+    private static float lerp(float a, float b, float k) {
+        return a + (b - a) * k;
     }
 }

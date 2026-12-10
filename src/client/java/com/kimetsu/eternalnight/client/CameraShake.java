@@ -41,7 +41,7 @@ public final class CameraShake {
         }
 
         float progress = Math.max(0.0F, (remainingTicks - partialTick) / (float) totalTicks);
-        float mag = intensity * progress;
+        float mag = intensity * progress * com.kimetsu.eternalnight.client.camera.CameraSettings.shake();
 
         float rotX = (RANDOM.nextFloat() - 0.5F) * 2.0F * mag * 2.0F;
         float rotY = (RANDOM.nextFloat() - 0.5F) * 2.0F * mag * 2.0F;

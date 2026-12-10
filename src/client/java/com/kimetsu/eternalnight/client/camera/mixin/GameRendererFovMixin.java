@@ -1,6 +1,7 @@
 package com.kimetsu.eternalnight.client.camera.mixin;
 
 import com.kimetsu.eternalnight.client.camera.SkillCamera;
+import com.kimetsu.eternalnight.client.camera.ThirdPersonCrosshair;
 
 import net.minecraft.client.Camera;
 import net.minecraft.client.renderer.GameRenderer;
@@ -17,8 +18,12 @@ public abstract class GameRendererFovMixin {
     @Inject(method = "getFov", at = @At("RETURN"), cancellable = true)
     private void kimetsu$skillFov(Camera camera, float partialTick, boolean useFovSetting,
                                   CallbackInfoReturnable<Float> cir) {
-        if (useFovSetting && camera.isDetached() && SkillCamera.isActive()) {
+        if (!useFovSetting) {
+            return;
+        }
+        if (camera.isDetached() && SkillCamera.isActive()) {
             cir.setReturnValue(cir.getReturnValueF() * SkillCamera.fov(partialTick));
         }
+        ThirdPersonCrosshair.worldFov(cir.getReturnValueF());
     }
 }
