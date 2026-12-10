@@ -5,7 +5,9 @@
 	"client": [
 		"AnimPlayCameraMixin",
 		"CameraSkillMixin",
-		"GameRendererFovMixin"
+		"GameRendererFovMixin",
+		"ParticleNearFadeMixin",
+		"PlayerGhostMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1
