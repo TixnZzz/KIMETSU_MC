@@ -5,6 +5,8 @@ import com.kimetsu.eternalnight.ability.breath.BreathData.Spec;
 import com.kimetsu.eternalnight.ability.breath.BreathData.Step;
 import com.kimetsu.eternalnight.ability.breath.BreathElement;
 import com.kimetsu.eternalnight.ability.breath.BreathGeometry;
+import com.kimetsu.eternalnight.client.light.PowerColors;
+import com.kimetsu.eternalnight.client.light.SkillLights;
 import com.kimetsu.eternalnight.combat.ElementVfx;
 import com.kimetsu.eternalnight.combat.FlameVfx;
 import com.kimetsu.eternalnight.client.vfx.SigilFx.Sigil;
@@ -506,6 +508,7 @@ public final class BdaFx {
 
     /** One tick of a flying shot, in the art's own shape. */
     private static void head(Ctx c, Vec3 tail, Vec3 head, Vec3 dir, double r, int tick, int lane) {
+        if (lane == 0 && tick % 3 == 1) SkillLights.spawn(head, PowerColors.of(c.el.art), 6.0F, 1.1F, 10);
         switch (c.fx) {
             case PUNCH -> {
                 c.stroke(FlameVfx.line(tail, head, 4), clamp(r * 1.2D, 0.4D, 1.4D), 5, tick == 1);
@@ -941,6 +944,7 @@ public final class BdaFx {
 
     /** Exploding blood: a pink-flame burst with rising tongues. */
     private static void blaze(Ctx c, Vec3 at, double r) {
+        SkillLights.spawn(at, PowerColors.of(c.el.art), (float) Math.max(8.0D, r * 3.0D), 1.6F, 22);
         ElementVfx.blast(c.sink, c.el, at, Math.max(0.8D, r), Math.min(28, 10 + (int) (r * 5)));
         for (int k = 0; k < 4; k++) {
             double a = k * TWO_PI / 4.0D + at.x;
@@ -1082,6 +1086,7 @@ public final class BdaFx {
 
     /** The big textured mark a hit leaves, by the step's signature (ground at {@code g}, radius {@code r}). */
     private static void impact(Ctx c, Vec3 g, double r) {
+        SkillLights.spawn(g.add(0.0D, 1.0D, 0.0D), PowerColors.of(c.el.art), c.tier >= 2 ? 9.0F : 7.0F, 1.4F, 18);
         double yaw = Math.atan2(c.look.z, c.look.x);
         float life = c.tier >= 2 ? 1.1F : 0.7F;
         double rr = Math.min(12.0D, Math.max(1.4D, r) * (c.tier >= 2 ? 1.3D : 1.1D));
@@ -1160,6 +1165,7 @@ public final class BdaFx {
     /** Ultimate finisher: a huge sigil and the art's set piece towering over the target. */
     private static void ultimate(Ctx c, Vec3 at) {
         Vec3 g = new Vec3(at.x, c.feet.y, at.z);
+        SkillLights.spawn(g.add(0.0D, 1.5D, 0.0D), PowerColors.of(c.el.art), 14.0F, 2.0F, 40);
         Vec3 back = c.look.scale(-1.0D);
         double yaw = Math.atan2(c.look.z, c.look.x);
         if (c.el != BreathElement.COMPASS) {

@@ -18,6 +18,7 @@ public final class CameraShake {
     }
 
     public static void shake(float shakeIntensity, int ticks) {
+        if (shakeIntensity >= 1.5F) com.kimetsu.eternalnight.client.screenfx.ScreenFx.hitFlash(Math.min(1.0F, shakeIntensity / 2.5F));
         if (shakeIntensity > intensity || remainingTicks <= 0) {
             intensity = shakeIntensity;
             remainingTicks = ticks;

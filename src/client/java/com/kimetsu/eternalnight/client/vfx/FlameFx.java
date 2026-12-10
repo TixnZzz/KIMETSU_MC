@@ -7,6 +7,8 @@ import com.kimetsu.eternalnight.ability.flame.FlameForms;
 import com.kimetsu.eternalnight.charge.ChargeRules;
 import com.kimetsu.eternalnight.charge.ChargeSpec;
 import com.kimetsu.eternalnight.client.charge.ChargeClient;
+import com.kimetsu.eternalnight.client.light.PowerColors;
+import com.kimetsu.eternalnight.client.light.SkillLights;
 import com.kimetsu.eternalnight.combat.FlameVfx;
 import com.kimetsu.eternalnight.combat.HitShape;
 import com.kimetsu.eternalnight.network.AbilityFxPayload;
@@ -83,6 +85,7 @@ public final class FlameFx {
             List<Vec3> cut = FlameVfx.crescent(feet.add(0.0D, def.num("slash.height"), 0.0D), look,
                     def.num("slash.radius"), def.num("slash.span_deg"), 1, 0.25D, -0.15D);
             FlameVfx.stroke(sink, cut, def.num("slash.width"), 12, true);
+            light(cut.get(cut.size() / 2), 8.0F, 1.4F, 14);
             FlameVfx.embers(sink, feet.add(look.scale(1.5D)).add(0.0D, 1.0D, 0.0D), 6, 0.8D);
         });
     }
@@ -96,6 +99,7 @@ public final class FlameFx {
             List<Vec3> arc = FlameVfx.verticalArc(center, now[1], def.num("arc.radius"),
                     def.num("arc.from_deg"), def.num("arc.to_deg"), def.num("arc.roll_deg"), 18);
             FlameVfx.stroke(sink, arc, def.num("arc.width"), 13, true);
+            light(center, 8.0F, 1.4F, 14);
             FlameVfx.sparks(sink, arc.get(arc.size() - 1), 6, 0.4D);
             FlameVfx.embers(sink, center.add(0.0D, 1.0D, 0.0D), 6, 0.8D);
         });
@@ -110,12 +114,14 @@ public final class FlameFx {
             Vec3 center = FlameForms.chest(now[0], now[1], def.num("arc.forward"), def.num("arc.height"));
             FlameVfx.stroke(sink, FlameVfx.verticalArc(center, now[1], def.num("arc.radius"),
                     def.num("arc.from_deg"), def.num("arc.to_deg"), def.num("arc.roll_deg"), 18), def.num("arc.width"), 12, true);
+            light(center, 7.0F, 1.2F, 10);
         });
         later(def.ticks("impact.delay_ticks"), () -> {
             Vec3[] now = casterNow(caster, start, dir);
             Vec3 ground = now[0].add(now[1].scale(def.num("impact.distance")));
             FlameVfx.blast(sink, ground.add(0.0D, 0.2D, 0.0D), def.num("impact.radius"), 14);
             FlameVfx.groundRing(sink, ground, def.num("impact.radius") * 1.2D);
+            light(ground.add(0.0D, 1.0D, 0.0D), 11.0F, 1.8F, 24);
         });
     }
 
@@ -132,6 +138,7 @@ public final class FlameFx {
                 List<Vec3> wave = FlameVfx.crescent(now[0].add(0.0D, height, 0.0D), now[1], def.num("wave.radius"),
                         def.num("wave.span_deg"), side, 0.15D, -0.15D);
                 FlameVfx.stroke(sink, wave, def.num("wave.width"), 10, index == count - 1);
+                light(wave.get(wave.size() / 2), 7.0F, 1.2F, 10);
             });
         }
         FlameVfx.groundRing(sink, start, 1.6D);
@@ -154,6 +161,7 @@ public final class FlameFx {
             Vec3 look = now[1];
             Vec3 center = FlameForms.chest(feet, look, 0.6D, 1.2D);
             FlameVfx.stroke(sink, FlameVfx.verticalArc(center, look, 2.6D, 140.0D, -30.0D, 30.0D, 16), 1.5D, 11, true);
+            light(center, 8.0F, 1.4F, 12);
             double travel = def.num("travel_ticks");
             DragonHeadFx.spawnFlame(DragonHeadFx.KIND_TIGER, t -> {
                 if (t <= travel) {
@@ -166,6 +174,7 @@ public final class FlameFx {
             later((int) travel, () -> {
                 Vec3 end = FlameForms.tigerAt(def, feet, look, travel);
                 FlameVfx.blast(sink, end, 1.8D, 12);
+                light(end, 10.0F, 1.8F, 20);
             });
         });
     }
@@ -178,6 +187,7 @@ public final class FlameFx {
             Vec3[] now = casterNow(caster, start, dir);
             FlameVfx.stroke(sink, FlameVfx.crescent(now[0].add(0.0D, def.num("sweep.height"), 0.0D), now[1],
                     def.num("sweep.radius"), def.num("sweep.span_deg"), -1, 0.1D, 0.0D), def.num("sweep.width"), 10, false);
+            light(now[0].add(now[1].scale(1.5D)).add(0.0D, 1.0D, 0.0D), 7.0F, 1.2F, 10);
         });
         // The wave keeps the cast's line (like the server), it does not steer.
         int steps = def.ticks("wave.steps");
@@ -190,6 +200,7 @@ public final class FlameFx {
                         index % 2 == 0 ? 1 : -1, 0.0D, 0.0D);
                 FlameVfx.stroke(sink, wave, def.num("wave.width"), 6, false);
                 FlameVfx.embers(sink, center, 3, r * 0.4D);
+                if (index % 2 == 0) light(center, 7.0F, 1.2F, 8); // wave steps every 2 ticks: light every 4
                 if (index == steps - 1) {
                     FlameVfx.headFlare(sink, wave);
                 }
@@ -208,6 +219,7 @@ public final class FlameFx {
                 List<Vec3> cut = FlameForms.crossCut(def, now[0], now[1], index == 1 ? 1 : -1);
                 cuts.add(cut);
                 FlameVfx.stroke(sink, cut, def.num("cut" + index + ".width"), index == 1 ? 12 : 14, true);
+                light(cut.get(cut.size() / 2), 8.0F, 1.4F, 12);
             });
         }
         later(def.ticks("cross.tick"), () -> {
@@ -219,6 +231,7 @@ public final class FlameFx {
                 Vec3 a = cuts.get(0).get(cuts.get(0).size() / 2);
                 Vec3 b = cuts.get(1).get(cuts.get(1).size() / 2);
                 FlameVfx.impact(sink, a.add(b).scale(0.5D));
+                light(a.add(b).scale(0.5D), 10.0F, 1.8F, 18);
             }
         });
     }
@@ -236,6 +249,7 @@ public final class FlameFx {
                 List<Vec3> ring = FlameVfx.circle(center, def.num("spin.radius") * (0.85D + 0.075D * index),
                         angle, Math.toRadians(def.num("spin.turn_deg")), -1, 0.3D);
                 FlameVfx.stroke(sink, ring, def.num("spin.width"), 10, true);
+                light(center, 8.0F, 1.3F, 10);
                 if (index == count - 1) {
                     FlameVfx.groundRing(sink, now[0], def.num("spin.radius"));
                 }
@@ -274,6 +288,7 @@ public final class FlameFx {
             FlameVfx.stroke(sink, FlameVfx.line(a, b, 14), 2.0D + power * 0.6D, 14, true);
             FlameVfx.afterimage(sink, FlameVfx.line(a.add(0.0D, -0.6D, 0.0D), b.add(0.0D, -0.6D, 0.0D), 10), 1.4D, 16);
             FlameVfx.blast(sink, b, 2.2D + power, 18);
+            light(b, 13.0F, 2.0F, 30);
             FlameVfx.groundRing(sink, now[0].add(now[1].scale(def.num("strike.reach"))), 2.4D + power);
         });
     }
@@ -289,6 +304,7 @@ public final class FlameFx {
                 if (index == def.ticks("hit.tick")) {
                     FlameVfx.afterimage(sink, FlameVfx.line(start.add(0.0D, 0.9D, 0.0D), now[0].add(0.0D, 0.9D, 0.0D), 8), 1.0D, 9);
                     FlameVfx.stroke(sink, FlameVfx.line(start.add(0.0D, 0.25D, 0.0D), now[0].add(0.0D, 0.25D, 0.0D), 8), 0.6D, 8, false);
+                    light(now[0].add(0.0D, 1.0D, 0.0D), 7.0F, 1.2F, 10);
                 }
             });
         }
@@ -302,6 +318,7 @@ public final class FlameFx {
         FlameVfx.afterimage(sink, FlameVfx.verticalArc(center, dir, 0.9D, 60.0D, 120.0D, 0.0D, 8), 0.5D,
                 def.ticks("window.ticks"));
         FlameVfx.sparks(sink, center, 3, 0.15D);
+        light(center, 4.0F, 0.8F, def.ticks("window.ticks"));
     }
 
     /** A counter fired: contact sparks and the answering cut toward the attacker. */
@@ -314,6 +331,7 @@ public final class FlameFx {
                 ? FlameVfx.crescent(feet.add(0.0D, 1.0D, 0.0D), toward, 2.6D, 200.0D, 1, 0.4D, -0.2D)
                 : FlameVfx.verticalArc(FlameForms.chest(feet, toward, 0.6D, 1.1D), toward, 2.2D, 130.0D, -30.0D, 35.0D, 14);
         FlameVfx.stroke(sink, cut, perfect ? 1.5D : 1.2D, 10, true);
+        light(contact, perfect ? 9.0F : 7.0F, perfect ? 1.6F : 1.2F, 12);
         if (perfect) {
             FlameVfx.afterimage(sink, cut, 1.8D, 12);
         }
@@ -342,6 +360,8 @@ public final class FlameFx {
             ChargeSpec spec = ChargeRules.spec(form);
             if (form == FlameForms.RENGOKU && spec != null && spec.charges()) {
                 double power = spec.power(held);
+                if (now % 4 == 0) com.kimetsu.eternalnight.client.light.SkillLights.spawn(at.add(0.0D, 1.0D, 0.0D),
+                        com.kimetsu.eternalnight.client.light.PowerColors.of("flame"), 5.0F + 4.0F * (float) power, 0.8F + 0.8F * (float) power, 8);
                 // A spiral of fire climbs the body, wider and faster with the charge.
                 if (now % 2 == 0) {
                     double r = 0.8D + 0.5D * power;
@@ -366,6 +386,10 @@ public final class FlameFx {
     }
 
     // ------------------------------------------------------------------ helpers
+
+    private static void light(Vec3 at, float radius, float intensity, int ticks) {
+        SkillLights.spawn(at, PowerColors.of("flame"), radius, intensity, ticks);
+    }
 
     private static void later(int delay, Runnable step) {
         AbilityFxClient.later(delay, step);

@@ -308,7 +308,9 @@ public final class WaterRibbonRenderer {
                     }
                 }
 
-                VertexConsumer glow = consumers.getBuffer(el.glow());
+                // Also into the blurred glow target (client/glow), same vertices.
+                VertexConsumer glow = com.mojang.blaze3d.vertex.VertexMultiConsumer.create(consumers.getBuffer(el.glow()),
+                        com.kimetsu.eternalnight.client.glow.GlowTarget.SOURCE.getBuffer(el.glow()));
 
                 for (Frame frame : frames) {
                     if (frame.stroke.el != el) {

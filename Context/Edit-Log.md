@@ -3,6 +3,9 @@
 เขียนด้วย `tools/context/log-edit.py` เท่านั้น เก็บล่าสุด 10 งาน รายการเก่าอยู่ใน [archive/edit-log/](archive/edit-log/)
 
 <!-- log:start -->
+- 2026-12-10 03:14Z · Q-20261210-glow-shader · client/{glow, light, water, screenfx, shadow}/ (รอบ 5: shadow/DemonEyeLayer), 4 mixins, shaders/core/*, water textures, tools/water/, evidence/glow-adr.md; hooks: KIMETSUETERNALNIGHTClient, WaterRibbonRenderer, CameraShake, vfx/{AbilityFxClient, BreathFx, BdaFx, DragonHeadFx, FlameFx, ThreadFx}, client.mixins.json, lang en_us
+  - แก้: รอบ 5 (คุณ Tin): ตาอสูรเรืองเลื่อนลง 1 พิกเซลจากแถวคิ้ว (แถว 4) ไปแถวลูกตา (แถว 5 ตาม skinkit), สีเรืองใช้สีตาของตัวละครจาก Appearance (อ่านจาก skin id, ใช้ได้กับผู้เล่นอื่น) ดันความสว่าง; ตาเทา/ดำ/ขาว ใช้แดงส้มเดิม. รอบ 1-4: แสงสกิล, glow, ScreenFx, เงา, น้ำ, Low/Mid/High
+  - ตรวจ: 2026-12-10 gradlew build ผ่าน; runVfx PRANATEST อสูร front view กลางคืน ซูมภาพ: จุดเรืองอยู่แถวลูกตา ใต้แถวคิ้วสีเข้ม คอลัมน์ 2 และ 5; ยังไม่ commit
 - 2026-12-09 14:10Z · Q-20261209-character-creation · tools/appearance/{kit, women_from_refs, gallery}.py, tools/appearance/{men, women}_hair.json, tools/appearance/men20.py (deleted), HairStyles.java, Appearance.java, skinkit.json, tests + goldens
   - แก้: Men's hair = Tin's 10 skins (base + hat, recolourable); hair list merged to 18 shared by both bodies; stricter hole fill
   - ตรวจ: JDK harness legal=1080 fails=0, golden +-1; gallery Skin Toolkit validation no errors; gradlew build on D:\bc
@@ -30,7 +33,4 @@
 - 2026-12-03 04:03Z · Q-20261203-flame-breathing · src/main/java/com/kimetsu/eternalnight/ability/flame/FlameForms.java, src/main/java/com/kimetsu/eternalnight/ability/flame/FlameZone.java, src/main/java/com/kimetsu/eternalnight/combat/DamagePipeline.java, src/main/resources/kimetsu-eternal-night/ability/flame
   - แก้: Flame rework: coefficients x2.2, sizes x1.4, +3 targets, no per-hit cap vs mobs (PvP capped), every hit burns, end-of-form fire blasts, lingering burning ground (FlameZone)
   - ตรวจ: 2026-12-03 gradlew build passed (tests ran); runVfx 301-310 screenshots, no exceptions; damage numbers not measured in game; not committed
-- 2026-12-03 03:50Z · Q-20261203-art-scroll · src/main/java/com/kimetsu/eternalnight/item/ArtScrollItem.java, src/main/java/com/kimetsu/eternalnight/ability/ArtScrolls.java, src/client/java/com/kimetsu/eternalnight/client/ArtScrollClient.java, tools/anim/build_scroll_anims.py
-  - แก้: Art scrolls (water/flame/thread swap, blank forgets): right click in hand or in an inventory slot, clip misc.scroll_use + element VFX, uses one scroll
-  - ตรวจ: gradlew build passed; runVfx: hand and inventory paths swap art, scroll count 2 to 1, thread refused for humans; not committed
 <!-- log:end -->

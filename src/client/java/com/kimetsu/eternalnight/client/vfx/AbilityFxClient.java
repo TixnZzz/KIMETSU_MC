@@ -1,10 +1,13 @@
 package com.kimetsu.eternalnight.client.vfx;
 
+import com.kimetsu.eternalnight.ability.SkillIds;
 import com.kimetsu.eternalnight.ability.data.AbilityDefinition;
 import com.kimetsu.eternalnight.ability.water.DeadCalm;
 import com.kimetsu.eternalnight.ability.water.SurfaceSlash;
 import com.kimetsu.eternalnight.ability.water.WaterForms;
 import com.kimetsu.eternalnight.client.charge.ChargeClient;
+import com.kimetsu.eternalnight.client.light.PowerColors;
+import com.kimetsu.eternalnight.client.light.SkillLights;
 import com.kimetsu.eternalnight.combat.HitShape;
 import com.kimetsu.eternalnight.combat.WaterVfx;
 import com.kimetsu.eternalnight.network.AbilityFxPayload;
@@ -43,6 +46,12 @@ public final class AbilityFxClient {
         int casterId = payload.casterId();
         ClientVfxSink sink = new ClientVfxSink(payload.seed());
         ChargeClient.onCast(casterId);
+        // Coloured light: a cast flash for every fx event, plus pulses that follow water / flame / thread casters.
+        int glow = SkillIds.isThread(payload.form()) && payload.power() >= 10.0F ? PowerColors.of("blood_thread") : PowerColors.ofSkill(payload.form());
+        SkillLights.spawn(position.add(0.0D, 1.2D, 0.0D).add(dir.scale(1.5D)), glow, 7.0F, 1.2F, 18);
+        if (SkillIds.isWater(payload.form()) || SkillIds.isFlame(payload.form()) || SkillIds.isThread(payload.form())) {
+            for (int k = 4; k <= 12; k += 4) later(k, () -> SkillLights.spawn(casterNow(casterId, position, dir)[0].add(0.0D, 1.2D, 0.0D), glow, 6.5F, 1.0F, 12));
+        }
 
         if (BreathFx.handles(payload.form())) {
             BreathFx.handle(payload, dir);
@@ -61,6 +70,7 @@ public final class AbilityFxClient {
             case 11 -> {
                 AbilityDefinition def = DeadCalm.definition();
                 if (def != null) {
+                    SkillLights.spawn(position.add(0.0D, 1.5D, 0.0D), glow, 12.0F, 1.8F, 30);
                     DeadCalm.drawRelease(def, sink, position, payload.power(), AbilityFxClient::later);
                 }
             }
@@ -79,6 +89,10 @@ public final class AbilityFxClient {
         SurfaceSlash.drawCast(def, sink, position, dir);
         SurfaceSlash.drawLater(def, sink, position, dir,
                 () -> casterNow(casterId, position, dir), AbilityFxClient::later);
+        // Light rides the flying wave (same spacing as SurfaceSlash.waveCenter), every other step = every 4 ticks.
+        double size = def.num("size"), near = def.num("wave.start_distance") * size, far = def.num("wave.range") * size;
+        for (int i = 0, steps = def.ticks("wave.steps"); i < steps; i += 2) { double d = near + (far - near) * i / Math.max(1.0D, steps - 1.0D);
+            later(def.ticks("wave.delay_ticks") + i * def.ticks("wave.interval_ticks"), () -> SkillLights.spawn(position.add(0.0D, 1.1D, 0.0D).add(dir.scale(d)), PowerColors.of("water"), 7.0F, 1.2F, 10)); }
     }
 
     // ------------------------------------------------------------------ form 3: dragon swims the last serpent
@@ -90,6 +104,7 @@ public final class AbilityFxClient {
                 Vec3[] now = casterNow(casterId, position, dir);
                 double length = (7.0D + index * 1.5D) * WaterForms.SIZE_DANCE;
                 WaterVfx.flowingDanceStep(sink, now[0], now[1], index, length);
+                SkillLights.spawn(now[0].add(now[1].scale(length * 0.5D)).add(0.0D, 1.0D, 0.0D), PowerColors.of("water"), 8.0F, 1.3F, 16);
                 if (index == 2) {
                     List<Vec3> curve = WaterVfx.flowingDancePath(now[0], now[1], index, length, 32);
                     Vec3 end = curve.get(curve.size() - 1);
@@ -119,6 +134,7 @@ public final class AbilityFxClient {
                 Vec3[] now = casterNow(casterId, position, dir);
                 double radius = (finale ? 4.5D : 7.0D - phase * 0.5D) * WaterForms.SIZE_WHIRLPOOL;
                 WaterVfx.whirlpoolStep(sink, now[0], radius, phase * 1.1D, finale);
+                SkillLights.spawn(now[0].add(0.0D, 1.0D, 0.0D), PowerColors.of("water"), finale ? 11.0F : 8.0F, finale ? 1.6F : 1.1F, finale ? 24 : 12);
             });
         }
         // From t14 the dragon climbs out of the vortex centre, tops out with the
@@ -160,6 +176,7 @@ public final class AbilityFxClient {
                 Vec3[] now = casterNow(casterId, position, dir);
                 double radius = (2.8D + index * 0.35D) * size;
                 WaterVfx.ripple(sink, now[0], radius);
+                SkillLights.spawn(now[0].add(0.0D, 1.0D + index * 0.45D, 0.0D), PowerColors.of("water"), 9.0F, 1.3F, 14);
                 List<Vec3> ring = new ArrayList<>();
                 for (int i = 0; i <= 16; i++) {
                     double a = (i / 16.0D) * Math.PI * 2.0D * 0.97D + index;
@@ -201,6 +218,7 @@ public final class AbilityFxClient {
             Vec3 a = dive[0] != null ? dive[0] : now[0];
             Vec3 l = dive[1] != null ? dive[1] : now[1];
             WaterVfx.waterfallImpact(sink, a.add(l.scale(range)), 2.5D);
+            SkillLights.spawn(a.add(l.scale(range)).add(0.0D, 1.0D, 0.0D), PowerColors.of("water"), 13.0F, 2.0F, 30);
         });
     }
 

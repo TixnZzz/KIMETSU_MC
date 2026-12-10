@@ -6,6 +6,8 @@ import com.kimetsu.eternalnight.ability.breath.BreathData.Spec;
 import com.kimetsu.eternalnight.ability.breath.BreathData.Step;
 import com.kimetsu.eternalnight.ability.breath.BreathElement;
 import com.kimetsu.eternalnight.ability.breath.BreathGeometry;
+import com.kimetsu.eternalnight.client.light.PowerColors;
+import com.kimetsu.eternalnight.client.light.SkillLights;
 import com.kimetsu.eternalnight.combat.ElementVfx;
 import com.kimetsu.eternalnight.combat.FlameVfx;
 import com.kimetsu.eternalnight.combat.HitShape;
@@ -110,6 +112,9 @@ public final class BreathFx {
         Vec3[] now = casterNow(caster, start, dir);
         Vec3 feet = now[0];
         Vec3 look = lock.facing(caster, now[1]);
+        // Coloured light at each step, roughly where its shape lands (capsule end f1, sphere/zone f, sector half r).
+        SkillLights.spawn(BreathGeometry.local(feet, look, Math.min(8.0D, step.d("f") + step.d("f1") + (step.kind == BreathData.SECTOR ? step.d("r") * 0.5D : 0.0D)), 0.0D, 1.0D),
+                PowerColors.of(el.art), spec.ultimate() ? 11.0F : 7.5F, spec.ultimate() ? 1.7F : 1.2F, spec.ultimate() ? 28 : 16);
         if (step.i("grab") > 0) {
             grip(sink, el, step, lock, feet, look);
         }
@@ -326,6 +331,7 @@ public final class BreathFx {
                         return;
                     }
                     Vec3 tail = BreathGeometry.laneAt(start, dir, speed, drop, Math.max(0.0D, tick - 1.6D));
+                    if (lane == lanes / 2 && tick % 3 == 1) SkillLights.spawn(head, PowerColors.of(el.art), 6.0F, 1.1F, 10);
                     if (step.vis == BreathData.V_CRESCENT || step.vis == BreathData.V_HCUT) {
                         if (tick % 2 == 1) {
                             ElementVfx.stroke(sink, el, FlameVfx.crescent(head.subtract(dir.scale(r * 1.4D)), dir,

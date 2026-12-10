@@ -17,6 +17,8 @@ import com.kimetsu.eternalnight.ability.thread.WebWall;
 import com.kimetsu.eternalnight.charge.ChargeRules;
 import com.kimetsu.eternalnight.charge.ChargeSpec;
 import com.kimetsu.eternalnight.client.charge.ChargeClient;
+import com.kimetsu.eternalnight.client.light.PowerColors;
+import com.kimetsu.eternalnight.client.light.SkillLights;
 import com.kimetsu.eternalnight.network.AbilityFxPayload;
 import com.kimetsu.eternalnight.particle.ModParticles;
 import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -373,6 +375,7 @@ public final class ThreadFx {
             AbilityFxClient.later((int) grow, () -> {
                 double t0 = now();
                 BURSTS.add(new Burst(point, t0, power >= 1.0F ? 16 : 10, 0.2D, power >= 1.0F, nextSeed++));
+                glow(point, power >= 1.0F, 6.0F, 12);
                 for (int k = 0; k < 6; k++) {
                     SPECKS.add(new Speck(point, t0 + k, 3.0F, 0.18F, k % 2 == 0 ? SILK_CORE : BLOOD_MID));
                 }
@@ -522,6 +525,7 @@ public final class ThreadFx {
                 Vec3 f = casterFeet(caster, feet);
                 Vec3 lk = currentLook(caster, look);
                 Vec3 c = f.add(0.0D, 1.1D, 0.0D);
+                glow(c.add(lk.scale(r * 0.6D)), lash == count - 1, 7.0F, 10);
                 if (lash == count - 1) {
                     // Finisher, both hands: two lashes crossing (X), blood flash.
                     arc(t0, c, lk, r, -half, half, -0.8D, 10, 2.0F, 9.0F, 5.0F, 0.2F, 1.0F);
@@ -775,6 +779,11 @@ public final class ThreadFx {
         }
         nextSeed++;
         RINGS.add(new Ring(new Vec3(at.x, at.y - size * 0.6D, at.z), born, size * 0.9D, 8.0F, false, blood));
+        glow(at, blood, (float) (4.0D + size * 2.5D), 14);
+    }
+
+    private static void glow(Vec3 at, boolean blood, float radius, int ticks) {
+        SkillLights.spawn(at, PowerColors.of(blood ? "blood_thread" : "thread"), radius, 1.3F, ticks);
     }
 
     private static void hitBurst(double born, Vec3 at, float power) {
@@ -830,6 +839,7 @@ public final class ThreadFx {
         // Afterimage of the whole fan, and a cube spray off every tip on the cut.
         AbilityFxClient.later((int) def.num("line.hit_delay_ticks") + ThreadCut.delay(def, count - 1), () -> {
             double t0 = now();
+            glow(start.add(look.scale(length * 0.6D)), false, 9.0F, 14);
             for (int i = 0; i < count; i++) {
                 Vec3 tip = start.add(ThreadCut.direction(def, look, i).scale(length));
                 Line ghost = seg(t0, start, tip, 0.0F, 6.0F, 0.0F, 0.34F);
@@ -953,6 +963,7 @@ public final class ThreadFx {
         Vec3 c = CuttingWheel.center(def, feet, look, tick);
         double r = CuttingWheel.radius(def, tick);
         double base = now();
+        if (tick % 4 < 2) glow(c, false, 7.0F, 8); // ghosts come every 2 ticks: light every 4
         for (int k = 0; k < rim; k += 2) {
             double phi = -omega * tick + Math.PI * 2.0D * k / rim;
             Vec3 a = wheelPoint(c, look, r, phi);

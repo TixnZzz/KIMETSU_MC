@@ -24,6 +24,11 @@ public class KIMETSUETERNALNIGHTClient implements ClientModInitializer {
 		KeyBindings.register();
 		WaterParticles.register();
 		WaterRibbonRenderer.register();
+		com.kimetsu.eternalnight.client.glow.GlowTarget.register();
+		com.kimetsu.eternalnight.client.light.ColoredLightPass.register();
+		com.kimetsu.eternalnight.client.shadow.DemonEyeLayer.register();
+		com.kimetsu.eternalnight.client.screenfx.ScreenFx.register();
+		com.kimetsu.eternalnight.client.water.WaterTint.register();
 		com.kimetsu.eternalnight.client.vfx.MatFx.register();
 		VfxCapture.register();
 		com.kimetsu.eternalnight.client.sound.SfxSelfTest.register(); // dev-only, marker file

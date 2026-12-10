@@ -6,12 +6,16 @@
 		"ArtScrollClickMixin",
 		"ArtScrollCreativeClickMixin",
 		"BookSlotHighlightMixin",
+		"EntityRenderDispatcherShadowMixin",
+		"EntityRendererShadowMixin",
 		"ExampleClientMixin",
 		"GameRendererMixin",
 		"HotbarKeyMixin",
 		"OpenBookMixin",
 		"SlotAccessor",
-		"SlotClickSoundMixin"
+		"SlotClickSoundMixin",
+		"VideoSettingsGlowMixin",
+		"WaterFogMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

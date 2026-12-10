@@ -159,6 +159,8 @@ public final class DragonHeadFx {
                 continue;
             }
             Vec3 at = body.get(body.size() - 1);
+            if (tick % 4 == 0) com.kimetsu.eternalnight.client.light.SkillLights.spawn(at, com.kimetsu.eternalnight.client.light.PowerColors.of(
+                    head.element != null ? head.element.art : head.flame ? "flame" : "water"), 8.0F, 1.3F, 12);
             if (head.element != null) {
                 com.kimetsu.eternalnight.combat.ElementVfx.stroke(head.sink, head.element, body, head.trailWidth, 9, false);
                 com.kimetsu.eternalnight.combat.ElementVfx.bits(head.sink, head.element, at, 2, 0.3D);
