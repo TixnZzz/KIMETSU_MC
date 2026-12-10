@@ -1,6 +1,5 @@
 package com.kimetsu.eternalnight.client.camera;
 
-import com.kimetsu.eternalnight.KIMETSUETERNALNIGHT;
 import com.kimetsu.eternalnight.camera.CameraSettingsData;
 import com.mojang.brigadier.arguments.FloatArgumentType;
 import com.mojang.brigadier.arguments.StringArgumentType;
@@ -11,8 +10,6 @@ import net.fabricmc.fabric.api.client.command.v2.ClientCommandManager;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
-import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
-import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
@@ -25,7 +22,7 @@ import java.util.function.BiFunction;
  * Client entry of the cinematic camera.
  *
  * <p>{@code /kcamera} shows the settings. {@code /kcamera off|low|full} sets the skill zoom
- * (kept from the first version); {@code rig|vfxfade|ultshift|crosshair on|off},
+ * (kept from the first version); {@code rig|vfxfade|ultshift on|off},
  * {@code zoom|shake <0..1>}, {@code shoulder <-1.5..1.5>} change one setting; {@code /kcamera test <clip>} plays a frame.
  */
 public final class KimetsuCameraClient implements ClientModInitializer {
@@ -34,8 +31,6 @@ public final class KimetsuCameraClient implements ClientModInitializer {
     public void onInitializeClient() {
         CameraSettings.load();
         ClientTickEvents.END_CLIENT_TICK.register(SkillCamera::tick);
-        HudElementRegistry.attachElementAfter(VanillaHudElements.CROSSHAIR,
-                KIMETSUETERNALNIGHT.id("third_person_crosshair"), ThirdPersonCrosshair::render);
 
         ClientCommandRegistrationCallback.EVENT.register((dispatcher, access) -> {
             var root = ClientCommandManager.literal("kcamera").executes(ctx -> show(ctx.getSource()));
@@ -43,7 +38,6 @@ public final class KimetsuCameraClient implements ClientModInitializer {
             root.then(toggle("rig", CameraSettingsData::withRig));
             root.then(toggle("vfxfade", CameraSettingsData::withVfxFade));
             root.then(toggle("ultshift", CameraSettingsData::withUltShift));
-            root.then(toggle("crosshair", CameraSettingsData::withCrosshair));
             root.then(amount("zoom", CameraSettingsData::withSkillZoom));
             root.then(amount("shake", CameraSettingsData::withShake));
             root.then(ClientCommandManager.literal("shoulder")
@@ -94,8 +88,8 @@ public final class KimetsuCameraClient implements ClientModInitializer {
     private static int show(FabricClientCommandSource source) {
         CameraSettingsData s = CameraSettings.get();
         source.sendFeedback(Component.literal(String.format(Locale.ROOT,
-                "Camera: rig %s, shoulder %.2f, zoom %.2f, shake %.2f, vfxfade %s, ultshift %s, crosshair %s",
-                on(s.rigEnabled()), s.shoulder(), s.skillZoom(), s.shake(), on(s.vfxFade()), on(s.ultShift()), on(s.crosshair()))));
+                "Camera: rig %s, shoulder %.2f, zoom %.2f, shake %.2f, vfxfade %s, ultshift %s",
+                on(s.rigEnabled()), s.shoulder(), s.skillZoom(), s.shake(), on(s.vfxFade()), on(s.ultShift()))));
         return 1;
     }
 

@@ -9,7 +9,7 @@ package com.kimetsu.eternalnight.camera;
 public final class CameraMath {
 
     /** Normal third-person distance of the rig (vanilla is 4). */
-    public static final float BASE_DISTANCE = 4.5F;
+    public static final float BASE_DISTANCE = 3.8F;
     /** Farthest a skill may pull the camera back. */
     public static final float MAX_DISTANCE = 10F;
     /** Farthest a Blood Demon Art basic combo step may pull back. */
@@ -17,7 +17,7 @@ public final class CameraMath {
     /** Projectile range counted toward the framing (the shot itself flies farther). */
     public static final float PROJECTILE_REACH_CAP = 6F;
     /** Pivot raised above the eyes so the character sits low in the frame. */
-    public static final float PIVOT_LIFT = 0.6F;
+    public static final float PIVOT_LIFT = 0.3F;
     public static final int OUT_TICKS = 6;
     public static final int RETURN_TICKS = 20;
     /** Frame margin around the reach. */
